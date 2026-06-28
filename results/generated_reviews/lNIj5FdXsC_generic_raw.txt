@@ -1,0 +1,27 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture that reconciles the strengths of message-passing and graph transformers while avoiding their key limitations.",
+    "Introduces a recurrent distance-encoding mechanism that naturally encodes neighborhood structure without positional encodings, reducing computational complexity.",
+    "Empirically demonstrates competitive performance with state-of-the-art graph transformers on multiple benchmarks.",
+    "Theoretically establishes greater expressiveness than one-hop message-passing networks, offering a new perspective on graph representation learning."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the scalability and efficiency gains compared to existing methods under varying graph sizes and densities.",
+    "Does not provide a clear comparison with recent graph transformers (e.g., GAT, GraphSAGE, or newer variants) in terms of training dynamics or convergence behavior.",
+    "Theoretical justification for expressiveness is limited; more formal analysis or proof would strengthen the claim."
+  ],
+  "Questions": [
+    "Could you provide a detailed breakdown of the recurrent network’s architecture and how it operates over distance chains? What is the role of the 'state' in the state-space model analogy?",
+    "How does the proposed method handle graphs with very long paths or sparse connectivity? Are there any empirical results on such cases?",
+    "What is the computational complexity of the proposed model compared to the graph transformer baseline? Is it truly 'drastically reduced' or just a factor of improvement?"
+  ],
+  "Summary": "The paper presents a novel recurrent distance-encoding architecture for graph representation learning that avoids positional encodings and reduces computational complexity while maintaining competitive performance. The model is theoretically more expressive than one-hop message-passing networks. While the core idea is compelling and well-motivated, the experimental and theoretical depth could be expanded for stronger impact. Overall, this is a high-quality contribution with strong potential for ICLR acceptance."
+}

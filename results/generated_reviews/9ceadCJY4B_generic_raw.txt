@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and relevant problem: LLMs’ vacillations in judgement under follow-up questioning, which is both empirically observed and theoretically motivated.",
+    "Proposes a structured evaluation framework with metrics and experimental settings that allow for comparative analysis across multiple LLMs and benchmarks.",
+    "Provides empirical results across multiple models and reasoning tasks, demonstrating consistent degradation in judgement consistency under disturbance.",
+    "Includes a thorough error analysis and explores prompting strategies to mitigate the issue, offering practical insights for model designers and users."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology in the abstract: specific prompt construction, sampling parameters, or evaluation protocol are not described, making reproducibility uncertain.",
+    "Does not specify the exact nature of the ‘disturbance’ prompts (e.g., negation, skepticism) or how they are generated — this is critical for evaluating generalizability.",
+    "No mention of baseline comparisons (e.g., against non-disturbed responses or other prompting strategies) in the abstract, limiting interpretability of results.",
+    "Limited discussion of potential biases or fairness implications of the questioning mechanism — though not explicitly ethical, this is a common concern in LLM evaluation."
+  ],
+  "Questions": [
+    "Could you clarify the exact construction of the follow-up questions and how they are generated (e.g., from a predefined set or dynamically crafted)?",
+    "What are the specific sampling parameters (temperature, top-k, etc.) used for each model and setting? Are they reported in the full paper?",
+    "Are there any comparisons to other prompting strategies or baselines (e.g., no follow-up, adversarial prompting, etc.) to contextualize the results?",
+    "How do the results generalize across different domains or user intents? Is there a qualitative analysis of the *types* of errors that occur?"
+  ],
+  "Summary": "The paper presents a timely and well-motivated investigation into the instability of LLM judgements under follow-up questioning, a phenomenon with practical implications for real-world deployment. The proposed evaluation framework and empirical results are compelling and contribute meaningfully to the field. However, the abstract lacks sufficient methodological detail to assess reproducibility or generalizability, and the ethical implications are not addressed. With more clarity on experimental design and baseline comparisons, this work could be a strong contender for ICLR."
+}

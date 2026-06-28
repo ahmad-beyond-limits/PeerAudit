@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel self-supervised contrastive learning framework to generate UAPs for SAM, addressing a gap in adversarial robustness research.",
+    "Highlights the image-agnostic nature of UAPs and leverages contrastive learning to align UAP features independently, avoiding dependency on mask decoder.",
+    "Demonstrates effectiveness through extensive experiments, suggesting practical utility for evaluating or attacking SAM in real-world scenarios."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup, including baseline comparisons, attack success rates, and evaluation metrics (e.g., F1, IoU, etc.).",
+    "Abstract does not specify whether the UAP is crafted for the encoder or decoder, or if it targets the entire SAM architecture.",
+    "No discussion of computational cost, scalability, or generalizability across different SAM variants or architectures."
+  ],
+  "Questions": [
+    "What is the exact architecture of the contrastive learning framework? How are the positive and negative samples constructed, and what is the role of the anchor image?",
+    "Are the experiments conducted on multiple SAM variants (e.g., SAM-v1, SAM-v2, or different backbone models)?",
+    "How does the proposed method compare to existing adversarial attack methods (e.g., gradient-based or perturbation-based attacks) on SAM?"
+  ],
+  "Summary": "The paper introduces a novel self-supervised contrastive learning approach to generate universal adversarial perturbations for the Segment Anything Model (SAM), aiming to evaluate its adversarial robustness. While the method is conceptually novel and demonstrates potential effectiveness, the abstract lacks sufficient experimental detail and comparative analysis. The work is timely and addresses a relevant concern in foundation model security, but requires more rigorous evaluation and clarity on implementation to be considered for ICLR."
+}

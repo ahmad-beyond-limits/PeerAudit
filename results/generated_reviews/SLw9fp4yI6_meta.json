@@ -1,0 +1,41 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel inference framework (model arithmetic) enabling fine-grained control over LLM output without retraining or specialized datasets.",
+    "Demonstrates superior performance over state-of-the-art on toxicity reduction, a critical real-world application.",
+    "Extends speculative sampling to the framework, enabling efficient multi-model composition with minimal overhead.",
+    "Open-source implementation available, facilitating community adoption and further research."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: no equations, architecture diagrams, or experimental setup details.",
+    "No comparative analysis against recent baselines beyond toxicity reduction; broader evaluation is missing.",
+    "Potential for misuse or unintended bias amplification is not addressed, despite the focus on toxicity reduction.",
+    "Limited discussion on computational cost, model size, or latency trade-offs, with 'marginal overhead' not substantiated."
+  ],
+  "Questions": [
+    "Could you provide a brief technical overview of how model arithmetic operates — e.g., what are the core mathematical operations used to compose or bias models?",
+    "What are the specific metrics used for toxicity reduction, and how do they compare to existing benchmarks?",
+    "Are there any known limitations or trade-offs in terms of model size, latency, or accuracy when using model arithmetic?",
+    "How does model arithmetic compare to recent methods like LoRA, prompt engineering, or other control techniques in terms of computational cost and accuracy?"
+  ],
+  "Summary": "The paper presents a compelling novel inference framework for controlled text generation via language model arithmetic, offering practical advantages over existing methods. While the abstract highlights strong potential and real-world impact, it lacks technical depth, experimental detail, and ethical discussion. The framework’s efficiency and control capabilities are promising, but without clearer methodology, broader comparisons, and explicit safety considerations, the contribution remains partially evaluated. With targeted revisions to address these gaps, the work could be highly impactful and suitable for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 148.25,
+    "tokens_prompt": 2308,
+    "tokens_generated": 470,
+    "dry_run": false,
+    "error": null
+  }
+}

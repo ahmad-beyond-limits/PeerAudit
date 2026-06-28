@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel framework for fair domain generalization with arbitrary sensitive attributes, reducing the computational burden from 2^n models to a single model.",
+    "Proposes a dual representation learning approach — domain-invariant and selective domain-invariant — to decouple generalization and fairness transfer, enabling scalability.",
+    "Demonstrates superior performance over state-of-the-art methods across multiple experimental settings, indicating practical utility and effectiveness."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical implementation details (architecture, loss functions, hyperparameters) necessary for full reproducibility.",
+    "No ablation studies or comparative analysis against other multi-attribute fairness methods or baselines.",
+    "Limited theoretical justification for the selective domain-invariant representation and its role in enforcing fairness across domains with varying sensitive attributes.",
+    "No discussion of computational cost, scalability, or real-world deployment constraints, particularly for large n or complex attribute combinations."
+  ],
+  "Questions": [
+    "Could you provide detailed implementation details (architecture, training procedure, hyperparameters) to enable full reproducibility?",
+    "Are there ablation studies or comparative analyses against other multi-attribute fairness methods or baselines?",
+    "Could you clarify the theoretical justification for the selective domain-invariant representation and how it enforces fairness across domains with different sensitive attributes?",
+    "How does the method handle domain shifts beyond attribute variation (e.g., distributional shifts), and what is its robustness under such conditions?"
+  ],
+  "Summary": "The paper presents a novel and impactful approach to fair domain generalization with arbitrary sensitive attributes, overcoming the 2^n model explosion problem and demonstrating strong empirical performance. However, the lack of detailed implementation, theoretical grounding, and comparative analysis limits its reproducibility and broader validation. The work is timely and significant, but requires substantial expansion in technical detail and experimental rigor to meet ICLR standards. The consensus is to accept with strong conditions for revision.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 152.17,
+    "tokens_prompt": 2398,
+    "tokens_generated": 473,
+    "dry_run": false,
+    "error": null
+  }
+}

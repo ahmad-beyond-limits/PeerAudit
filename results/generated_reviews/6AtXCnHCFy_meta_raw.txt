@@ -1,0 +1,27 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel Load-Domain domain generalization framework tailored for real-world fault detection scenarios where fault patterns are rare or unseen, leveraging physical domain information (load magnitude).",
+    "Proposes FSN, a feature shift network that aligns with domain-specific physical attributes to improve generalization beyond training data, validated on CWRU and extended to MNIST.",
+    "Demonstrates competitive performance on a well-known industrial benchmark (CWRU) and shows potential for broader applicability."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: model architecture, training procedure, feature shift mechanism, and experimental design are not described, limiting reproducibility and comparative validity.",
+    "No comparison with state-of-the-art domain generalization methods in the LD setting, reducing benchmarking value and perceived novelty.",
+    "MNIST results are superficial; lack of ablation studies, sensitivity analyses, or detailed evaluation metrics to validate the proposed mechanism.",
+    "Limited discussion on limitations, scalability, or generalizability beyond the CWRU and MNIST datasets."
+  ],
+  "Questions": [
+    "Please provide detailed technical specifications of FSN’s architecture, feature shift mechanism, training protocol, and domain partitioning method (e.g., load ranges, operational conditions).",
+    "What are the specific evaluation metrics used? Are there ablation studies or sensitivity analyses to validate the contribution of load-based domain division?",
+    "How are 'adjacent source domains' defined? Is this based on load magnitude or other criteria? What is the mathematical formulation of the feature shift operation?"
+  ],
+  "Summary": "The paper proposes FSN, a feature shift network for Load-Domain domain generalization, targeting rare fault detection in industrial settings. While the concept is novel and grounded in physical domain information, the abstract lacks technical detail and experimental transparency, limiting reproducibility and comparative validity. The paper is promising but requires substantial elaboration to meet ICLR standards for rigor and clarity. With revisions addressing methodological depth, experimental design, and comparative benchmarks, this work could be highly impactful."
+}

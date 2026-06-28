@@ -1,0 +1,25 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel noise filtering framework using influence functions to improve NeRF robustness against distractors.",
+    "Combines influence functions with segmentation for refined pixel-level detection, enhancing precision.",
+    "Demonstrates effectiveness on both synthetic and natural datasets, indicating generalizability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the impact of noise filtering on 3D consistency metrics.",
+    "Does not compare against state-of-the-art methods in noise filtering or NeRF robustness, limiting benchmarking value.",
+    "Abstract does not specify implementation details or computational cost, which may affect reproducibility."
+  ],
+  "Questions": [
+    "What is the specific formulation of the influence function used, and how is it computed during training?",
+    "How does the segmentation module interact with the influence function? Is it a post-processing step or integrated into the network?"
+  ],
+  "Summary": "The paper introduces a noise filtering framework for NeRF using influence functions and segmentation to improve robustness against distractors. While the approach is conceptually sound and shows promise on benchmark datasets, the lack of comparative analysis, detailed implementation, and 3D consistency evaluation limits its impact. The method is novel but requires more rigorous experimental validation and clarity in methodology to be considered for ICLR."
+}

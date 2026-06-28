@@ -1,0 +1,166 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Why are hyperbolic neural networks effective? A study on hierarchical representation capability
+Abstract: Hyperbolic Neural Networks (HNNs), operating in hyperbolic space, have been widely applied in recent years, motivated by the existence of an optimal embedding in hyperbolic space that can preserve data hierarchical relationships (termed Hierarchical Representation Capability, HRC) more accurately than Euclidean space. However, there is no evidence to suggest that HNNs can achieve this theoretical optimal embedding, leading to much research being built on flawed motivations. In this paper, we propose a benchmark for evaluating HRC and conduct a comprehensive analysis of why HNNs are effective through large-scale experiments. Inspired by the analysis results, we propose several pre-training strategies to enhance HRC and improve the performance of downstream tasks, further validating the reliability of the analysis. Experiments show that HNNs cannot achieve the theoretical optimal embedding. The HRC is significantly affected by the optimization objectives and hierarchical structures, and enhancing HRC through pre-training strategies can significantly improve the performance of HNNs.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Addresses a critical gap in the literature by challenging the theoretical assumptions behind hyperbolic neural networks.",
+    "Proposes a benchmark and empirical analysis to evaluate hierarchical representation capability (HRC), which is novel and timely.",
+    "Introduces pre-training strategies to enhance HRC, offering practical improvements for downstream tasks."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology for the benchmark or experimental setup, making reproducibility difficult.",
+    "Abstract does not specify datasets, architectures, or optimization objectives used, limiting interpretability.",
+    "Claims of 'theoretical optimal embedding' are not formally defined or mathematically substantiated in the abstract."
+  ],
+  "Questions": [
+    "What specific datasets and architectures are used in the experiments? Please specify.",
+    "How is 'Hierarchical Representation Capability' (HRC) formally defined and measured? What metrics are used?",
+    "What are the baseline models and comparison methods used to evaluate the effectiveness of the proposed pre-training strategies?"
+  ],
+  "Summary": "The paper critically examines the theoretical foundations of hyperbolic neural networks and proposes a benchmark and pre-training strategies to improve hierarchical representation capability. While the work is timely and addresses an important gap, the lack of methodological detail and reproducibility constraints limits its immediate impact. The findings are promising but require more rigorous experimental reporting to be fully trusted.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 70.42,
+    "tokens_prompt": 658,
+    "tokens_generated": 358,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 3,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a benchmark to evaluate Hierarchical Representation Capability (HRC) in hyperbolic neural networks, addressing a critical gap in the field.",
+    "Conducts large-scale experiments to empirically validate claims about HNNs' limitations and effectiveness, providing actionable insights.",
+    "Introduces pre-training strategies to enhance HRC, offering practical improvements for downstream tasks and validating the analysis."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup, including hyperparameters, training protocols, and dataset specifics, limiting reproducibility.",
+    "Does not clearly define or justify the 'theoretical optimal embedding' claimed to be unattainable, reducing methodological rigor.",
+    "No statistical analysis or error bars reported for key results, making claims about HRC impact and pre-training efficacy less robust."
+  ],
+  "Questions": [
+    "What specific datasets and architectures were used in the experiments? Please provide full details for reproducibility.",
+    "How was the 'theoretical optimal embedding' defined? What is the mathematical basis for claiming it is unattainable?",
+    "Are the pre-training strategies described in detail? What are the hyperparameters, training schedules, and evaluation metrics used?"
+  ],
+  "Summary": "The paper addresses a foundational question in hyperbolic neural networks by proposing a benchmark and empirical analysis of hierarchical representation capability. While the contributions are novel and potentially impactful, the lack of experimental transparency and statistical rigor limits reproducibility and confidence in the claims. The paper is well-structured but requires more detail to be considered for ICLR acceptance.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 77.58,
+    "tokens_prompt": 684,
+    "tokens_generated": 402,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 3,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Provides a benchmark for evaluating hierarchical representation capability (HRC) in hyperbolic neural networks, addressing a gap in the field.",
+    "Conducts large-scale experiments to empirically validate claims about HNN effectiveness and identifies key factors affecting HRC.",
+    "Proposes pre-training strategies to enhance HRC, offering practical improvements for downstream tasks."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology for benchmark design and experimental setup, making reproducibility challenging.",
+    "Does not clearly distinguish between theoretical claims and empirical findings, potentially confusing readers.",
+    "Limited discussion on comparative performance against other non-hyperbolic models or baselines."
+  ],
+  "Questions": [
+    "What specific metrics or datasets were used to construct the HRC benchmark? How are hierarchical structures defined and measured?",
+    "How do the proposed pre-training strategies compare to existing methods in the literature? Are they novel or incremental?",
+    "Are there any ablation studies or sensitivity analyses to confirm the impact of optimization objectives and hierarchical structures on HRC?"
+  ],
+  "Summary": "The paper introduces a benchmark and empirical analysis to evaluate the hierarchical representation capability of hyperbolic neural networks, challenging the theoretical assumptions underpinning their popularity. It proposes practical pre-training strategies to improve performance, but lacks sufficient detail on methodology and comparative analysis, limiting its impact and reproducibility. Overall, it offers a valuable contribution to the field but requires more rigorous experimental design and discussion to be fully convincing.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 73.53,
+    "tokens_prompt": 663,
+    "tokens_generated": 381,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel noise filtering framework using influence functions to identify and remove noisy pixels in NeRF training, addressing a critical vulnerability in current methods.",
+    "Incorporates segmentation to refine pixel-level predictions, improving precision and robustness beyond previous loss-based approaches.",
+    "Demonstrates effectiveness on both synthetic and natural datasets, indicating generalizability across environments.",
+    "Addresses a practical and timely challenge in NeRF training, where data curation is difficult and distractors are common."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental comparison with state-of-the-art methods, making it hard to assess relative performance gains.",
+    "Abstract does not specify how influence functions are computed or integrated into the NeRF training pipeline, leaving implementation details unclear.",
+    "No mention of computational cost, training time, or scalability, which are important for practical deployment.",
+    "Does not address potential overfitting or bias introduced by the segmentation-based refinement step."
+  ],
+  "Questions": [
+    "How are influence functions computed and normalized? What is the computational cost of this step during training?",
+    "What is the impact of the segmentation module on model generalization? Are there ablation studies or qualitative visualizations?",
+    "Are there any comparisons with existing noise filtering or adversarial training methods for NeRF?",
+    "How does the method handle occlusions or partial visibility in scenes? Does it degrade performance in such cases?"
+  ],
+  "Summary": "The paper presents a promising approach to enhance NeRF robustness by filtering noisy pixels using influence functions and segmentation. The method addresses a key practical challenge in NeRF training and shows strong potential on benchmark datasets. However, the lack of detailed implementation, comparative analysis, and scalability information limits its immediate impact and reproducibility. With more experimental rigor and clarity on integration, this work could be a strong contender for ICLR."
+}

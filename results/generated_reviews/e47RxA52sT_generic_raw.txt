@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes novel doubly robust estimators that relax the strict unbiasedness condition, making them more practical in real-world settings with imperfect pseudo-labeling.",
+    "Introduces a principled propensity reconstruction learning approach with attention-based adaptive weighting, which effectively controls variance.",
+    "Empirical results on multiple datasets demonstrate clear performance gains over state-of-the-art methods.",
+    "Theoretical justification for unbiasedness under relaxed conditions adds robustness to the method's applicability."
+  ],
+  "Weaknesses": [
+    "Lack of detailed theoretical derivation or proof of unbiasedness under the proposed conditions, which may limit theoretical credibility.",
+    "Limited discussion on computational complexity or scalability of the proposed method, especially with attention mechanisms.",
+    "No comparison with other debiasing methods beyond doubly robust estimators, which may limit the broader context of contribution.",
+    "Abstract does not specify the nature of the inductive biases or how they are modeled — this is critical for understanding the method’s novelty."
+  ],
+  "Questions": [
+    "Could you provide a formal proof or derivation of the unbiasedness conditions under the proposed inductive biases?",
+    "How do the proposed methods compare to other debiasing techniques (e.g., covariate shift correction, importance weighting) in terms of bias-variance tradeoff?",
+    "Are the attention weights updated in a way that is theoretically justified, or is it purely empirical?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to relax the unbiasedness condition of doubly robust estimators in recommendation systems, addressing a key practical limitation in debiasing. The method introduces novel estimators and a principled learning framework that improves performance under imperfect pseudo-labeling. While the contributions are significant and well-motivated, the theoretical rigor and comparative analysis could be strengthened for broader impact."
+}

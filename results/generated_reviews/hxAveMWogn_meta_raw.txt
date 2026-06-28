@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel two-stage framework leveraging object-level motion averaging to mitigate point-level noise in long-term tracking, achieving up to 25% improvement on the TAP-Vid benchmark.",
+    "Demonstrates strong practical utility in downstream tasks such as video depth estimation and frame interpolation, highlighting broader applicability.",
+    "Effectively integrates state-of-the-art segmentation (SAM) with motion estimation in a principled, flexible manner for semantically grounded tracking."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation, ablation studies, and comparative analysis against multiple baselines, limiting reproducibility and generalizability claims.",
+    "Does not specify how fine-grained features are generated or preserved in stage (b), nor how motion averaging is computed or applied across frames.",
+    "No discussion of computational cost, scalability, or handling of occlusions, sparse regions, or mask inaccuracies — critical for real-world deployment.",
+    "Limited analysis of failure modes beyond the 1-pixel threshold, and no comparison with recent methods using similar object-level priors."
+  ],
+  "Questions": [
+    "Could you provide detailed implementation details including model architecture, training protocols, hyperparameters, and feature generation methodology for stage (b)?",
+    "What is the exact method for computing object-level motion averaging? Is it frame-wise or across frames? How is it applied to individual points?",
+    "Are there ablation studies comparing different segmentation methods, motion estimation strategies, or feature refinement techniques?",
+    "How does the method handle occlusions, partial object visibility, or sparse point regions? What is the computational complexity and scalability with video length/resolution?"
+  ],
+  "Summary": "InstaTAP presents a technically novel and impactful approach to improving point-level motion estimation by leveraging object-level motion averaging, achieving significant performance gains on the TAP-Vid benchmark and demonstrating utility in downstream tasks. While the core idea is sound and well-motivated, the paper lacks critical experimental rigor, implementation details, and comparative analysis needed for full reproducibility and validation. With targeted additions to clarify methodology, provide ablation studies, and address computational and failure-mode concerns, this work could be a strong contender for ICLR."
+}

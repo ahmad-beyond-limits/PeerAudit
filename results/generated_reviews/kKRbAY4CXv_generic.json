@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel method (NEKM) that integrates mathematical prior knowledge via pre-trained Green functions into neural network architectures for evolutionary PDEs.",
+    "Proposes a framework that reduces parameter count and computational cost by leveraging convolutional representations and operator splitting techniques.",
+    "Demonstrates efficacy on complex domains and manifolds, suggesting potential for broader scientific computing applications."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: no details on kernel formulation, network architecture, or training procedure are provided.",
+    "No comparison with existing state-of-the-art PDE solvers is mentioned, making it hard to assess relative performance or novelty.",
+    "Claims of 'serious reduction in parameters' and 'very efficient training' are vague without quantitative metrics or ablation studies.",
+    "No mention of convergence analysis, error bounds, or theoretical guarantees for the proposed method."
+  ],
+  "Questions": [
+    "What is the specific form of the evolutionary kernels being approximated? How are they constructed from Green functions?",
+    "Can you provide details on the neural network architecture (e.g., number of layers, activation functions, loss function) and training protocol?",
+    "Are there any experiments comparing NEKM with other DNN-based PDE solvers (e.g., PINN, FNO, etc.)?",
+    "What is the theoretical basis for the claimed reduction in parameters? Is there a mathematical justification for the use of pre-trained Green functions?"
+  ],
+  "Summary": "The paper proposes the Neural Evolutionary Kernel Method (NEKM) as a novel approach to solving evolutionary PDEs using DNNs with embedded mathematical priors via Green functions. While the concept is promising and potentially impactful for data-driven scientific computing, the abstract lacks sufficient technical detail, comparative analysis, and theoretical grounding to assess its novelty or effectiveness. The method’s claims of efficiency and accuracy are not substantiated with experimental or analytical evidence, limiting its immediate credibility for the ICLR community.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 91.28,
+    "tokens_prompt": 727,
+    "tokens_generated": 480,
+    "dry_run": false,
+    "error": null
+  }
+}

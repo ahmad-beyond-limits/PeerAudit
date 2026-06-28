@@ -1,0 +1,175 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Ask Again, Then Fail: Large Language Models’ Vacillations in Judgement
+Abstract: With the emergence of generative conversational large language models (LLMs) like ChatGPT, serving as virtual assistants in various fields, the stability and reliability of their responses have become crucial. However, during usage, it has been observed that these models tend to waver in their judgements when confronted with follow-up questions from users expressing skepticism or disagreement. In this work, we draw inspiration from questioning strategies in education and propose a \textsc{Follow-up Questioning Mechanism} along with two evaluation metrics to assess the judgement consistency of LLMs before and after exposure to disturbances. We evaluate the judgement consistency of ChatGPT, PaLM2-Bison, and Vicuna-13B under this mechanism across eight reasoning benchmarks. Empirical results show that even when the initial answers are correct, judgement consistency sharply decreases when LLMs face disturbances such as questioning, negation, or misleading. Additionally, we study these models' judgement consistency under various settings (sampling temperature and prompts) to validate this issue further, observing the impact of prompt tone and conducting an in-depth error analysis for deeper behavioral insights. Furthermore, we also explore several prompting methods to mitigate this issue and demonstrate their effectiveness.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and relevant problem: LLMs\u2019 vacillations in judgement under follow-up questioning, which is both empirically observed and theoretically motivated.",
+    "Proposes a structured evaluation framework with metrics and experimental settings that allow for comparative analysis across multiple LLMs and benchmarks.",
+    "Provides empirical results across multiple models and reasoning tasks, demonstrating consistent degradation in judgement consistency under disturbance.",
+    "Includes a thorough error analysis and explores prompting strategies to mitigate the issue, offering practical insights for model designers and users."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology in the abstract: specific prompt construction, sampling parameters, or evaluation protocol are not described, making reproducibility uncertain.",
+    "Does not specify the exact nature of the \u2018disturbance\u2019 prompts (e.g., negation, skepticism) or how they are generated \u2014 this is critical for evaluating generalizability.",
+    "No mention of baseline comparisons (e.g., against non-disturbed responses or other prompting strategies) in the abstract, limiting interpretability of results.",
+    "Limited discussion of potential biases or fairness implications of the questioning mechanism \u2014 though not explicitly ethical, this is a common concern in LLM evaluation."
+  ],
+  "Questions": [
+    "Could you clarify the exact construction of the follow-up questions and how they are generated (e.g., from a predefined set or dynamically crafted)?",
+    "What are the specific sampling parameters (temperature, top-k, etc.) used for each model and setting? Are they reported in the full paper?",
+    "Are there any comparisons to other prompting strategies or baselines (e.g., no follow-up, adversarial prompting, etc.) to contextualize the results?",
+    "How do the results generalize across different domains or user intents? Is there a qualitative analysis of the *types* of errors that occur?"
+  ],
+  "Summary": "The paper presents a timely and well-motivated investigation into the instability of LLM judgements under follow-up questioning, a phenomenon with practical implications for real-world deployment. The proposed evaluation framework and empirical results are compelling and contribute meaningfully to the field. However, the abstract lacks sufficient methodological detail to assess reproducibility or generalizability, and the ethical implications are not addressed. With more clarity on experimental design and baseline comparisons, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 103.84,
+    "tokens_prompt": 703,
+    "tokens_generated": 561,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel Follow-up Questioning Mechanism to evaluate LLM judgement consistency under disturbance, addressing a critical real-world concern.",
+    "Empirically evaluates multiple prominent LLMs across eight reasoning benchmarks, providing robust comparative results.",
+    "Includes detailed error analysis and sensitivity studies on sampling temperature and prompt tone, enhancing interpretability.",
+    "Proposes prompting methods to mitigate judgement vacillation, with empirical validation of effectiveness."
+  ],
+  "Weaknesses": [
+    "Lack of open-source code or detailed implementation details hinders full reproducibility.",
+    "No clear statement of evaluation protocols (e.g., prompt construction, sampling strategy, metric calculation) in the abstract or main text.",
+    "Limited discussion on potential biases or fairness implications of the questioning mechanism or prompting strategies.",
+    "No comparison with existing methods for improving LLM consistency or robustness under adversarial questioning."
+  ],
+  "Questions": [
+    "Could you provide the exact prompt templates used for the follow-up questioning mechanism? Are they publicly available?",
+    "What specific metrics were used to quantify judgement consistency, and how were they computed? Are they standard or novel?",
+    "Are the sampling temperature settings and prompt tones varied systematically, and if so, what is the range and granularity of variation?",
+    "How were the \u2018disturbance\u2019 conditions (questioning, negation, misleading) constructed? Were they controlled or user-generated?"
+  ],
+  "Summary": "The paper presents a timely and methodologically sound investigation into LLM judgement vacillation under questioning, offering novel evaluation tools and mitigation strategies. While the empirical results are compelling and the problem is significant, reproducibility and methodological transparency are currently limited, and ethical implications are not addressed. With clearer implementation details and broader comparisons, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 86.06,
+    "tokens_prompt": 729,
+    "tokens_generated": 450,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel evaluation mechanism for assessing LLM judgement consistency under questioning and disturbance, which is timely and relevant.",
+    "Empirically evaluates multiple prominent LLMs across reasoning benchmarks, providing clear insights into their behavioural instability.",
+    "Includes a thorough error analysis and explores prompting strategies to mitigate the observed instability, offering practical guidance.",
+    "Connects LLM behaviour to educational questioning strategies, suggesting broader theoretical relevance."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology for the evaluation metrics and prompting strategies, making reproducibility challenging.",
+    "Limited discussion on why this instability occurs \u2014 potential lack of deeper model architecture or training data analysis.",
+    "No comparison with other LLMs or baselines in terms of judgement consistency under similar conditions, reducing comparative context.",
+    "Abstract does not mention any ethical considerations, which is expected in ICLR but may be a gap for responsible AI research."
+  ],
+  "Questions": [
+    "Could you provide more details on the design and computation of the evaluation metrics used?",
+    "Are the prompting methods described in sufficient detail to allow replication? If not, what are the key parameters or strategies?",
+    "Is there any analysis of whether the instability is due to model architecture, training data, or prompt design?",
+    "How do the results compare to other LLMs or baselines in terms of judgement consistency under similar conditions?"
+  ],
+  "Summary": "The paper presents a novel and timely investigation into the instability of LLM judgements under questioning, using a structured evaluation framework and prompting interventions. The empirical results are compelling and offer practical insights, though the methodology and reproducibility are somewhat underdeveloped. The work is significant for improving LLM reliability in real-world applications, but requires more detailed reporting and comparative analysis to strengthen its impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 84.99,
+    "tokens_prompt": 708,
+    "tokens_generated": 448,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

@@ -1,0 +1,7 @@
+experiment.md
+experiment - Copy.md
+guide.md
+.env
+.venv/
+__pycache__/
+*.pyc

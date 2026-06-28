@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel degradation-free pre-training strategy that freezes shallow text encoder layers to preserve generalization, addressing a key limitation in current video foundation models.",
+    "Introduces TVTSv2 with up to 1B parameters and achieves state-of-the-art results on multiple video benchmarks without fine-tuning, demonstrating strong out-of-the-box performance.",
+    "Incorporates transcript sorting with masking for scalable training, offering a practical and efficient training objective for large video models.",
+    "Highlights a critical insight: language supervision distortion from overfitted text encoders harms video representation learning, which is under-explored in the literature."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the impact of freezing shallow layers — e.g., how much performance gain is attributable to this strategy?",
+    "Does not provide ablation studies or comparisons to other text encoder freezing strategies or alternatives (e.g., distillation, prompt tuning).",
+    "No discussion on computational cost or scalability of the proposed method beyond the stated model sizes.",
+    "Abstract does not specify which benchmarks are used, nor does it detail the zero-shot/linear protocol results beyond general claims."
+  ],
+  "Questions": [
+    "Could you provide more details on the transcript sorting task and how masking is applied? What is the exact masking strategy (e.g., temporal, spatial, or both)?",
+    "How do the results compare to other recent video foundation models (e.g., VideoMAE, VideoCLIP, etc.) in terms of zero-shot performance and computational efficiency?",
+    "What is the exact architecture of the frozen text encoder? Are there any architectural choices that limit generalization or introduce bias?"
+  ],
+  "Summary": "TVTSv2 presents a compelling approach to improving out-of-the-box performance in video foundation models by mitigating language supervision distortion through selective freezing of text encoder layers. The method achieves state-of-the-art results without fine-tuning, suggesting strong potential for practical deployment. However, the paper lacks detailed ablation studies, computational analysis, and benchmark specifics, which would strengthen its contribution. With more experimental rigor, this work could be highly impactful for the video foundation model community.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 102.13,
+    "tokens_prompt": 807,
+    "tokens_generated": 525,
+    "dry_run": false,
+    "error": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel instance-conditional reweighting method that unifies train- and test-time uncertainty-aware applications.",
+    "Uses a bilevel optimization framework with a meta-objective based on dropout variance, which is a principled approximation of Bayesian uncertainty.",
+    "Demonstrates strong empirical performance across diverse real-world settings and datasets, including medical imaging and domain adaptation.",
+    "Achieves significant gains over SOTA in selective classification and other tasks, including on large-scale pretrained models like PLEX."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical exposition on the bilevel optimization framework and convergence guarantees.",
+    "Does not provide a clear comparison with recent uncertainty calibration methods (e.g., entropy-based, MMD-based, or Monte Carlo dropout variants).",
+    "Limited discussion on computational cost or scalability of the method for large-scale deployment.",
+    "No ablation studies to isolate the contribution of the meta-objective vs. other reweighting strategies."
+  ],
+  "Questions": [
+    "Could you clarify how the bilevel optimization is implemented and whether it is solved via gradient descent or other methods?",
+    "Are there any theoretical guarantees regarding the convergence or stability of the meta-objective?",
+    "How does this method compare to existing uncertainty-aware training methods like Bayesian neural networks or Monte Carlo dropout?",
+    "What is the computational cost of the auxiliary network and reweighting step per instance?"
+  ],
+  "Summary": "The paper presents a novel, unified approach to modeling predictive uncertainty via instance-conditional reweighting, using a bilevel optimization framework with a dropout variance meta-objective. It demonstrates strong empirical performance across multiple real-world tasks and datasets, including medical imaging. While the method is technically novel and impactful, the lack of detailed technical exposition and comparative analysis with recent methods limits its immediate impact and reproducibility. The paper is recommended for acceptance with minor revisions to clarify implementation and theoretical foundations.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 88.87,
+    "tokens_prompt": 703,
+    "tokens_generated": 470,
+    "dry_run": false,
+    "error": null
+  }
+}

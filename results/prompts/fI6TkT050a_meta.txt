@@ -1,0 +1,171 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Tracking Cognitive Development of Large Language Models
+Abstract: Large Language Models (LLMs) have recently shown tremendous performance on a large variety of Natural Language Processing tasks, ranging from text comprehension to mathematical problems.  However, the mechanism regarding why and how such performance has been achieved remains unknown, and it is unclear whether LLMs can achieve human-like cognitive abilities or whether these models are still fundamentally limited. To bridge this gap, we introduce Piaget's Theory of Cognitive Development (PTC) as a tool to reveal the development of cognitive abilities of LLMs. We construct a benchmark (CogLM) based on the scenario experiments in PTC to evaluate the cognitive level of LLMs, covering 10 abilities and 1220 questions created by more than 20 human experts. Through extensive experiments across multiple LLMs on CogLM, we find that: (1) Human-like cognitive abilities have emerged in State-of-the-art LLMs (GPT4), comparable to those of 20-year-old humans. (2) The parameter size and optimization objective are two key factors affecting the cognitive abilities of LLMs. (3) The ability of downstream tasks highly depends on the level of cognitive abilities. These findings provide guidance for the future development of advanced abilities of LLMs from the perspective of ability evolution, and shed light on the mystery behind the emergence of advanced abilities of LLMs.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 5,
+  "Confidence": 3,
+  "Soundness": 2,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel framework linking Piaget\u2019s cognitive development theory to LLM evaluation.",
+    "Constructs a comprehensive benchmark (CogLM) with 1220 questions across 10 abilities, validated by human experts.",
+    "Provides empirical insights into how LLMs\u2019 cognitive abilities correlate with parameter size and optimization objectives."
+  ],
+  "Weaknesses": [
+    "Lack of theoretical grounding in how Piaget\u2019s stages map to LLM architecture or training dynamics.",
+    "Claims of 'human-like cognitive abilities' are not empirically substantiated with detailed cognitive metrics or stage-by-stage analysis.",
+    "No discussion of limitations, biases, or potential overfitting in the benchmark or model performance.",
+    "No comparative analysis with other cognitive frameworks or benchmarks for LLMs."
+  ],
+  "Questions": [
+    "How are the cognitive stages from Piaget mapped to the LLM\u2019s internal representations or training objectives?",
+    "What is the methodology for evaluating 'cognitive level'\u2014is it based on task performance, reasoning depth, or something else?",
+    "Are the 10 abilities defined in a way that is orthogonal or measurable across different LLMs?",
+    "How do the results compare to other recent LLM cognitive benchmarks (e.g., CogAgent, CogEval)?"
+  ],
+  "Summary": "The paper proposes a novel evaluation framework for LLMs based on Piaget\u2019s cognitive development theory, aiming to quantify cognitive abilities through a custom benchmark. While the work is conceptually innovative and includes a large-scale evaluation, the theoretical grounding and empirical validation are insufficient to support the claimed 'human-like' cognitive parity. The results are intriguing but lack methodological rigor and comparative analysis, limiting their impact and reproducibility. Overall, the paper is promising but requires substantial revision to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.22,
+    "tokens_prompt": 731,
+    "tokens_generated": 455,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 3,
+  "Soundness": 2,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel benchmark (CogLM) based on Piaget\u2019s theory to evaluate cognitive development in LLMs.",
+    "Provides empirical insights into how LLMs\u2019 cognitive abilities correlate with parameter size and optimization objectives.",
+    "Connects LLM performance to human cognitive development, offering a new theoretical lens for understanding model capabilities."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology for constructing the CogLM benchmark, including question design, scoring, and alignment with Piaget\u2019s stages.",
+    "No statistical analysis or confidence intervals reported for claims about cognitive equivalence to 20-year-old humans.",
+    "No open-source code or detailed implementation details provided, limiting reproducibility.",
+    "Claims about 'human-like cognitive abilities' are vague and not empirically validated with controlled comparisons or baselines."
+  ],
+  "Questions": [
+    "What is the exact methodology for aligning the 1220 questions with Piaget\u2019s cognitive stages? How were the questions designed and validated by human experts?",
+    "What is the evaluation protocol for cognitive ability? How are scores computed, and how are they normalized across models?",
+    "Are there any control experiments or baselines (e.g., smaller models, different training objectives) to isolate the effect of parameter size and optimization?",
+    "How were the results validated against human performance? Were human subjects tested on the same questions, and if so, what was their cognitive level?"
+  ],
+  "Summary": "The paper proposes a novel framework to evaluate LLMs\u2019 cognitive development using Piaget\u2019s theory, with a custom benchmark (CogLM). While the conceptual contribution is intriguing, the experimental design lacks transparency, statistical rigor, and reproducibility. The claims about human-like cognitive abilities are not sufficiently substantiated, and the methodology for benchmark construction is under-specified. With more detail and validation, this work could be highly impactful, but as is, it falls short of ICLR standards for reproducibility and soundness.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 92.92,
+    "tokens_prompt": 757,
+    "tokens_generated": 487,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel benchmark (CogLM) based on Piaget\u2019s theory to evaluate cognitive development in LLMs.",
+    "Provides empirical insights into how LLMs develop cognitive abilities comparable to human adolescents.",
+    "Highlights key factors (parameter size, optimization objective) influencing cognitive performance."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology for constructing the benchmark or defining cognitive abilities quantitatively.",
+    "Limited discussion on limitations or potential biases in the human expert-created questions.",
+    "No comparative analysis with other cognitive frameworks or benchmarks for LLMs.",
+    "No clear statement on how the results generalize across different LLM architectures or training data."
+  ],
+  "Questions": [
+    "What is the exact definition of 'cognitive ability' used in the benchmark? How are these abilities mapped to Piaget\u2019s stages?",
+    "Are the 1220 questions validated for fairness, cultural neutrality, or alignment with Piaget\u2019s original scenarios?",
+    "How do the results compare to other recent cognitive benchmarks for LLMs (e.g., CogAgent, CogEval)?"
+  ],
+  "Summary": "The paper proposes a novel benchmark (CogLM) grounded in Piaget\u2019s theory to assess cognitive development in LLMs, finding that GPT-4 exhibits human-like cognitive abilities comparable to 20-year-olds. While the work is conceptually innovative and offers useful insights into LLM evolution, methodological details are insufficient, reproducibility is unclear, and comparative benchmarks are missing. The findings are promising but require deeper validation and broader contextualization.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 79.3,
+    "tokens_prompt": 736,
+    "tokens_generated": 406,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel two-stage framework that leverages object-level motion averaging to mitigate point-level noise in long-term tracking.",
+    "Demonstrates significant performance gains (up to 25% improvement at 1-pixel error threshold) on the TAP-Vid benchmark.",
+    "Shows practical utility in downstream tasks like depth estimation and frame interpolation, highlighting broader applicability.",
+    "Uses SAM for point-prompted segmentation, enabling flexible and semantically grounded object masking."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., model architecture, training protocols, hyperparameters) that would aid reproducibility.",
+    "Does not provide ablation studies or comparative analysis against multiple baselines beyond SOTA, limiting generalizability claims.",
+    "No discussion of computational cost or scalability, which is critical for real-world deployment.",
+    "Abstract does not specify how fine-grained feature generation in stage (b) is implemented or what features are preserved."
+  ],
+  "Questions": [
+    "Could you provide the model architecture, training details, and hyperparameters used for reproducibility?",
+    "What is the exact method for generating fine-grained features in stage (b)? How are high-frequency details preserved?",
+    "Are there ablation studies comparing different object segmentation methods or motion estimation strategies?",
+    "How do the results compare to other recent methods on the TAP-Vid benchmark beyond the 1-pixel threshold?"
+  ],
+  "Summary": "InstaTAP presents a compelling approach to improve point-level motion estimation by leveraging object-level motion averaging, achieving significant performance gains on the TAP-Vid benchmark. The method is well-conceived and demonstrates strong potential for downstream applications. However, the lack of detailed implementation and ablation studies limits reproducibility and comparative rigor. With more technical details and validation, this work could be a strong contender for ICLR."
+}

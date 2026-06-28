@@ -1,0 +1,27 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel geometric pretraining paradigm (LEGO) using tetrahedrons as semantic units, aligning with recent advances in self-supervised learning for 3D molecular data.",
+    "Proposes a two-step reconstruction process (orientation + internal arrangement) that captures both spatial and functional semantics.",
+    "Addresses the atom-bond inconsistency problem by explicitly generating edges during pretraining, improving structural fidelity.",
+    "Demonstrates effectiveness on molecular property prediction tasks, suggesting practical utility in drug discovery."
+  ],
+  "Weaknesses": [
+    "Lack of detailed experimental setup or ablation studies to rigorously validate the contribution of each component (e.g., orientation prediction vs. internal arrangement).",
+    "Limited discussion on computational cost or scalability of the method for large molecules or high-throughput settings.",
+    "No comparison with state-of-the-art methods in the same pretraining paradigm (e.g., other 3D denoising or graph-based self-supervised methods)."
+  ],
+  "Questions": [
+    "Could you provide more details on how the tetrahedron selection is determined and whether it is consistent across different molecular types?",
+    "What is the size of the training dataset and how is it sampled? Are there any biases or limitations in the data distribution?",
+    "How does LEGO compare to existing 3D self-supervised methods (e.g., 3D-MLP, GraphSAGE, or other graph-based pretraining methods)?"
+  ],
+  "Summary": "The paper presents LEGO, a novel 3D molecular pretraining method based on tetrahedron-based geometric generation. It offers a geometrically grounded approach to self-supervised learning, addressing structural inconsistencies and leveraging positional and functional semantics. The method shows promise in molecular property prediction, but lacks comparative analysis and detailed experimental validation. Overall, it is a well-motivated and technically sound contribution with high potential impact."
+}

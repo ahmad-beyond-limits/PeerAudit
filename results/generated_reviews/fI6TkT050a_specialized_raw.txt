@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 3,
+  "Soundness": 2,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel benchmark (CogLM) based on Piaget’s theory to evaluate cognitive development in LLMs.",
+    "Provides empirical insights into how LLMs’ cognitive abilities correlate with parameter size and optimization objectives.",
+    "Connects LLM performance to human cognitive development, offering a new theoretical lens for understanding model capabilities."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology for constructing the CogLM benchmark, including question design, scoring, and alignment with Piaget’s stages.",
+    "No statistical analysis or confidence intervals reported for claims about cognitive equivalence to 20-year-old humans.",
+    "No open-source code or detailed implementation details provided, limiting reproducibility.",
+    "Claims about 'human-like cognitive abilities' are vague and not empirically validated with controlled comparisons or baselines."
+  ],
+  "Questions": [
+    "What is the exact methodology for aligning the 1220 questions with Piaget’s cognitive stages? How were the questions designed and validated by human experts?",
+    "What is the evaluation protocol for cognitive ability? How are scores computed, and how are they normalized across models?",
+    "Are there any control experiments or baselines (e.g., smaller models, different training objectives) to isolate the effect of parameter size and optimization?",
+    "How were the results validated against human performance? Were human subjects tested on the same questions, and if so, what was their cognitive level?"
+  ],
+  "Summary": "The paper proposes a novel framework to evaluate LLMs’ cognitive development using Piaget’s theory, with a custom benchmark (CogLM). While the conceptual contribution is intriguing, the experimental design lacks transparency, statistical rigor, and reproducibility. The claims about human-like cognitive abilities are not sufficiently substantiated, and the methodology for benchmark construction is under-specified. With more detail and validation, this work could be highly impactful, but as is, it falls short of ICLR standards for reproducibility and soundness."
+}

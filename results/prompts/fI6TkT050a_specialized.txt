@@ -1,0 +1,40 @@
+SYSTEM PROMPT:
+You are an experienced scientific peer reviewer for the ICLR conference.
+Your role is a reproducibility-focused reviewer. In your review, you must heavily prioritize evaluating experimental design, methodological transparency, implementation details, statistical validity, and reproducibility. While doing so, you must still complete all criteria in the general review rubric.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Review the paper with the following details:
+
+Title: Tracking Cognitive Development of Large Language Models
+Abstract: Large Language Models (LLMs) have recently shown tremendous performance on a large variety of Natural Language Processing tasks, ranging from text comprehension to mathematical problems.  However, the mechanism regarding why and how such performance has been achieved remains unknown, and it is unclear whether LLMs can achieve human-like cognitive abilities or whether these models are still fundamentally limited. To bridge this gap, we introduce Piaget's Theory of Cognitive Development (PTC) as a tool to reveal the development of cognitive abilities of LLMs. We construct a benchmark (CogLM) based on the scenario experiments in PTC to evaluate the cognitive level of LLMs, covering 10 abilities and 1220 questions created by more than 20 human experts. Through extensive experiments across multiple LLMs on CogLM, we find that: (1) Human-like cognitive abilities have emerged in State-of-the-art LLMs (GPT4), comparable to those of 20-year-old humans. (2) The parameter size and optimization objective are two key factors affecting the cognitive abilities of LLMs. (3) The ability of downstream tasks highly depends on the level of cognitive abilities. These findings provide guidance for the future development of advanced abilities of LLMs from the perspective of ability evolution, and shed light on the mystery behind the emergence of advanced abilities of LLMs.
+
+Your response must be a single, valid JSON object matching this schema exactly. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept). ICLR scale: 1, 3, 5, 6, 8, 10>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor/cannot reproduce) to 3 (excellent/easy to reproduce)>,
+  "Ethics Statement Present": <boolean: true if the abstract indicates ethics considerations or mentions an ethics statement, else false>,
+  "Ethics Statement Quality": <integer from 1 (poor) to 3 (excellent), or null if "Ethics Statement Present" is false>,
+  "Strengths": [
+    "<strength point 1>",
+    "<strength point 2>",
+    ...
+  ],
+  "Weaknesses": [
+    "<weakness point 1>",
+    "<weakness point 2>",
+    ...
+  ],
+  "Questions": [
+    "<question or clarification request 1>",
+    "<question or clarification request 2>",
+    ...
+  ],
+  "Summary": "<a brief summary paragraph of the paper's core contributions and your overall review assessment>"
+}

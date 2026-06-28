@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel geometric transformation framework for PINNs, enabling robust handling of complex and manifold geometries.",
+    "Demonstrates effectiveness on diverse physical problems including surfaces, spirals, and fluid dynamics in deformed domains.",
+    "Enables direct shape optimization during training, which is a significant advancement for PDE modeling on parametrized geometries."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the diffeomorphism implementation and derivative adaptation mechanism.",
+    "No comparison with state-of-the-art PINN methods or baselines is provided, limiting evaluation rigor.",
+    "Limited discussion on computational cost, scalability, or convergence behavior under geometric perturbations."
+  ],
+  "Questions": [
+    "Could you elaborate on how the diffeomorphism is constructed or parameterized? Is it learned or predefined?",
+    "Are there any numerical experiments comparing your method against standard PINNs or other geometric PDE solvers?",
+    "How does the method handle non-differentiable or singular geometries? Are there any failure cases or edge cases?"
+  ],
+  "Summary": "The paper presents a promising extension of PINNs to handle geometric transformations and manifolds, with strong potential for applications in scientific computing. While the conceptual contribution is novel and well-motivated, the technical details and comparative evaluation are insufficient to fully assess its impact or robustness. With more experimental validation and clearer implementation details, this work could be a strong contender for ICLR."
+}

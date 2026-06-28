@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel evaluation metric (IWO) that assesses orthogonality of learned representations without requiring alignment with canonical basis, addressing a key limitation in current disentanglement metrics.",
+    "Proposes Latent Orthogonal Analysis (LOA) as a foundational method to identify subspace encodings of data generating factors, enabling more flexible and realistic evaluation.",
+    "Demonstrates superior performance compared to existing metrics across synthetic and real-world datasets, with strong correlation to downstream task performance.",
+    "Addresses a practical gap in representation learning by evaluating representations independently of downstream tasks, enhancing generalizability and interpretability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or statistical validation for IWO’s superiority — e.g., p-values, confidence intervals, or ablation studies.",
+    "Does not clearly articulate how LOA handles high-dimensional or non-linear subspaces, nor how it ensures uniqueness or stability of the identified bases.",
+    "Limited discussion on computational cost or scalability of IWO/LOA, which may be critical for practical deployment.",
+    "No comparison to other disentanglement metrics (e.g., VAE-based, InfoNCE, or mutual information-based) in terms of theoretical guarantees or theoretical bounds."
+  ],
+  "Questions": [
+    "Could you provide a theoretical justification for why IWO is a better measure of orthogonality than existing metrics, especially in non-canonical or high-dimensional settings?",
+    "What is the computational complexity of LOA and IWO? Are they scalable to large datasets or high-dimensional latent spaces?",
+    "Are there any known limitations or assumptions in LOA that might affect its generalizability across different architectures or data types?"
+  ],
+  "Summary": "The paper proposes a novel evaluation framework (IWO) for learned representations based on orthogonality of subspaces encoding data generating factors, without requiring alignment with canonical basis. This addresses a critical limitation in current disentanglement metrics and shows strong correlation with downstream performance. While the method is theoretically sound and empirically compelling, further theoretical justification, computational analysis, and comparative studies are needed to solidify its impact and reproducibility. Overall, this is a high-quality contribution with significant potential for the field."
+}

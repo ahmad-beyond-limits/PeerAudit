@@ -1,0 +1,170 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Rethinking and Extending the Probabilistic Inference Capacity of GNNs
+Abstract: Designing expressive Graph Neural Networks (GNNs) is an important topic in graph machine learning fields. Despite the existence of numerous approaches proposed to enhance GNNs based on Weisfeiler-Lehman (WL) tests, what GNNs can and cannot learn still lacks a deeper understanding. This paper adopts a fundamentally different approach to examine the expressive power of GNNs from a probabilistic perspective. By establishing connections between GNNs' predictions and the central inference problems of probabilistic graphical models (PGMs), we can analyze previous GNN variants with a novel hierarchical framework and gain new insights into their node-level and link-level behaviors. Additionally, we introduce novel methods that can provably enhance GNNs' ability to capture complex dependencies and make complex predictions. Experiments on both synthetic and real-world datasets demonstrate the effectiveness of our approaches.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel probabilistic inference perspective to analyze GNN expressive power, offering a fresh theoretical framework.",
+    "Connects GNNs to probabilistic graphical models, enabling deeper analysis of node and link-level behaviors.",
+    "Proposes provably enhanced methods for capturing complex dependencies, which is a significant theoretical contribution.",
+    "Demonstrates effectiveness on both synthetic and real-world datasets, suggesting practical relevance."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth; insufficient detail on the mathematical framework or proof structure.",
+    "No mention of baseline comparisons or ablation studies to isolate the contribution of the proposed methods.",
+    "Limited discussion on computational complexity or scalability of the proposed methods.",
+    "No clear statement on how the results compare to existing GNN variants in terms of expressive power or performance."
+  ],
+  "Questions": [
+    "What is the formal definition of 'probabilistic inference capacity' in this context? How is it measured or bounded?",
+    "Can you provide a concrete example of how the hierarchical framework differentiates between existing GNN variants?",
+    "What are the key assumptions or limitations of the probabilistic model connections made in the paper?",
+    "Are there any known counterexamples or edge cases where the proposed methods fail or are less effective?"
+  ],
+  "Summary": "The paper presents a novel theoretical approach to understanding and enhancing GNN expressive power through probabilistic inference, offering a promising direction for future research. While the abstract conveys strong potential, the technical depth and experimental rigor are not clearly articulated, raising concerns about reproducibility and comparative effectiveness. With more detailed methodology and clearer experimental comparisons, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 79.75,
+    "tokens_prompt": 634,
+    "tokens_generated": 424,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel probabilistic inference framework to analyze GNN expressive power, offering a fresh perspective beyond traditional WL-based approaches.",
+    "Proposes methods that can provably enhance GNNs' capacity to capture complex dependencies, which is a significant theoretical contribution.",
+    "Includes experiments on both synthetic and real-world datasets, demonstrating practical effectiveness."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details and code availability, making reproducibility difficult.",
+    "Theoretical analysis is abstract and lacks concrete examples or formal proofs to ground claims in probabilistic graphical models.",
+    "Limited discussion on computational cost or scalability of proposed methods, which is critical for practical adoption."
+  ],
+  "Questions": [
+    "Could you provide the exact mathematical formulation of the probabilistic inference framework and how it connects to GNNs?",
+    "Are the proposed methods theoretically proven to improve expressive power, or are they only empirically validated?",
+    "What are the computational trade-offs of the proposed methods? Are they scalable to large graphs?"
+  ],
+  "Summary": "The paper presents a novel probabilistic framework to analyze and enhance GNN expressive power, offering theoretical and empirical insights. However, the lack of implementation details and formal proofs limits reproducibility and theoretical grounding. The contribution is significant but requires more clarity and rigor to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 69.41,
+    "tokens_prompt": 660,
+    "tokens_generated": 353,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel probabilistic inference framework to analyze GNN expressive power, offering fresh theoretical insights.",
+    "Proposes methods that provably enhance GNNs' capacity to capture complex dependencies, addressing a key open problem.",
+    "Demonstrates effectiveness on both synthetic and real-world datasets, supporting practical relevance.",
+    "Connects GNNs to probabilistic graphical models, bridging graph learning with probabilistic reasoning."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical exposition in the abstract, making it hard to assess the novelty or rigor of the core contributions.",
+    "No mention of baselines or comparison against state-of-the-art GNNs in the abstract, limiting immediate impact assessment.",
+    "Potential lack of experimental depth: no mention of ablation studies or sensitivity analyses in abstract."
+  ],
+  "Questions": [
+    "Could you clarify how the proposed methods differ from existing GNN architectures in terms of inference capacity and computational cost?",
+    "Are the theoretical guarantees of enhanced expressive power formally proven or empirically validated? What are the assumptions?",
+    "How do the proposed methods compare to recent GNNs that use attention or message passing with probabilistic reasoning?"
+  ],
+  "Summary": "The paper presents a novel probabilistic framework to analyze and enhance the expressive power of GNNs, connecting them to inference problems in probabilistic graphical models. The contributions are theoretically grounded and empirically validated, offering significant insight into GNN limitations and potential. However, the abstract lacks sufficient detail to assess technical depth or experimental rigor, and reproducibility is not clearly addressed. Overall, this is a promising and timely contribution to the field.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.47,
+    "tokens_prompt": 639,
+    "tokens_generated": 417,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

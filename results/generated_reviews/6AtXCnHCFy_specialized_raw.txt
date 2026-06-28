@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel domain generalization framework (Load-Domain) tailored for rare fault scenarios in industrial settings.",
+    "Proposes FSN, a feature shift network that leverages physical domain labels (load magnitude) to improve generalization beyond training domains.",
+    "Demonstrates competitive performance on CWRU bearing dataset and shows promise on MNIST, suggesting broader applicability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including domain splits, hyperparameters, and evaluation metrics, making reproducibility difficult.",
+    "No comparison with state-of-the-art domain generalization methods beyond the LD setting, limiting benchmarking value.",
+    "Abstract lacks technical depth; methodological details and implementation choices are not disclosed."
+  ],
+  "Questions": [
+    "What is the exact domain partitioning method used for load-based domains in CWRU? How are the domains defined (e.g., load ranges, operational conditions)?",
+    "Are the feature shift operations explicitly defined (e.g., linear transformation, neural network layer, or other)? What is the architecture of FSN?",
+    "What are the specific metrics used for evaluation? How is performance measured across domains? Are there ablation studies or sensitivity analyses?"
+  ],
+  "Summary": "The paper proposes FSN for Load-Domain domain generalization, targeting rare fault detection in industrial settings. While the concept is novel and grounded in physical domain labels, the lack of methodological detail and experimental transparency limits reproducibility and comparative validity. The paper is promising but requires substantial elaboration to meet ICLR standards for reproducibility and rigor."
+}

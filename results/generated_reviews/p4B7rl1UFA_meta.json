@@ -1,0 +1,44 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Addresses a critical bottleneck in training large language models: memory efficiency without sacrificing performance.",
+    "Introduces AdaLomo, which combines adaptive learning rates with low-memory techniques, offering a practical solution for hardware-constrained environments.",
+    "Empirically demonstrates parity with AdamW, a state-of-the-art optimizer, indicating strong practical relevance.",
+    "Proposes novel techniques like grouped update normalization and non-negative matrix factorization for second-order moment estimation, which are technically novel and potentially impactful."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the non-negative matrix factorization implementation and its convergence guarantees.",
+    "Does not provide a comparative analysis with other low-memory optimizers (e.g., LOMO, LAMB, etc.) to contextualize the innovation.",
+    "No statistical significance reporting (e.g., p-values, confidence intervals) for experimental results.",
+    "No discussion of computational cost or scalability of AdaLomo compared to AdamW or other optimizers.",
+    "No ablation studies or sensitivity analyses to evaluate the contribution of individual components (adaptive learning rate, normalization, NMF)."
+  ],
+  "Questions": [
+    "Can you clarify how the non-negative matrix factorization is applied to estimate second-order moments and why it is suitable for this context?",
+    "What is the computational overhead of AdaLomo compared to AdamW? Is it acceptable for practical deployment?",
+    "Are there any ablation studies or sensitivity analyses to show the contribution of each component (adaptive learning rate, normalization, NMF) to performance?",
+    "How does AdaLomo perform on models larger than the ones tested? Is there evidence of scalability?",
+    "Are the experiments conducted on public benchmarks? If so, which ones? What are the exact training settings (batch size, epochs, learning rate schedules)?",
+    "What is the effect of grouped update normalization on convergence? Are there any theoretical guarantees or empirical comparisons with standard normalization?"
+  ],
+  "Summary": "AdaLomo presents a promising approach to reduce memory overhead in large language model training while maintaining performance comparable to AdamW. The method leverages adaptive learning rates and non-negative matrix factorization for efficient second-order moment estimation. While the core idea is well-motivated and empirically supported, further theoretical grounding, comparative analysis with existing low-memory optimizers, and detailed implementation details are required to strengthen the contribution. The paper is clear and significant, but lacks depth in experimental rigor and computational cost analysis. With these additions, it could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 304.02,
+    "tokens_prompt": 2548,
+    "tokens_generated": 598,
+    "dry_run": false,
+    "error": null
+  }
+}

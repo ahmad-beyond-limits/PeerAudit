@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel, model-agnostic downsampling method that ensures shift equivariance without additional training, which is a significant theoretical and practical advancement.",
+    "Demonstrates improved performance on both image classification and semantic segmentation benchmarks, suggesting real-world utility.",
+    "Avoids the need for retraining, making the method easily applicable to existing architectures."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical details on how origin selection functions are computed or why they ensure shift equivariance — critical for reproducibility.",
+    "Claims of 'perfect shift invariance' and 'shift equivariance' are not rigorously defined or validated with mathematical proofs or empirical comparisons to baselines.",
+    "No comparison to existing shift-equivariant or shift-invariant methods (e.g., shift-invariant convolutions, pooling with symmetry constraints) is provided, reducing the perceived novelty."
+  ],
+  "Questions": [
+    "Can you provide a mathematical formulation of the origin selection functions and how they are derived from coordinate-independent statistics?",
+    "What is the computational cost of this method compared to standard downsampling? Is it practical for large-scale models?",
+    "Are there any known limitations or edge cases where this method fails to preserve shift equivariance?"
+  ],
+  "Summary": "The paper proposes a model-agnostic downsampling method that enforces shift equivariance in CNNs, potentially improving performance without retraining. While the idea is novel and promising, the abstract lacks sufficient technical detail and empirical validation to assess its robustness or generalizability. The method’s practical impact and theoretical soundness remain unclear without further elaboration or comparison to existing work."
+}

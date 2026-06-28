@@ -1,0 +1,40 @@
+SYSTEM PROMPT:
+You are an experienced scientific peer reviewer for the ICLR conference.
+Your role is a reproducibility-focused reviewer. In your review, you must heavily prioritize evaluating experimental design, methodological transparency, implementation details, statistical validity, and reproducibility. While doing so, you must still complete all criteria in the general review rubric.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Review the paper with the following details:
+
+Title: Beyond Disentanglement: On the Orthogonality of Learned Representations
+Abstract: Evaluating learned representations independently of designated downstream tasks is pivotal for crafting robust and adaptable algorithms across a diverse array of applications. Among such evaluations, the assessment of disentanglement in a learned representation has emerged as a significant technique. In a disentangled representation, independent data generating factors are encoded in mutually orthogonal subspaces, a characteristic enhancing numerous downstream applications, potentially bolstering interpretability, fairness, and robustness. However, a representation is often deemed well-disentangled if these orthogonal subspaces are one-dimensional and align with the canonical basis of the latent space – a powerful yet frequently challenging or unattainable condition in real-world scenarios – thus narrowing the applicability of disentanglement. Addressing this, we propose a novel evaluation scheme, Importance-Weighted Orthogonality (IWO), to gauge the mutual orthogonality between subspaces encoding the data generating factors, irrespective of their dimensionality or alignment with the canonical basis. For that matter, we introduce a new method, Latent Orthogonal Analysis (LOA), which identifies the subspace encoding each data generating factor and establishes an importance-ranked basis spanning it, thereby forming the foundational bedrock for IWO. Through extensive comparisons of learned representations from synthetic and real-world datasets, we demonstrate that, relative to existing disentanglement metrics, IWO offers a superior assessment of orthogonality and exhibits stronger correlation with downstream task performance across a spectrum of applications.
+
+Your response must be a single, valid JSON object matching this schema exactly. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept). ICLR scale: 1, 3, 5, 6, 8, 10>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor/cannot reproduce) to 3 (excellent/easy to reproduce)>,
+  "Ethics Statement Present": <boolean: true if the abstract indicates ethics considerations or mentions an ethics statement, else false>,
+  "Ethics Statement Quality": <integer from 1 (poor) to 3 (excellent), or null if "Ethics Statement Present" is false>,
+  "Strengths": [
+    "<strength point 1>",
+    "<strength point 2>",
+    ...
+  ],
+  "Weaknesses": [
+    "<weakness point 1>",
+    "<weakness point 2>",
+    ...
+  ],
+  "Questions": [
+    "<question or clarification request 1>",
+    "<question or clarification request 2>",
+    ...
+  ],
+  "Summary": "<a brief summary paragraph of the paper's core contributions and your overall review assessment>"
+}

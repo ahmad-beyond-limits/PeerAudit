@@ -1,0 +1,31 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel evaluation framework (MedDisKEval) to assess clinical knowledge mastery in LLMs, addressing a critical gap in current benchmarks.",
+    "Constructs a large, disease-based knowledge base (MedDisK) covering 10,632 diseases across 18 clinical aspects, providing a rich and structured evaluation ground.",
+    "Provides empirical results showing significant inconsistencies between LLM outputs and knowledge base content, highlighting real-world clinical limitations.",
+    "Performs comparative analysis between medical LLMs and their backbone models, revealing performance degradation in clinical knowledge aspects."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology for similarity measurement between LLM outputs and MedDisK content — unclear if cosine similarity, semantic matching, or other metrics are used.",
+    "No description of how the knowledge base was curated, whether it was manually annotated, or if it includes conflicting or ambiguous medical information.",
+    "No statistical details on significance testing — sample sizes, p-values, confidence intervals, or effect sizes are missing, reducing credibility of claims.",
+    "No information on how clinical knowledge aspects were defined or prioritized — potential for arbitrary or biased selection.",
+    "No evaluation of model performance across different clinical scenarios or patient populations, limiting generalizability."
+  ],
+  "Questions": [
+    "What specific similarity metric was used to compare LLM-generated content with MedDisK? How was the similarity score computed and normalized?",
+    "How was the MedDisK knowledge base constructed? Were medical experts involved? Was it derived from existing sources or manually curated?",
+    "What statistical tests were used to assess the significance of the 50% inconsistency rate? What is the sample size and confidence level?",
+    "How were the 18 clinical knowledge aspects defined? Were they selected based on clinical relevance, diagnostic importance, or other criteria?",
+    "Are there any plans to release the MedDisK knowledge base or the evaluation code to enable reproducibility?"
+  ],
+  "Summary": "The paper proposes a novel framework to evaluate whether LLMs possess adequate clinical knowledge for real-world diagnostic assistance, using a large disease-based knowledge base. While the contributions are timely and methodologically novel, the lack of methodological detail, statistical rigor, and reproducibility information limits the impact and credibility of the findings. The paper is well-structured but requires substantial clarification to meet ICLR standards for reproducibility and scientific soundness."
+}

@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel instance-conditional reweighting method that unifies train- and test-time applications of uncertainty modeling.",
+    "Uses a bilevel optimization framework with a meta-objective based on dropout variance, which captures diverse uncertainty notions.",
+    "Demonstrates strong performance gains across multiple real-world settings and datasets, including medical imaging and domain adaptation.",
+    "Improves upon large-scale pretrained models like PLEX, indicating practical utility beyond theoretical novelty."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or ablation studies to isolate the contribution of the meta-objective vs. other components.",
+    "Does not clearly explain how the auxiliary network is trained or how instance weights are computed in practice.",
+    "Limited discussion on computational cost or scalability, which may be relevant for deployment."
+  ],
+  "Questions": [
+    "Could you clarify how the bilevel optimization is implemented and whether it is solved via gradient-based methods or other techniques?",
+    "Are there any comparisons with other uncertainty estimation methods (e.g., Monte Carlo dropout, ensembles, or Bayesian neural networks) in the experiments?"
+  ],
+  "Summary": "The paper introduces a novel framework for learning model uncertainty via instance-conditional reweighting, using a dropout variance-based meta-objective. It demonstrates strong empirical performance across diverse domains and settings, suggesting practical value. However, the experimental design and implementation details could be expanded for greater clarity and reproducibility."
+}

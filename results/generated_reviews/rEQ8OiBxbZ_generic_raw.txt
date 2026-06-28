@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel geometric pretraining paradigm (LEGO) using tetrahedrons as fundamental units, aligning with recent advances in self-supervised learning for 3D molecular data.",
+    "Proposes a two-step reconstruction process (orientation + internal arrangement) that captures both spatial and functional semantics, enhancing model expressiveness.",
+    "Addresses the atom-bond inconsistency problem by explicitly generating edges during pretraining, leveraging chemical graph structure as a prior.",
+    "Demonstrates effectiveness on molecular property prediction tasks, indicating practical utility in drug discovery applications."
+  ],
+  "Weaknesses": [
+    "Lack of detailed technical description of the geometric reconstruction mechanism and how tetrahedron perturbations are defined or sampled.",
+    "No comparison with existing state-of-the-art methods in the abstract, making it hard to assess relative performance or novelty.",
+    "Limited discussion on computational cost, scalability, or potential limitations of the tetrahedron-based representation.",
+    "No mention of how the model handles stereochemistry, heteroatoms, or complex functional groups beyond carbon skeletons."
+  ],
+  "Questions": [
+    "Can you clarify how the tetrahedron perturbations are sampled or defined? Are they based on atom types, bond angles, or geometric proximity?",
+    "What is the specific architecture of the model? How are the spatial orientation and internal arrangement predictions implemented?",
+    "How does LEGO handle molecules with non-tetrahedral atoms (e.g., nitrogen, oxygen, sulfur) or non-carbon skeletons?",
+    "Are there any ablation studies or comparisons with other self-supervised methods (e.g., MPNN, GraphSAGE, or recent 3D pretraining models) in the paper?"
+  ],
+  "Summary": "The paper presents LEGO, a novel self-supervised pretraining method for 3D molecular structures based on tetrahedron-based geometric generation. It addresses key challenges in molecular representation by explicitly modeling edges and using a two-step reconstruction process. The approach shows promise for improving molecular property prediction, but lacks technical depth, comparative analysis, and scalability discussion. With more detail on implementation and evaluation, it could be a strong contender for ICLR."
+}

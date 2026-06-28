@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel application of GNNs to model microbial communities directly from genomes, leveraging permutation invariance and combinatorial generalization.",
+    "Introduces a method to predict community abundance profiles without requiring growth curves, which is a significant simplification in the modeling pipeline.",
+    "Demonstrates generalization to unseen bacteria and community structures on real-world datasets, indicating strong inductive bias and transfer capability.",
+    "Includes a simulation framework to analyze effects of interaction strength, community size, and training data amount, providing deeper insight into model behavior."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or statistical validation for generalization claims, potentially limiting confidence in transfer performance.",
+    "Does not report baseline comparisons with other community modeling methods (e.g., matrix factorization, traditional machine learning models).",
+    "Simulation results are described qualitatively; quantitative analysis or ablation studies are missing to fully assess model sensitivity to parameters.",
+    "No discussion of computational complexity or scalability for large-scale microbial datasets."
+  ],
+  "Questions": [
+    "Could you provide more details on the simulation setup, including how interaction strengths are generated and how community sizes are varied?",
+    "What are the specific metrics used to evaluate generalization performance? Are there statistical tests or confidence intervals reported?",
+    "Are there any comparisons with existing methods for microbial community modeling, especially those that do not rely on growth curves?",
+    "How does the model handle noise or uncertainty in genomic data? Are there any robustness or sensitivity analyses?"
+  ],
+  "Summary": "The paper presents a promising approach to modeling microbial communities using GNNs, leveraging genomic data to predict community abundance profiles without growth curve dependencies. The method demonstrates generalization to unseen bacteria and community structures, and includes a simulation framework for parameter analysis. However, the experimental validation and comparative analysis are limited, and the reproducibility and robustness of the model are not thoroughly addressed. Overall, the work is novel and impactful, but requires more rigorous evaluation to meet ICLR standards."
+}

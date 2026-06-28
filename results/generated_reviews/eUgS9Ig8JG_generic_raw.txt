@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes SaNN, a scalable simplicial-aware neural network that avoids memory and runtime blowup in simplicial complexes, offering strong inductive bias.",
+    "Theoretical guarantees show SaNN is more powerful than WL and as powerful as SWL, with equivariance and simplicial-awareness properties.",
+    "Empirical results demonstrate state-of-the-art performance across trajectory prediction, simplicial closure, and graph classification tasks."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the pre-aggregation mechanism and how it preserves simplicial structure without incurring computational cost.",
+    "Theoretical comparison to SWL and WL is abstract; lacks concrete examples or proofs of equivalence or superiority in specific cases.",
+    "No discussion of computational trade-offs or limitations in real-world applications beyond numerical experiments."
+  ],
+  "Questions": [
+    "Can you elaborate on how the pre-aggregation step is computed and how it ensures equivariance and simplicial-awareness without requiring full simplicial complex traversal?",
+    "What are the specific conditions under which SaNN is provably more powerful than WL? Are these conditions tight or generalizable?",
+    "Are there any ablation studies or comparisons to other scalable simplicial models (e.g., SNNs with pruning or sampling) to contextualize SaNN’s advantages?"
+  ],
+  "Summary": "SaNN presents a novel, scalable framework for simplicial neural networks that circumvents the computational burden of traditional SNNs by leveraging pre-aggregated features. The paper offers strong theoretical guarantees and compelling empirical results, positioning SaNN as a significant advance in higher-order graph representation learning. However, technical depth and comparative analysis with existing methods are needed to fully substantiate its claims."
+}

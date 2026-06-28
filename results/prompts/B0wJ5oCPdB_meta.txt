@@ -1,0 +1,166 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Chain-of-Symbol Prompting for Spatial Relationships in Large Language Models
+Abstract: While conventional Chain-of-Thought prompting shows promising performance on various language tasks for LLMs, the spatial scenarios are nearly unexplored. In this paper, we first investigate the performance of LLMs on complex spatial planning and understanding tasks that require LLMs to understand a virtual spatial environment simulated via natural language and act or reason correspondingly in text. By evaluating on classic spatial planning scenarios through natural language descriptions, we found that current popular LLMs such as ChatGPT still lack abilities to handle spatial relationships in texts. This arises a question -- do the natural language is the best way to represent complex spatial environments for LLMs, or maybe other alternatives such as symbolic representations are both more efficient and effective for LLMs? To this end, we propose a novel method called **CoS** (**C**hain-**o**f-**S**ymbol Prompting) that represents the spatial relationships with condensed symbols during the chained intermediate thinking steps. CoS is easy to use and does not need additional training on LLMs. Extensive experiments indicate that CoS clearly surpasses the performance of the Chain-of-Thought (CoT) Prompting described in natural langauge in all three spatial planning tasks and existing spatial QA benchmark, with even fewer tokens used in the inputs compared with CoT. The performance gain is strong, by up to 60.8\% accuracy (from 31.8\% to 92.6\%) on Brick World scenarios for ChatGPT. CoS also reduces the number of tokens in the prompt obviously, by up to 65.8\% of the tokens (from 407 to 139) for the intermediate steps from demonstrations on the Brick World task.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and practical method (CoS) for representing spatial relationships symbolically during reasoning, which addresses a significant gap in LLM spatial reasoning.",
+    "Demonstrates clear performance gains over existing CoT prompting across multiple spatial tasks, with substantial improvements in accuracy and token efficiency.",
+    "The method is lightweight and requires no additional training, making it immediately applicable to existing LLMs without modification."
+  ],
+  "Weaknesses": [
+    "Lack of detailed experimental design: no description of how symbolic representations are constructed, how they are mapped to natural language, or how they are integrated into the prompt chain.",
+    "Limited comparison to other symbolic or structured prompting methods (e.g., tree-based, graph-based, or structured input formats).",
+    "No discussion of potential limitations or edge cases, such as ambiguity in symbolic representations or scalability to larger environments."
+  ],
+  "Questions": [
+    "Could you provide a concrete example of how the symbolic representations are generated and interpreted by the LLM during the chain-of-thought steps?",
+    "What is the basis for the symbolic encoding? Are there any formal rules or constraints? How do these symbols map to spatial entities or relationships?",
+    "Are there any ablation studies or comparisons with other prompting strategies (e.g., few-shot, zero-shot, or structured input methods) to isolate the contribution of CoS?"
+  ],
+  "Summary": "The paper presents a novel and effective method (CoS) for enhancing LLM spatial reasoning through symbolic representations during chain-of-thought prompting. It demonstrates strong performance gains and token efficiency, making it a valuable contribution to the field. However, the method\u2019s implementation details and comparative analysis are underdeveloped, limiting its immediate reproducibility and broader impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.24,
+    "tokens_prompt": 818,
+    "tokens_generated": 438,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and practical method (CoS) that improves spatial reasoning in LLMs using symbolic representations instead of natural language.",
+    "Demonstrates strong performance gains (up to 60.8% accuracy improvement) across multiple spatial tasks with fewer tokens, indicating efficiency and effectiveness.",
+    "Method is plug-and-play, requiring no additional training, making it accessible and immediately applicable to existing LLMs."
+  ],
+  "Weaknesses": [
+    "Lack of detailed experimental design: no description of how symbolic representations were constructed, how they were mapped to natural language prompts, or how they were evaluated against baselines beyond CoT.",
+    "No comparison with other symbolic or structured prompting methods (e.g., tree-based, graph-based, or structured input formats).",
+    "Limited discussion on generalizability: results are reported only on Brick World and other specific spatial tasks; no broader evaluation across diverse environments or LLMs."
+  ],
+  "Questions": [
+    "Could you provide details on how the symbolic representations were generated and mapped to the LLM\u2019s input format? What is the encoding scheme for symbols (e.g., tokens, operators, relations)?",
+    "What is the exact structure of the symbolic representations? Are they pre-defined, learned, or derived from the natural language descriptions?",
+    "Are the symbolic representations evaluated on a held-out test set? What is the statistical significance of the reported improvements? Are p-values or confidence intervals provided?"
+  ],
+  "Summary": "The paper presents a novel Chain-of-Symbol Prompting (CoS) method that significantly improves spatial reasoning in LLMs by using symbolic representations instead of natural language. The method achieves substantial performance gains and reduces token usage, making it both efficient and effective. However, the experimental design lacks transparency and comparative analysis with other methods, limiting reproducibility and generalizability. The method is promising and well-motivated, but requires more detail to be fully evaluated and replicated.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 95.18,
+    "tokens_prompt": 844,
+    "tokens_generated": 483,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and practical method (CoS) for representing spatial relationships symbolically during reasoning, which outperforms natural language CoT prompting significantly.",
+    "Demonstrates strong performance gains (up to 60.8% accuracy improvement) across multiple spatial planning tasks with fewer tokens, indicating efficiency and effectiveness.",
+    "Method is plug-and-play, requiring no additional training, making it broadly applicable and easy to adopt with existing LLMs."
+  ],
+  "Weaknesses": [
+    "Lack of comparative analysis against other symbolic or structured prompting methods (e.g., using graphs, logic, or knowledge graphs).",
+    "Limited discussion on generalizability beyond the tested spatial planning tasks and benchmarks; no ablation studies or sensitivity analyses.",
+    "No detailed explanation of how symbolic representations are constructed or mapped to spatial reasoning, which limits interpretability and reproducibility for others."
+  ],
+  "Questions": [
+    "Could you provide more details on the symbolic representation format used in CoS? How are spatial relationships encoded into symbols?",
+    "Are the symbolic representations derived from the natural language input, or are they pre-defined or learned? If learned, how are they trained or generated?",
+    "What is the scope of the symbolic representations? Are they limited to spatial relationships, or can they be extended to other types of reasoning?"
+  ],
+  "Summary": "The paper presents a novel Chain-of-Symbol Prompting (CoS) method that improves spatial reasoning performance in LLMs by encoding spatial relationships using condensed symbols during intermediate reasoning steps. Results show substantial gains over natural language Chain-of-Thought prompting, with significant token savings. The method is simple to implement and effective, though further analysis on generalizability, symbolic construction, and comparison with other methods would strengthen the contribution. Overall, this is a promising and timely contribution to spatial reasoning in LLMs.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 91.05,
+    "tokens_prompt": 823,
+    "tokens_generated": 463,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

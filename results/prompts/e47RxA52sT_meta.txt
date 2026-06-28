@@ -1,0 +1,173 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Towards Relaxing the Unbiasedness Condition of Doubly Robust Estimators for Debiased Recommendation
+Abstract: Recommender system aims to recommend items or information that may be of interest to users based on their behaviors and preferences. However, there may be sampling selection bias in the process of data collection, i.e., the collected data is not a representative of the target population. Many debiasing methods are developed based on pseudo-labelings. Nevertheless, the effectiveness of these methods relies heavily on accurate pseudo-labelings (i.e., the imputed labels), which is difficult to satisfy in practice. In this paper, in contrast to the existing doubly robust estimators that take strictly accurate pseudo-labelings as an unbiasedness condition, we theoretically propose several novel doubly robust estimators that are unbiased when either (a) the pseudo-labelings deviate from the true labels with an arbitrary user-specific inductive bias, item-specific inductive bias, or a combination of both, or (b) the learned propensities are accurate. We further propose a principled propensity reconstruction learning approach that adaptively updates the constraint weights using an attention mechanism and effectively controls the variance. To summarize, the proposed methods greatly relax the unbiasedness condition of the widely-adopted doubly robust estimators, which empirically result in much lower bias. Extensive experiments show that our approach outperforms the state-of-the-art on one semi-synthetic dataset and three real-world datasets.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes novel doubly robust estimators that relax the strict unbiasedness condition, making them more practical in real-world settings with imperfect pseudo-labeling.",
+    "Introduces a principled propensity reconstruction learning approach with attention-based adaptive weighting, which effectively controls variance.",
+    "Empirical results on multiple datasets demonstrate clear performance gains over state-of-the-art methods.",
+    "Theoretical justification for unbiasedness under relaxed conditions adds robustness to the method's applicability."
+  ],
+  "Weaknesses": [
+    "Lack of detailed theoretical derivation or proof of unbiasedness under the proposed conditions, which may limit theoretical credibility.",
+    "Limited discussion on computational complexity or scalability of the proposed method, especially with attention mechanisms.",
+    "No comparison with other debiasing methods beyond doubly robust estimators, which may limit the broader context of contribution.",
+    "Abstract does not specify the nature of the inductive biases or how they are modeled \u2014 this is critical for understanding the method\u2019s novelty."
+  ],
+  "Questions": [
+    "Could you provide a formal proof or derivation of the unbiasedness conditions under the proposed inductive biases?",
+    "How do the proposed methods compare to other debiasing techniques (e.g., covariate shift correction, importance weighting) in terms of bias-variance tradeoff?",
+    "Are the attention weights updated in a way that is theoretically justified, or is it purely empirical?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to relax the unbiasedness condition of doubly robust estimators in recommendation systems, addressing a key practical limitation in debiasing. The method introduces novel estimators and a principled learning framework that improves performance under imperfect pseudo-labeling. While the contributions are significant and well-motivated, the theoretical rigor and comparative analysis could be strengthened for broader impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 86.71,
+    "tokens_prompt": 734,
+    "tokens_generated": 450,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes novel doubly robust estimators that relax the strict unbiasedness condition, making them more practical in real-world settings with imperfect pseudo-labeling.",
+    "Introduces a principled propensity reconstruction learning approach with attention-based adaptive weight updates, which effectively controls variance.",
+    "Empirical results on multiple datasets demonstrate significant performance gains over state-of-the-art methods.",
+    "Theoretical justification for unbiasedness under relaxed conditions provides a strong foundation for practical debiasing in recommender systems."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., code, hyperparameters, training protocols) that would be necessary for full reproducibility.",
+    "Theoretical analysis is presented at a high level; more formal derivations or assumptions would strengthen the soundness.",
+    "No comparison with recent debiasing methods that do not rely on doubly robust estimators, which limits the broader impact assessment.",
+    "No discussion of computational cost or scalability, which is critical for real-world deployment."
+  ],
+  "Questions": [
+    "Could you provide the exact implementation details (e.g., code repository, hyperparameters, training settings) to enable full reproducibility?",
+    "What are the specific assumptions or conditions under which the proposed estimators are unbiased? Are these assumptions verifiable in practice?",
+    "How do the proposed methods compare to other debiasing techniques (e.g., counterfactual learning, importance weighting) in terms of bias-variance tradeoff?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the impact of the attention mechanism or constraint weights?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to relax the unbiasedness condition of doubly robust estimators in recommender systems, addressing a key practical limitation in debiasing. The proposed methods show strong performance gains, but lack sufficient implementation details and comparative analysis to fully support reproducibility and broader impact. The work is significant and well-motivated, but requires more transparency and experimental rigor to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 94.6,
+    "tokens_prompt": 760,
+    "tokens_generated": 496,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes novel doubly robust estimators that relax the strict unbiasedness condition, making them more practical in real-world settings with imperfect pseudo-labeling.",
+    "Introduces a principled propensity reconstruction learning approach with attention-based adaptive weighting, which effectively controls variance.",
+    "Empirical results on multiple datasets demonstrate superior performance compared to state-of-the-art methods.",
+    "Theoretical justification for unbiasedness under relaxed conditions provides a strong foundation for future research."
+  ],
+  "Weaknesses": [
+    "Theoretical analysis is somewhat abstract and lacks detailed derivations or intuition for the inductive bias assumptions.",
+    "Limited discussion on computational complexity or scalability of the proposed methods.",
+    "No comparative analysis with other debiasing methods beyond doubly robust estimators, which may limit the broader impact.",
+    "Lack of ablation studies or sensitivity analysis to evaluate the robustness of the proposed methods under varying conditions."
+  ],
+  "Questions": [
+    "Could you clarify how the inductive bias assumptions are formalized and how they are enforced in the learning process?",
+    "Are there any theoretical guarantees on the convergence or stability of the attention-based weight updates?",
+    "How do the proposed methods perform under different levels of label noise or missing data?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to relax the unbiasedness condition of doubly robust estimators in recommendation systems, addressing a key practical limitation in debiasing. The proposed methods show strong performance across multiple datasets, but the theoretical depth and experimental rigor could be further enhanced for broader impact. Overall, this is a high-quality contribution to the field.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 79.88,
+    "tokens_prompt": 739,
+    "tokens_generated": 410,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

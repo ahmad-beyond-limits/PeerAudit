@@ -1,0 +1,41 @@
+SYSTEM PROMPT:
+You are an experienced scientific peer reviewer for the ICLR conference.
+Your task is to review the following machine learning conference submission based on its title and abstract.
+Provide a thorough, critical, and constructive review.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Review the paper with the following details:
+
+Title: InstaTAP: Instance Motion Estimation for Tracking Any Point
+Abstract: This paper tackles a challenge in learning the long-term point trajectories in videos, like the Tracking Any Point (TAP) task. Fundamentally, the estimation of point-level motions is hindered by the significant uncertainty inherent in comprehensive comparisons across the entire video frame. While existing models attempt to mitigate this issue by considering a regularized comparison space (e.g., the cost volumes), point-level motion remains highly noisy, often leading to failures on individual points. To tackle the issue, our key idea is to jointly track multiple points within a given semantic object: since points in an object tend to move together on average, individual noise trajectories can be effectively marginalized, subsequently obtaining fine-grained motion information. Specifically, we predict the object mask using point-prompted segmentation provided by Segment Anything Models (SAM) and enhance the performance of existing models through a systematic two-stage procedure: (a) estimating the average motion of points within the object mask (predicted by SAM) as the initial estimate, and (b) refining this estimate to achieve point-level tracking. In stage (b), we actively generate fine-grained features around the initial estimate, preserving high-frequency details for precise tracking. Consequently, our method not only overcomes the failure modes seen in existing state-of-the-art methods but also demonstrates superior precision in tracking results. For example, on the recent TAP-Vid benchmark, our method advances the state-of-the-art performance, achieving up to a 25% improvement in accuracy at the 1-pixel error threshold. Furthermore, we showcase the advantages of our method in two downstream tasks: video depth estimation and video frame interpolation, exploiting the point-wise correspondence in each task.
+
+Your response must be a single, valid JSON object matching this schema exactly. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept). ICLR scale: 1, 3, 5, 6, 8, 10>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor/cannot reproduce) to 3 (excellent/easy to reproduce)>,
+  "Ethics Statement Present": <boolean: true if the abstract indicates ethics considerations or mentions an ethics statement, else false>,
+  "Ethics Statement Quality": <integer from 1 (poor) to 3 (excellent), or null if "Ethics Statement Present" is false>,
+  "Strengths": [
+    "<strength point 1>",
+    "<strength point 2>",
+    ...
+  ],
+  "Weaknesses": [
+    "<weakness point 1>",
+    "<weakness point 2>",
+    ...
+  ],
+  "Questions": [
+    "<question or clarification request 1>",
+    "<question or clarification request 2>",
+    ...
+  ],
+  "Summary": "<a brief summary paragraph of the paper's core contributions and your overall review assessment>"
+}

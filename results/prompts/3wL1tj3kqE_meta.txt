@@ -1,0 +1,167 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Fair Domain Generalization with Arbitrary Sensitive Attributes
+Abstract: We consider the problem of fairness transfer in domain generalization. Traditional domain generalization methods are designed to generalize a model to unseen domains. Recent work has extended this capability to incorporate fairness as an additional requirement. However, it is only applicable to a single, unchanging sensitive attribute across all domains. As a naive approach to extend it to a multi-attribute context, we can train a model for each subset of the potential set of sensitive attributes. However, this results in $2^n$ models for $n$ attributes. We propose a novel approach that allows any combination of sensitive attributes in the target domain. We learn two representations, a domain invariant representation to generalize the model's performance, and a selective domain invariant representation to transfer the model's fairness to unseen domains. As each domain can have a different set of sensitive attributes, we transfer the fairness by learning a selective domain invariant representation which enforces similar representations among only those domains that have similar sensitive attributes. We demonstrate that our method decreases the current requirement of $2^n$ models to $1$ to accomplish this task. Moreover, our method outperforms the state-of-the-art on unseen target domains across multiple experimental settings.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel approach to fairness transfer in domain generalization that handles arbitrary combinations of sensitive attributes, reducing the computational burden from 2^n to 1 model.",
+    "Proposes a dual representation learning framework: domain-invariant and selective domain-invariant representations, which effectively decouples generalization and fairness transfer.",
+    "Demonstrates superior performance over state-of-the-art methods across multiple experimental settings, indicating practical utility and effectiveness."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the model architecture, loss functions, or training procedures, making it difficult to assess implementation rigor.",
+    "Does not provide a clear justification for why the selective domain-invariant representation is effective or how it enforces similarity among domains with similar sensitive attributes.",
+    "No discussion of computational cost, scalability, or limitations of the method in real-world deployment scenarios."
+  ],
+  "Questions": [
+    "Could you elaborate on the design of the selective domain-invariant representation? How is similarity between domains measured, and how is the representation enforced?"
+  ],
+  "Summary": "The paper presents a novel and promising approach to fairness transfer in domain generalization that addresses the scalability issue of handling arbitrary sensitive attributes. The method reduces the number of models required from 2^n to 1, which is a significant contribution. However, the technical details are insufficient for full evaluation, and the paper lacks discussion on ethics, scalability, or reproducibility. Overall, the work is impactful and well-positioned for ICLR, but requires more detail and rigor to be fully convincing.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 76.76,
+    "tokens_prompt": 691,
+    "tokens_generated": 398,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel framework for fair domain generalization with arbitrary sensitive attributes, overcoming the $2^n$ model explosion problem.",
+    "Introduces two representations \u2014 domain invariant and selective domain invariant \u2014 to enable fairness transfer across domains with varying sensitive attribute sets.",
+    "Demonstrates superior performance over state-of-the-art methods on unseen target domains across multiple experimental settings.",
+    "Clear problem formulation and motivation distinguish this work from prior methods that assume a fixed sensitive attribute."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture, loss functions, hyperparameters) that would aid reproducibility.",
+    "No ablation studies or comparative analysis against other multi-attribute fairness methods are provided.",
+    "Experimental evaluation is limited to a few settings; broader validation across domains and attribute combinations is needed.",
+    "No discussion of computational cost or scalability of the proposed method for large $n$."
+  ],
+  "Questions": [
+    "Could you provide the full implementation details (e.g., model architecture, training procedure, hyperparameters) to enable reproducibility?",
+    "Are there any ablation studies or comparisons with other multi-attribute fairness methods?",
+    "What is the computational complexity of your method as $n$ increases? How does it scale?",
+    "Are there any ethical implications or fairness guarantees beyond the technical performance metrics?"
+  ],
+  "Summary": "The paper presents a novel approach to fair domain generalization with arbitrary sensitive attributes, reducing the $2^n$ model burden to a single model. The method introduces two representations to enable fairness transfer across domains with varying sensitive attributes, and shows strong performance. However, the lack of implementation details and ablation studies limits reproducibility and comparative analysis. The work is significant and well-motivated, but requires more experimental rigor and transparency to be fully convincing for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 86.88,
+    "tokens_prompt": 717,
+    "tokens_generated": 458,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel framework for fair domain generalization with arbitrary sensitive attributes, overcoming the $2^n$ model explosion problem.",
+    "Introduces a selective domain invariant representation to transfer fairness across domains with varying sensitive attribute sets, improving scalability.",
+    "Demonstrates superior performance over state-of-the-art methods on unseen target domains across multiple experimental settings."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the trade-off between fairness, generalization, and computational cost.",
+    "Does not provide a clear theoretical justification for why the selective representation improves fairness transfer across domains.",
+    "Limited discussion on how the method handles domain shifts beyond attribute variation (e.g., distributional shifts)."
+  ],
+  "Questions": [
+    "Could you clarify how the selective representation is learned and how it ensures fairness across domains with different sensitive attributes?",
+    "Are there ablation studies or sensitivity analyses to show the impact of each component of the proposed method?",
+    "How does the method handle cases where sensitive attributes are not fully known or are partially overlapping across domains?"
+  ],
+  "Summary": "The paper presents a novel approach to fair domain generalization with arbitrary sensitive attributes, reducing the computational burden from $2^n$ models to a single one. The method introduces a selective domain invariant representation to transfer fairness across domains with varying sensitive attribute sets, and shows strong empirical performance. However, the theoretical grounding and experimental rigor could be strengthened. The work is significant and timely, but requires more detailed analysis and clarification to fully establish its robustness and generalizability.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 76.48,
+    "tokens_prompt": 696,
+    "tokens_generated": 397,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

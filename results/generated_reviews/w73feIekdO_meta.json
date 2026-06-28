@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Leverages motion vectors from standard video encoders for efficient real-time computer vision on low-end hardware, enabling practical deployment on embedded systems like Raspberry Pi and Le-Potato.",
+    "Proposes a theoretically grounded clustering method using coresets, supporting robust M-estimators for diverse geometric models (convex shapes, lines, hyperplanes), which enhances applicability in real-world scenarios.",
+    "Demonstrates empirical performance on both synthetic and real-world videos, indicating potential for video tracking and map creation in resource-constrained environments."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth in explaining core algorithm details, theoretical guarantees, and implementation specifics, making it difficult to assess novelty or impact.",
+    "No comparison with state-of-the-art methods in the abstract, limiting evaluation of relative contribution or performance benchmarks.",
+    "Insufficient discussion of computational complexity, memory usage, or hardware-specific trade-offs, reducing practical guidance for reproducibility and scalability.",
+    "Reproducibility is not clearly addressed: no code, dataset, or experimental setup details are provided, raising concerns about replication and validation."
+  ],
+  "Questions": [
+    "Please clarify the definition of the coreset, the derivation of approximation guarantees, and the specific value of ε used in experiments.",
+    "Provide detailed evaluation metrics (e.g., FPS, accuracy, precision/recall) and compare results to existing real-time video tracking and mapping methods.",
+    "Share implementation details, code repository, and hardware specifications to enable reproducibility and benchmarking.",
+    "Discuss computational complexity, memory usage, and trade-offs between accuracy, speed, and resource constraints on target hardware."
+  ],
+  "Summary": "The paper presents a novel, hardware-efficient approach to real-time computer vision using motion vectors and coreset-based clustering, with potential for deployment on low-end boards. While the core idea is technically sound and timely, the abstract lacks sufficient technical depth, empirical comparisons, and reproducibility details to assess its contribution or impact. The reviewers agree that the method’s theoretical guarantees and practical performance must be elaborated to meet ICLR standards. The paper is recommended for revision with substantial additions to clarify methodology, provide benchmarks, and ensure reproducibility.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 160.8,
+    "tokens_prompt": 2289,
+    "tokens_generated": 534,
+    "dry_run": false,
+    "error": null
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel theoretical insight linking permutation invariance and sufficient statistics in set function learning, addressing a key gap in the field.",
+    "Proposes a simple yet effective aggregation module that integrates superset and subset representations, validated across multiple tasks and datasets.",
+    "Demonstrates practical efficacy in real-world contexts like AI-aided drug discovery, highlighting broad applicability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details, hyperparameter choices, and ablation studies to isolate the contribution of the proposed module.",
+    "Theoretical justification is presented at a high level without formal proofs or mathematical derivations, limiting peer verification.",
+    "No comparison to recent state-of-the-art methods or baselines in the broader set function learning literature."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the aggregation module, including loss function, training procedure, and initialization strategy?",
+    "What are the specific datasets and metrics used in the empirical evaluations? Are they publicly available?",
+    "Are there any ablation studies or sensitivity analyses to demonstrate the necessity of the proposed module?",
+    "Could you provide formal mathematical derivations or proof sketches to support the theoretical claims regarding invariance and sufficiency?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to enhancing neural subset selection by incorporating superset information through a permutation-invariant aggregation module. The contribution is timely and impactful, particularly for applications like drug discovery. However, the abstract lacks sufficient technical detail and comparative analysis, which would strengthen its standing at ICLR. With minor clarifications and additional empirical validation, this work has strong potential for acceptance.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 141.07,
+    "tokens_prompt": 2395,
+    "tokens_generated": 419,
+    "dry_run": false,
+    "error": null
+  }
+}

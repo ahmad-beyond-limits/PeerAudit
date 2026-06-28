@@ -1,0 +1,171 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Physics-informed neural networks for transformed geometries and manifolds
+Abstract: Physics-informed neural networks (PINNs) effectively embed physical principles into machine learning, but often struggle with complex or alternating geometries.
+We propose a novel method for integrating geometric transformations within PINNs to robustly accommodate geometric variations. Our method incorporates a diffeomorphism as a mapping of a reference domain and adapts the derivative computation of the physics-informed loss function. This generalizes the applicability of PINNs not only to smoothly deformed domains, but also to lower-dimensional manifolds and allows for direct shape optimization while training the network.
+We demonstrate the effectivity of our approach on several problems: (i) Eikonal equation on Archimedean spiral, (ii) Poisson problem on surface manifold, (iii) Incompressible Stokes flow in deformed tube, and (iv) Shape optimization with Laplace operator.
+Through these examples, we demonstrate the enhanced flexibility over traditional PINNs, especially under geometric variations. The proposed framework presents an outlook for training deep neural operators over parametrized geometries, paving the way for advanced modeling with PDEs on complex geometries in science and engineering.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel geometric transformation framework for PINNs, enabling robust handling of complex and manifold geometries.",
+    "Demonstrates effectiveness on diverse physical problems including surfaces, spirals, and fluid dynamics in deformed domains.",
+    "Enables direct shape optimization during training, which is a significant advancement for PDE modeling on parametrized geometries."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the diffeomorphism implementation and derivative adaptation mechanism.",
+    "No comparison with state-of-the-art PINN methods or baselines is provided, limiting evaluation rigor.",
+    "Limited discussion on computational cost, scalability, or convergence behavior under geometric perturbations."
+  ],
+  "Questions": [
+    "Could you elaborate on how the diffeomorphism is constructed or parameterized? Is it learned or predefined?",
+    "Are there any numerical experiments comparing your method against standard PINNs or other geometric PDE solvers?",
+    "How does the method handle non-differentiable or singular geometries? Are there any failure cases or edge cases?"
+  ],
+  "Summary": "The paper presents a promising extension of PINNs to handle geometric transformations and manifolds, with strong potential for applications in scientific computing. While the conceptual contribution is novel and well-motivated, the technical details and comparative evaluation are insufficient to fully assess its impact or robustness. With more experimental validation and clearer implementation details, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 75.23,
+    "tokens_prompt": 684,
+    "tokens_generated": 381,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel geometric transformation framework for PINNs, enabling robust handling of complex and manifold geometries.",
+    "Demonstrates effectiveness on diverse physical problems including Eikonal, Poisson, Stokes flow, and shape optimization.",
+    "Generalizes PINN applicability to lower-dimensional manifolds and parametrized geometries, advancing PDE modeling in science and engineering."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details or code availability, limiting reproducibility.",
+    "Abstract does not specify training methodology, loss function design, or numerical convergence criteria.",
+    "No comparison with state-of-the-art PINN methods or baselines is provided in the abstract."
+  ],
+  "Questions": [
+    "Could you provide implementation details (e.g., code, architecture, training parameters) to enable reproducibility?",
+    "What is the specific form of the diffeomorphism used? Are there any constraints or regularization terms?",
+    "Are there any comparisons with existing PINN methods on similar geometries or problems?"
+  ],
+  "Summary": "The paper introduces a promising framework for extending PINNs to handle geometric transformations and manifolds, with demonstrated applicability across multiple physical problems. While the method shows strong potential, the lack of implementation details and comparative analysis limits immediate reproducibility and impact assessment. The work is significant for advancing PDE modeling in complex domains, but requires more technical transparency to be fully evaluated.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 74.38,
+    "tokens_prompt": 710,
+    "tokens_generated": 373,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel geometric transformation framework for PINNs, enabling robust handling of complex and manifold geometries.",
+    "Demonstrates effectiveness on diverse physical problems including surface PDEs, fluid dynamics, and shape optimization.",
+    "Generalizes PINN applicability to lower-dimensional manifolds and parametrized domains, expanding the scope of PDE modeling.",
+    "Proposes a method to adapt derivative computation in physics-informed loss functions, improving stability and accuracy under geometric variation."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the diffeomorphism implementation and its numerical stability guarantees.",
+    "Limited discussion on computational cost or scalability of the proposed method for high-dimensional or large-scale problems.",
+    "No comparative analysis against state-of-the-art PINN methods or geometric deep learning approaches.",
+    "Abstract does not specify training details, loss function design, or convergence guarantees, which are critical for reproducibility."
+  ],
+  "Questions": [
+    "Could you clarify how the diffeomorphism is parameterized and how its Jacobian is handled during training?",
+    "Are there any numerical experiments comparing performance against standard PINNs or geometric deep learning baselines?",
+    "What are the assumptions on smoothness or regularity of the diffeomorphism? How are singularities or non-differentiable regions handled?"
+  ],
+  "Summary": "The paper presents a promising extension of PINNs to handle geometric transformations and manifolds, with strong potential for applications in complex PDE modeling. While the method is conceptually novel and well-motivated, the technical details and comparative analysis are insufficient to fully assess its impact or reproducibility. The work is significant and timely, but requires more rigorous experimental validation and clarity in implementation to be fully evaluated for ICLR acceptance.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 84.24,
+    "tokens_prompt": 689,
+    "tokens_generated": 446,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

@@ -1,0 +1,168 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Enhancing Neural Subset Selection: Integrating Background Information into Set Representations
+Abstract: Learning neural subset selection tasks, such as compound selection in AI-aided drug discovery, have become increasingly pivotal across diverse applications. The existing methodologies in the field primarily concentrate on constructing models that capture the relationship between utility function values and subsets within their respective supersets. However, these approaches tend to overlook the valuable information contained within the superset when utilizing neural networks to model set functions. In this work, we address this oversight by adopting a probabilistic perspective. Our theoretical findings demonstrate that when the target value is conditioned on both the input set and subset, it is essential to incorporate an invariant sufficient statistic of the superset into the subset of interest for effective learning. This ensures that the output value remains invariant to permutations of the subset and its corresponding superset, enabling identification of the specific superset from which the subset originated. Motivated by these insights, we propose a simple yet effective information aggregation module designed to merge the representations of subsets and supersets from a permutation invariance perspective. Comprehensive empirical evaluations across diverse tasks and datasets validate the enhanced efficacy of our approach over conventional methods, underscoring the practicality and potency of our proposed strategies in real-world contexts.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel theoretical insight linking permutation invariance and sufficient statistics in set function learning, which is underexplored in the literature.",
+    "Proposes a simple yet effective aggregation module that integrates superset and subset representations, addressing a key gap in current methods.",
+    "Empirical validation across diverse tasks and datasets demonstrates practical efficacy, supporting the theoretical claims.",
+    "Relevant to real-world applications such as AI-aided drug discovery, highlighting broad impact."
+  ],
+  "Weaknesses": [
+    "The abstract lacks technical details on the model architecture, loss function, or training procedure, making it difficult to assess implementation rigor.",
+    "Theoretical justification is presented at a high level; more formal derivation or proof sketch would strengthen credibility.",
+    "No mention of baselines, ablation studies, or comparison to recent state-of-the-art methods, which are expected at ICLR.",
+    "No discussion of computational complexity or scalability, which is important for practical deployment."
+  ],
+  "Questions": [
+    "Could you provide more details on the specific aggregation module\u2019s architecture and how it ensures permutation invariance?",
+    "What are the key differences between your method and existing set-based models (e.g., Set Transformer, Set2Set)?",
+    "Are there any ablation studies or comparisons to recent baselines to demonstrate relative performance gains?",
+    "How does your method handle large-scale datasets or high-dimensional sets?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to enhancing neural subset selection by incorporating superset information through a permutation-invariant aggregation module. The contribution is timely and impactful, particularly for applications like drug discovery. However, the abstract lacks sufficient technical detail and comparative analysis, which would strengthen its standing at ICLR. With minor clarifications and additional empirical validation, this work has strong potential for acceptance.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 86.48,
+    "tokens_prompt": 693,
+    "tokens_generated": 458,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel theoretical insight linking permutation invariance and sufficient statistics in set function learning, which addresses a key gap in the field.",
+    "Proposes a simple yet effective aggregation module that integrates superset and subset representations, validated across multiple tasks and datasets.",
+    "Demonstrates practical efficacy in real-world contexts like AI-aided drug discovery, highlighting broad applicability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details and hyperparameter choices, making full reproducibility challenging.",
+    "Theoretical justification is compelling but lacks formal proofs or mathematical derivations in the abstract, which may limit peer verification.",
+    "Empirical evaluation lacks a clear comparison against state-of-the-art baselines or ablation studies to isolate the contribution of the proposed module."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the aggregation module, including loss function, training procedure, and initialization strategy?",
+    "What are the specific datasets and metrics used in the empirical evaluations? Are they publicly available?",
+    "Are there any ablation studies or sensitivity analyses to demonstrate the necessity of the proposed module?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to enhancing neural subset selection by incorporating superset information through a permutation-invariant aggregation module. The work addresses a meaningful gap in the field and shows strong practical performance. However, the lack of detailed implementation and evaluation protocols reduces reproducibility and limits the rigor of the claims. With more transparency, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 77.41,
+    "tokens_prompt": 719,
+    "tokens_generated": 398,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel theoretical insight linking permutation invariance and sufficient statistics in set function learning, which is timely and theoretically grounded.",
+    "Proposes a simple yet effective aggregation module that integrates superset and subset representations, addressing a known gap in current methods.",
+    "Empirical evaluations across diverse tasks validate the method\u2019s efficacy, demonstrating practical relevance in real-world applications like drug discovery."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup or ablation studies to isolate the contribution of the proposed module from other architectural or training factors.",
+    "Theoretical justification is presented at a high level; more formal derivations or proofs would strengthen the claim of invariance and sufficiency.",
+    "No comparison to recent state-of-the-art methods in the broader set function learning literature is provided, limiting the contextual impact."
+  ],
+  "Questions": [
+    "Could you provide more details on how the sufficient statistic is computed and why it is invariant under permutations?",
+    "Are there any ablation studies or comparisons to alternative aggregation methods (e.g., mean, max, attention) to demonstrate the uniqueness of your approach?"
+  ],
+  "Summary": "The paper presents a theoretically motivated and empirically validated approach to enhance neural subset selection by incorporating superset information through a permutation-invariant aggregation module. The method addresses a key gap in current set function learning and shows promise in practical applications. While the theoretical foundation is strong and the empirical results are encouraging, more detailed experimental analysis and comparisons with recent methods would further solidify its contribution.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.85,
+    "tokens_prompt": 698,
+    "tokens_generated": 392,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

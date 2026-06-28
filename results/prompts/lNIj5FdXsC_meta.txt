@@ -1,0 +1,168 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Recurrent Distance-Encoding Neural Networks for Graph Representation Learning
+Abstract: Graph neural networks based on iterative one-hop message-passing have been shown to struggle in harnessing information from distant nodes effectively. Conversely, graph transformers allow each node to attend to all other nodes directly, but suffer from high computational complexity and have to rely on ad-hoc positional encodings to bake in the graph inductive bias. In this paper, we propose a new architecture to reconcile these challenges. Our approach stems from the recent breakthroughs in long-range modeling provided by deep state-space models on sequential data: for a given target node, our model aggregates nodes at different distances and uses a parallelizable linear recurrent network over the chain of distances to provide a natural encoding of its neighborhood structure. With no need for positional encoding, we empirically show that the performance of our model is competitive compared with that of state-of-the-art graph transformers on various benchmarks, at a drastically reduced computational complexity. In addition, we show that our model is theoretically more expressive than one-hop message-passing neural networks.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture that reconciles the strengths of message-passing and graph transformers while avoiding their key limitations.",
+    "Introduces a recurrent distance-encoding mechanism that naturally encodes neighborhood structure without positional encodings, reducing computational complexity.",
+    "Empirically demonstrates competitive performance with state-of-the-art graph transformers on multiple benchmarks.",
+    "Theoretically establishes greater expressiveness than one-hop message-passing networks, offering a new perspective on graph representation learning."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the scalability and efficiency gains compared to existing methods under varying graph sizes and densities.",
+    "Does not provide a clear comparison with recent graph transformers (e.g., GAT, GraphSAGE, or newer variants) in terms of training dynamics or convergence behavior.",
+    "Theoretical justification for expressiveness is limited; more formal analysis or proof would strengthen the claim."
+  ],
+  "Questions": [
+    "Could you provide a detailed breakdown of the recurrent network\u2019s architecture and how it operates over distance chains? What is the role of the 'state' in the state-space model analogy?",
+    "How does the proposed method handle graphs with very long paths or sparse connectivity? Are there any empirical results on such cases?",
+    "What is the computational complexity of the proposed model compared to the graph transformer baseline? Is it truly 'drastically reduced' or just a factor of improvement?"
+  ],
+  "Summary": "The paper presents a novel recurrent distance-encoding architecture for graph representation learning that avoids positional encodings and reduces computational complexity while maintaining competitive performance. The model is theoretically more expressive than one-hop message-passing networks. While the core idea is compelling and well-motivated, the experimental and theoretical depth could be expanded for stronger impact. Overall, this is a high-quality contribution with strong potential for ICLR acceptance.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 85.07,
+    "tokens_prompt": 654,
+    "tokens_generated": 456,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture that reconciles the limitations of one-hop message-passing and graph transformers by leveraging recurrent distance encoding, avoiding positional encodings.",
+    "Demonstrates competitive performance with state-of-the-art graph transformers while achieving drastically reduced computational complexity.",
+    "Theoretical analysis shows superior expressiveness compared to one-hop message-passing networks, adding a strong theoretical foundation.",
+    "Design is parallelizable and leverages deep state-space models, offering a natural and interpretable encoding of neighborhood structure."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture diagrams, hyperparameters, training protocols) that would aid reproducibility.",
+    "No comparison with recent baselines beyond graph transformers, which may limit the perceived novelty or impact.",
+    "Limited discussion on scalability or memory usage beyond computational complexity, which is critical for practical deployment."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture diagram and hyperparameters used for training, including learning rate, batch size, and number of layers?",
+    "What is the computational complexity per node in terms of time and space, and how does it scale with graph size?",
+    "Are there any ablation studies or sensitivity analyses to validate the contribution of the recurrent distance encoding component?"
+  ],
+  "Summary": "The paper introduces a novel recurrent distance-encoding architecture for graph representation learning that avoids positional encodings and reduces computational complexity while maintaining competitive performance. The method is theoretically expressive and practically efficient, though implementation details and scalability analysis are underdeveloped. Overall, it is a promising contribution with high potential for impact, but requires more transparency for reproducibility and broader validation.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 79.3,
+    "tokens_prompt": 680,
+    "tokens_generated": 418,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture that reconciles the strengths of message-passing and graph transformers while avoiding their key limitations.",
+    "Introduces a recurrent distance-encoding mechanism that naturally encodes neighborhood structure without positional encodings, reducing computational complexity.",
+    "Empirically demonstrates competitive performance on multiple benchmarks with significantly reduced computational cost.",
+    "Theoretically establishes greater expressiveness compared to standard one-hop message-passing networks."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on scalability or memory usage under large graphs.",
+    "Does not provide a thorough comparison with recent graph transformer variants or other state-of-the-art methods beyond stated benchmarks.",
+    "Theoretical justification for expressiveness is not fully elaborated or formalized in the abstract."
+  ],
+  "Questions": [
+    "Could you clarify how the recurrent network over distance chains is parallelized and what the computational complexity reduction entails in practice?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the impact of different distance thresholds or recurrence depths?"
+  ],
+  "Summary": "The paper presents a novel recurrent distance-encoding architecture for graph representation learning that avoids positional encodings and reduces computational complexity while maintaining competitive performance. The model is theoretically more expressive than one-hop message-passing networks and empirically outperforms or matches state-of-the-art graph transformers on multiple benchmarks. However, the paper lacks detailed scalability analysis and theoretical formalization, and further ablation studies would strengthen the claims. Overall, this is a promising contribution with high potential for impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 74.17,
+    "tokens_prompt": 659,
+    "tokens_generated": 390,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

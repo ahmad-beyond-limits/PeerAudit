@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel automated prompting framework (BoT) that iteratively explores and self-evaluates reasoning trees to improve LLM performance on complex problems.",
+    "Demonstrates consistent or superior performance compared to existing prompting methods on mathematical reasoning tasks using GPT-4 and Llama2.",
+    "Incorporates error analysis to dynamically revise prompting, enabling adaptive reasoning and enhancing the model’s ability to generate effective reasoning steps."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including sample sizes, evaluation metrics, and statistical significance testing for comparisons with baselines.",
+    "Does not provide implementation details (e.g., code, hyperparameters, or training configurations) necessary for reproducibility.",
+    "Abstract does not specify the nature of the problems or the exact prompting strategy used in each iteration, limiting interpretability."
+  ],
+  "Questions": [
+    "What specific metrics were used to evaluate problem-solving success? Were they accuracy, completion rate, or something else?",
+    "How were the reasoning trees generated? What is the search space? What is the stopping criterion for iteration?",
+    "Are the results reported with confidence intervals or statistical significance tests? How do they compare to baselines in terms of p-values or effect sizes?"
+  ],
+  "Summary": "Boosting of Thoughts presents a novel automated prompting framework that iteratively explores and evaluates reasoning trees to improve LLM performance on complex problems. The method shows strong promise and is well-conceived, though the experimental design and implementation details are insufficient for full reproducibility or rigorous statistical validation. The paper is clear and significant, but requires more methodological transparency and statistical rigor to meet ICLR standards."
+}

@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel degradation-free pre-training strategy that preserves text encoder generalization, addressing a key limitation in current video foundation models.",
+    "Introduces TVTSv2 with up to 1B parameters, achieving state-of-the-art results on multiple video benchmarks without fine-tuning, demonstrating strong out-of-the-box performance.",
+    "Incorporates transcript sorting with masking for scalable training, offering a practical and efficient training objective for large video models.",
+    "Highlights a critical insight: language supervision distortion can degrade video representations, offering a principled solution via layer freezing."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the impact of freezing shallow layers versus other architectural choices.",
+    "Does not provide comparative analysis against other recent video foundation models beyond ImageBind and InternVideo, potentially limiting the perceived novelty.",
+    "No discussion on computational cost or scalability of the proposed method for real-world deployment.",
+    "Limited discussion on zero-shot performance beyond the stated benchmarks, which may be critical for evaluating true out-of-the-box capability."
+  ],
+  "Questions": [
+    "Could you provide more details on how the frozen shallow layers are selected and why they are sufficient to preserve generalization?",
+    "Are there any ablation studies showing the impact of different masking strategies or transcript sorting objectives?",
+    "How does TVTSv2 compare to other video foundation models in terms of inference latency and memory footprint?"
+  ],
+  "Summary": "TVTSv2 presents a compelling approach to building out-of-the-box spatiotemporal visual representations by mitigating language supervision distortion through selective freezing of text encoder layers. The method achieves state-of-the-art results on multiple benchmarks, demonstrating strong generalization. However, the paper could benefit from more detailed ablation studies, computational analysis, and comparative evaluations to fully establish its practical and theoretical advantages.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.42,
+    "tokens_prompt": 812,
+    "tokens_generated": 455,
+    "dry_run": false,
+    "error": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel end-to-end RL framework for FJSP that unifies generation and refinement in a single training paradigm.",
+    "Demonstrates competitive performance on multiple public datasets with shorter runtime compared to baselines.",
+    "Highlights strong generalizability across scale, suggesting potential for broader combinatorial optimization applications."
+  ],
+  "Weaknesses": [
+    "Lacks technical details on model architecture, training procedure, or hyperparameters, making reproducibility difficult.",
+    "No comparison to recent state-of-the-art RL or optimization methods in the literature, limiting impact assessment.",
+    "Abstract does not specify evaluation metrics, dataset sizes, or training time details, reducing credibility of claims."
+  ],
+  "Questions": [
+    "What is the specific architecture of the generative and refinement models? How are they coupled during training?",
+    "What baseline algorithms are compared? Are they recent or established in the FJSP literature?",
+    "What are the exact metrics used for performance evaluation (e.g., makespan, average runtime, success rate)?"
+  ],
+  "Summary": "The paper presents a promising unified RL approach for FJSP optimization, combining generation and refinement in a single training loop. While the abstract highlights performance gains and generalizability, the lack of technical detail and comparative benchmarks limits its immediate impact and reproducibility. With more concrete methodology and evaluation, this work could be a strong contender for ICLR."
+}

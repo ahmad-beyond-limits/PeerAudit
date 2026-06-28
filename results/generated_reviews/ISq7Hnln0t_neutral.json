@@ -1,0 +1,38 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel self-supervised contrastive learning framework to generate UAPs for SAM, leveraging anchor-image-based feature contrast.",
+    "Demonstrates effectiveness without requiring access to the SAM mask decoder, making the attack prompt-agnostic and flexible.",
+    "Highlights the non-trivial nature of UAP attacks on SAM under supervised paradigms, setting up a meaningful research problem."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental comparisons with existing adversarial methods or baselines.",
+    "Abstract does not specify evaluation metrics, attack success rates, or robustness against defenses.",
+    "No discussion of computational cost, scalability, or practical deployment feasibility of the proposed method."
+  ],
+  "Questions": [
+    "What are the specific metrics used to evaluate the success of the UAP attack on SAM? How is 'invalid mask' defined and measured?",
+    "Are there any ablation studies or comparisons with other UAP methods or adversarial frameworks?",
+    "How does the proposed method perform against known defenses or adversarial training strategies?"
+  ],
+  "Summary": "The paper introduces a self-supervised contrastive learning approach to generate universal adversarial perturbations for the Segment Anything Model (SAM), aiming to fool it with image-agnostic attacks. The method is prompt-agnostic and does not require access to the mask decoder, which adds practical flexibility. However, the experimental validation is limited, and the paper lacks detailed comparisons or ablation studies. The core idea is novel and timely, but the current scope and presentation do not fully justify a strong recommendation for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.18,
+    "tokens_prompt": 707,
+    "tokens_generated": 402,
+    "dry_run": false,
+    "error": null
+  }
+}

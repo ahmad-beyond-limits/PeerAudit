@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel attack scenario targeting training data exposure via adversarial fine-tuning, which is distinct from prior work.",
+    "Proposes a practical and theoretically grounded method using pseudo-labels based on membership probabilities to quantify and amplify data exposure.",
+    "Empirical results show substantial increases in data exposure (4–8x) for large models, indicating potential real-world relevance.",
+    "Clear and concise abstract that effectively communicates the problem, method, and results."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the pseudo-labeling mechanism and how membership probabilities are computed or estimated.",
+    "No discussion of model architecture, training procedure, or evaluation metrics used in experiments.",
+    "No comparison with baseline methods or existing defenses, limiting the assessment of attack effectiveness and robustness.",
+    "Potential for over-optimism in claims: 'remarkable outcome' without statistical significance or confidence intervals reported."
+  ],
+  "Questions": [
+    "What is the exact method for computing membership probabilities? How are they derived from the target LM’s output?",
+    "What are the evaluation metrics used to measure 'training data exposure'? How is this quantified?",
+    "Are there any baselines or comparisons with existing data exposure mitigation techniques?",
+    "How does this attack compare to other known data extraction or memorization attacks? What are the attack success rates under different conditions?"
+  ],
+  "Summary": "The paper presents a novel adversarial fine-tuning attack aimed at amplifying training data exposure in large language models through pseudo-labeling based on membership probabilities. While the concept is novel and the results are striking, the technical details and experimental rigor are insufficient for confident evaluation. The paper lacks critical comparisons, clear methodology, and reproducibility details, which are essential for ICLR submission. With more technical depth and empirical validation, this work could be highly impactful."
+}

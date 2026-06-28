@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": true,
+  "Ethics Statement Quality": 2,
+  "Strengths": [
+    "Introduces a novel game-theoretic framework for trustworthy ML that addresses multi-objective, multi-agent trust assessment.",
+    "Proposes ParetoPlay, a novel equilibrium search algorithm designed to avoid inefficiencies of existing equilibria.",
+    "Provides empirical evidence (e.g., 3.76× privacy gap) demonstrating the practical impact of regulator-initiated specification.",
+    "Connects ML regulation to policy guidance, offering a bridge between technical design and societal needs."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical exposition of the game formulation, equilibrium properties, or algorithmic guarantees.",
+    "Limited experimental evaluation: no comparison to other game-theoretic or optimization methods, or scalability analysis.",
+    "Abstract does not specify the scope of the model (e.g., whether it applies to all ML tasks or is limited to fairness/privacy).",
+    "No discussion of computational complexity or practical implementation barriers for regulators or model builders."
+  ],
+  "Questions": [
+    "What are the assumptions underlying the game model? How do agents’ utility functions and constraints interact in practice?",
+    "Are the experimental results reproducible? What are the baselines and evaluation metrics used?",
+    "How does the framework handle conflicting regulatory goals or non-convex objective spaces?",
+    "What is the computational cost of ParetoPlay? Is it scalable for real-world applications?"
+  ],
+  "Summary": "The paper proposes a game-theoretic framework for trustworthy ML, termed 'regulation games', to model interactions between model builders and regulators. It introduces the SpecGame and ParetoPlay algorithm to achieve socially optimal outcomes. While the conceptual contribution is novel and potentially impactful, the technical depth, experimental validation, and reproducibility are underdeveloped. The ethics statement is present but lacks detail. Overall, the work is promising but requires substantial expansion to meet ICLR standards."
+}

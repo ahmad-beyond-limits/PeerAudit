@@ -1,0 +1,170 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Generative Judge for Evaluating Alignment
+Abstract: The rapid development of Large Language Models (LLMs) has substantially expanded the range of tasks they can address. In the field of Natural Language Processing (NLP), researchers have shifted their focus from conventional NLP tasks (e.g., sequence tagging and parsing) towards tasks that revolve around aligning with human needs (e.g., brainstorming and email writing). This shift in task distribution imposes new requirements on evaluating these aligned models regarding *generality* (i.e., assessing performance across diverse scenarios), *flexibility* (i.e., examining under different protocols), and *interpretability* (i.e., scrutinizing models with explanations). In this paper, we propose a generative judge with 13B parameters, **Auto-J**, designed to address these challenges. Our model is trained on user queries and LLM-generated responses under massive real-world scenarios and accommodates diverse evaluation protocols (e.g., pairwise response comparison and single-response evaluation) with well-structured natural language critiques. To demonstrate the efficacy of our approach, we construct a new testbed covering 58 different scenarios. Experimentally, **Auto-J** outperforms a series of strong competitors, including both open-source and closed-source models, by a large margin. We also provide detailed analysis and case studies to further reveal the potential of our method and make a variety of resources public at https://github.com/GAIR-NLP/auto-j.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel generative judge (Auto-J) tailored for evaluating alignment in LLMs, addressing key challenges in generality, flexibility, and interpretability.",
+    "Demonstrates strong performance against multiple state-of-the-art models across diverse scenarios, with public resources available for reproducibility.",
+    "Constructs a comprehensive testbed of 58 scenarios, enabling broader evaluation of alignment capabilities in real-world contexts.",
+    "Provides detailed case studies and analysis to illustrate the method\u2019s potential, enhancing practical utility for the community."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of training methodology, evaluation protocols, or architectural design, limiting reproducibility for peers.",
+    "Abstract does not specify evaluation metrics, baselines, or statistical significance of results, raising concerns about comparative validity.",
+    "No mention of potential biases, fairness, or ethical implications in the evaluation process, despite the focus on alignment \u2014 a critical area for responsible AI.",
+    "Limited discussion on limitations or trade-offs of the model, such as computational cost, generalizability beyond the testbed, or interpretability of critiques."
+  ],
+  "Questions": [
+    "Could you provide details on the training data distribution, including how user queries and responses were collected and preprocessed?",
+    "What specific metrics were used to compare Auto-J against competitors? Were statistical significance tests performed?",
+    "How were the 58 scenarios designed? Were they manually curated or automatically generated? What is the distribution of task types across them?",
+    "Are there any known biases or limitations in the evaluation protocol that could affect fairness or generalizability?"
+  ],
+  "Summary": "The paper presents Auto-J, a generative judge for evaluating LLM alignment, which addresses critical gaps in current evaluation frameworks. Its performance and public availability are promising, but the lack of technical detail and ethical consideration in the abstract limits its immediate impact and reproducibility. With more transparency and methodological rigor, this work could be highly impactful for the NLP community.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 95.16,
+    "tokens_prompt": 737,
+    "tokens_generated": 491,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel generative judge (Auto-J) designed to evaluate alignment in LLMs across diverse scenarios, addressing key evaluation challenges like generality, flexibility, and interpretability.",
+    "Provides a comprehensive testbed with 58 scenarios and demonstrates strong performance over multiple state-of-the-art models.",
+    "Open-sources implementation and resources, facilitating reproducibility and community adoption."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental methodology, including training data sources, evaluation protocols, and statistical significance of comparisons.",
+    "No clear justification for model architecture choices or why 13B parameters were selected over other sizes.",
+    "Abstract does not specify evaluation metrics or baselines beyond 'strong competitors', limiting reproducibility and comparability."
+  ],
+  "Questions": [
+    "What specific training data was used to train Auto-J? Are there any biases or limitations in the data distribution?",
+    "What metrics were used to evaluate performance? Are p-values or confidence intervals reported for statistical significance?",
+    "How were the 58 scenarios selected? Are they representative of real-world usage or artificially constructed?"
+  ],
+  "Summary": "The paper presents Auto-J, a generative judge for evaluating LLM alignment, with promising results across diverse scenarios. While the contribution is significant and the code is open-sourced, the experimental design lacks sufficient detail to ensure reproducibility and statistical rigor. The abstract does not mention ethics considerations, which is notable for an alignment-focused work. Overall, the paper is well-structured and impactful but requires more methodological transparency to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 80.05,
+    "tokens_prompt": 763,
+    "tokens_generated": 406,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel generative judge model (Auto-J) tailored for evaluating alignment in LLMs across diverse scenarios and protocols.",
+    "Demonstrates strong performance against multiple state-of-the-art models on a comprehensive 58-scenario testbed.",
+    "Provides natural language critiques and supports both pairwise and single-response evaluation protocols, enhancing interpretability.",
+    "Open-sources code and resources, promoting reproducibility and community adoption."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental methodology or statistical analysis in the abstract, making it hard to assess robustness of comparisons.",
+    "No mention of evaluation metrics or baselines used in experiments, limiting transparency.",
+    "Limited discussion on potential biases or limitations of the generative judge model itself."
+  ],
+  "Questions": [
+    "What specific metrics were used to evaluate performance against competitors? Are they standard or custom?",
+    "How were the 58 scenarios selected? What is the distribution of task types and difficulty levels?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the impact of training data or architecture?"
+  ],
+  "Summary": "The paper introduces Auto-J, a generative judge model designed to evaluate LLM alignment across diverse scenarios and protocols. It demonstrates strong performance and provides interpretability through natural language critiques. However, the abstract lacks sufficient detail on methodology, metrics, and ablation studies, which limits confidence in the results. The model\u2019s open-source availability is a notable strength, but reproducibility and ethical considerations are not addressed.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 77.03,
+    "tokens_prompt": 742,
+    "tokens_generated": 392,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

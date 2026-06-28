@@ -1,0 +1,45 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel application of GNNs to model microbial communities directly from genomes, leveraging permutation invariance and combinatorial generalization.",
+    "Introduces a method to predict community abundance profiles at steady state without requiring growth curves, simplifying the modeling pipeline.",
+    "Demonstrates generalization to unseen bacteria and community structures on real-world datasets, indicating strong inductive bias and transfer capability.",
+    "Includes a simulation framework to analyze effects of interaction strength, community size, and training data amount, providing deeper insight into model behavior."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (architecture, hyperparameters, training protocol) necessary for reproducibility and comparison.",
+    "No public code or dataset release is mentioned, reducing reproducibility and accessibility.",
+    "Simulation results are not fully described or visualized, limiting interpretability for the community.",
+    "Lacks baseline comparisons with existing community modeling methods, especially those not reliant on growth curves.",
+    "No statistical validation or quantitative metrics reported for generalization claims or simulation analyses.",
+    "No discussion of biological plausibility, model limitations, or robustness to noise or uncertainty in genomic data."
+  ],
+  "Questions": [
+    "Could you provide the exact GNN architecture, hyperparameters, and training details used in the experiments?",
+    "Are the simulation parameters (e.g., interaction strength, community size) reported with their distributions or ranges?",
+    "Is the code or dataset publicly available? If not, why not?",
+    "What are the specific metrics used to evaluate generalization performance? Are there statistical tests or confidence intervals reported?",
+    "Are there any comparisons with existing methods for microbial community modeling, especially those that do not rely on growth curves?",
+    "How does the model handle noise or uncertainty in genomic data? Are there any robustness or sensitivity analyses?"
+  ],
+  "Summary": "The paper presents a promising and timely contribution to microbial community modeling using GNNs, with strong theoretical motivation and initial empirical results. The work addresses a significant gap by avoiding growth curve dependencies and demonstrating generalization to unseen bacteria and community structures. However, the abstract lacks critical technical and experimental details necessary for reproducibility, comparison, and rigorous validation. The simulation component is valuable but underdeveloped. The paper should provide detailed implementation, baseline comparisons, statistical validation, and public resources to meet ICLR standards. With these additions, the contribution could be highly impactful.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 176.24,
+    "tokens_prompt": 2452,
+    "tokens_generated": 578,
+    "dry_run": false,
+    "error": null
+  }
+}

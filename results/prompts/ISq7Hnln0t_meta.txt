@@ -1,0 +1,166 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Segment Anything Meets Universal Adversarial Perturbation
+Abstract: As Segment Anything Model (SAM) becomes a popular foundation model in computer vision, its adversarial robustness has become a concern that cannot be ignored. In this work, we investigate whether it is possible to attack SAM with image-agnostic Universal Adversarial Perturbation (UAP). In other words, we seek a single perturbation that can fool the SAM to predict invalid masks for most images. We conduct a preliminary investigation and find that universal adversarial attack on SAM is a non-trivial task under the traditional supervised paradigm by focusing on destroying the features in the images. Considering its image-agnostic property, the UAP itself is expected to have independent features. Motivated by this rationale, we propose a novel self-supervised contrastive learning (CL) framework for crafting a UAP. Specifically, we treat the UAP as an anchor image with independent features, with random images and UAP augmented with random images set to negative and positive samples. Extensive experiments verify the effectiveness of our method. Another merit of our proposed method is that the infoNCE attack loss calculated on the embedded feature space attack requires no access to the SAM mask decoder, which makes our universal attack method prompt-agnostic and thus further enhances its flexibility.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel self-supervised contrastive learning framework to generate UAPs for SAM, addressing a gap in adversarial robustness research.",
+    "Highlights the image-agnostic nature of UAPs and leverages contrastive learning to align UAP features independently, avoiding dependency on mask decoder.",
+    "Demonstrates effectiveness through extensive experiments, suggesting practical utility for evaluating or attacking SAM in real-world scenarios."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup, including baseline comparisons, attack success rates, and evaluation metrics (e.g., F1, IoU, etc.).",
+    "Abstract does not specify whether the UAP is crafted for the encoder or decoder, or if it targets the entire SAM architecture.",
+    "No discussion of computational cost, scalability, or generalizability across different SAM variants or architectures."
+  ],
+  "Questions": [
+    "What is the exact architecture of the contrastive learning framework? How are the positive and negative samples constructed, and what is the role of the anchor image?",
+    "Are the experiments conducted on multiple SAM variants (e.g., SAM-v1, SAM-v2, or different backbone models)?",
+    "How does the proposed method compare to existing adversarial attack methods (e.g., gradient-based or perturbation-based attacks) on SAM?"
+  ],
+  "Summary": "The paper introduces a novel self-supervised contrastive learning approach to generate universal adversarial perturbations for the Segment Anything Model (SAM), aiming to evaluate its adversarial robustness. While the method is conceptually novel and demonstrates potential effectiveness, the abstract lacks sufficient experimental detail and comparative analysis. The work is timely and addresses a relevant concern in foundation model security, but requires more rigorous evaluation and clarity on implementation to be considered for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 85.14,
+    "tokens_prompt": 702,
+    "tokens_generated": 444,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel self-supervised contrastive learning framework to generate UAPs for SAM, leveraging anchor-image-based feature contrast.",
+    "Highlights the prompt-agnostic nature of the attack, which enhances flexibility and generalizability.",
+    "Demonstrates effectiveness through extensive experiments, suggesting practical utility for adversarial robustness research."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture, hyperparameters, training setup) that would hinder reproducibility.",
+    "Abstract mentions 'preliminary investigation' but does not report results or baselines in sufficient depth for evaluation.",
+    "No comparison with existing UAP methods or other adversarial attack frameworks on SAM is provided."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the contrastive learning framework, including loss function, batch size, and training schedule?",
+    "What is the evaluation metric used to measure the success of the UAP? How is 'invalid mask' defined? Are there any F1 scores, mAP, or other metrics reported?",
+    "Are there any ablation studies or comparisons with other adversarial methods (e.g., gradient-based or perturbation-based attacks) on SAM?"
+  ],
+  "Summary": "The paper introduces a self-supervised contrastive learning approach to generate universal adversarial perturbations for SAM, leveraging anchor-image features to avoid dependency on mask decoders. While the method is conceptually novel and prompt-agnostic, the lack of detailed implementation, evaluation metrics, and comparative analysis limits its reproducibility and impact. The work is promising but requires more rigorous experimental reporting to be considered for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 81.35,
+    "tokens_prompt": 728,
+    "tokens_generated": 417,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel self-supervised contrastive learning framework to generate UAPs for SAM, leveraging anchor-image-based feature contrast.",
+    "Demonstrates effectiveness without requiring access to the SAM mask decoder, making the attack prompt-agnostic and flexible.",
+    "Highlights the non-trivial nature of UAP attacks on SAM under supervised paradigms, setting up a meaningful research problem."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental comparisons with existing adversarial methods or baselines.",
+    "Abstract does not specify evaluation metrics, attack success rates, or robustness against defenses.",
+    "No discussion of computational cost, scalability, or practical deployment feasibility of the proposed method."
+  ],
+  "Questions": [
+    "What are the specific metrics used to evaluate the success of the UAP attack on SAM? How is 'invalid mask' defined and measured?",
+    "Are there any ablation studies or comparisons with other UAP methods or adversarial frameworks?",
+    "How does the proposed method perform against known defenses or adversarial training strategies?"
+  ],
+  "Summary": "The paper introduces a self-supervised contrastive learning approach to generate universal adversarial perturbations for the Segment Anything Model (SAM), aiming to fool it with image-agnostic attacks. The method is prompt-agnostic and does not require access to the mask decoder, which adds practical flexibility. However, the experimental validation is limited, and the paper lacks detailed comparisons or ablation studies. The core idea is novel and timely, but the current scope and presentation do not fully justify a strong recommendation for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.18,
+    "tokens_prompt": 707,
+    "tokens_generated": 402,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

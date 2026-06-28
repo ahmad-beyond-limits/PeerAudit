@@ -1,0 +1,41 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and empirically grounded evaluation framework for assessing LLM judgement consistency under questioning and disturbance, addressing a critical real-world instability issue.",
+    "Empirically evaluates multiple prominent LLMs across reasoning benchmarks, demonstrating consistent degradation in judgement consistency under disturbance, with practical implications for deployment.",
+    "Proposes prompting strategies to mitigate vacillation and includes detailed error analysis, offering actionable insights for model designers and users.",
+    "Connects LLM behaviour to educational questioning strategies, suggesting broader theoretical relevance and potential for cross-domain application."
+  ],
+  "Weaknesses": [
+    "Lacks sufficient methodological detail in the abstract and main text to ensure reproducibility, including prompt construction, sampling parameters, and metric computation.",
+    "No clear baseline comparisons (e.g., against non-disturbed responses or other prompting strategies) to contextualize results or validate the novelty of the approach.",
+    "Limited discussion on the causes of instability (e.g., architectural, training, or prompt-related) and potential biases or fairness implications, though not explicitly ethical.",
+    "Abstract does not specify the exact nature of disturbance prompts (e.g., negation, skepticism) or how they are generated, limiting generalizability and interpretability."
+  ],
+  "Questions": [
+    "Could you provide the exact prompt templates, sampling parameters (temperature, top-k, etc.), and metric computation details for the Follow-up Questioning Mechanism?",
+    "Are there any comparisons to other prompting strategies or baselines (e.g., no follow-up, adversarial prompting) to contextualize the results?",
+    "How were the disturbance conditions (questioning, negation, misleading) constructed? Were they controlled or user-generated?",
+    "Is there any analysis of whether the instability is due to model architecture, training data, or prompt design?"
+  ],
+  "Summary": "The paper presents a timely and well-motivated investigation into LLM judgement vacillation under follow-up questioning, a phenomenon with practical implications for real-world deployment. The proposed evaluation framework and empirical results are compelling and contribute meaningfully to the field. However, the abstract and methodology lack sufficient detail to ensure reproducibility or generalizability, and the ethical implications are not addressed. With clearer implementation details, baseline comparisons, and deeper causal analysis, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 296.48,
+    "tokens_prompt": 2644,
+    "tokens_generated": 553,
+    "dry_run": false,
+    "error": null
+  }
+}

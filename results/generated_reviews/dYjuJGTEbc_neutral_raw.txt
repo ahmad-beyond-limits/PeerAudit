@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel GW barycenter method that relaxes cluster size constraints and leverages positive semi-definite matrices, enhancing flexibility of existing GW-based clustering models.",
+    "Proposes an efficient algorithm using regularization and successive upper-bound minimization to solve the non-convex optimization problem.",
+    "Demonstrates empirical superiority over state-of-the-art methods on both directed and undirected graphs.",
+    "Establishes theoretical and practical connections with classical clustering methods (NMF, Min-Cut, Max-Cut, etc.), offering a unified OT perspective.",
+    "Contributes to the growing field of graph clustering via Gromov-Wasserstein distance, addressing complex topological structures."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental comparison with recent baselines beyond 'state-of-the-art', potentially limiting benchmarking rigor.",
+    "Algorithmic details (e.g., regularization parameters, convergence guarantees) are not fully elaborated, reducing reproducibility and theoretical depth.",
+    "Abstract does not specify computational complexity or scalability, which may be critical for practical deployment.",
+    "No clear statement on how the proposed method differs from existing GW barycenter approaches beyond the relaxation of cluster size."
+  ],
+  "Questions": [
+    "Could you provide more details on the choice of regularization terms and how they influence the convergence and solution quality?",
+    "Are there any theoretical guarantees on the convergence or optimality of the proposed algorithm?",
+    "How does the method perform on large-scale graphs? Are there scalability considerations or empirical results for such cases?"
+  ],
+  "Summary": "The paper presents a novel Gromov-Wasserstein barycenter method for graph clustering that enhances flexibility by relaxing cluster size constraints and leveraging positive semi-definite matrices. It introduces an efficient algorithm via regularization and upper-bound minimization, and demonstrates superior performance on real-world data. The method also connects to classical clustering techniques through an OT lens. While the contributions are significant and well-motivated, the paper could benefit from more detailed algorithmic analysis, scalability results, and clearer comparative benchmarks to strengthen its impact and reproducibility."
+}

@@ -1,0 +1,169 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Object-Centric Noise Filtering in Neural Radiance Fields via Influence Functions and Segmentation
+Abstract: Neural Radiance Fields (NeRF) is a method for 3D scene modeling that employs fully-connected networks to learn 3D geometric information and synthesizes high-quality novel views. However, NeRF exhibits vulnerability when confronted with distractors in the training images, such as the presence of moving objects like pedestrians or different weather conditions within specific views. Given the difficulty of data curation in NeRF compared to other domains, training a robust model that maintains 3D consistency is an important and timely challenge. Previous approaches have attempted to differentiate distractors by using loss values, but there is a fundamental limitation that hard-to-learn pixels like high-frequency details also show high loss values. In this paper, we propose a noise pruning framework via influence functions to effectively filter out noisy pixels, ultimately enhancing the robustness of NeRF. Furthermore, we improve the precision of detection by incorporating segmentation techniques to refine pixel-level predictions. Our method demonstrates superior performance on benchmark datasets, including synthetic and natural scenes, showcasing its effectiveness across various environments and proficiency in dataset pruning.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel noise filtering framework using influence functions to identify and remove noisy pixels in NeRF training, addressing a critical vulnerability in current methods.",
+    "Incorporates segmentation to refine pixel-level predictions, improving precision and robustness beyond previous loss-based approaches.",
+    "Demonstrates effectiveness on both synthetic and natural datasets, indicating generalizability across environments.",
+    "Addresses a practical and timely challenge in NeRF training, where data curation is difficult and distractors are common."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental comparison with state-of-the-art methods, making it hard to assess relative performance gains.",
+    "Abstract does not specify how influence functions are computed or integrated into the NeRF training pipeline, leaving implementation details unclear.",
+    "No mention of computational cost, training time, or scalability, which are important for practical deployment.",
+    "Does not address potential overfitting or bias introduced by the segmentation-based refinement step."
+  ],
+  "Questions": [
+    "How are influence functions computed and normalized? What is the computational cost of this step during training?",
+    "What is the impact of the segmentation module on model generalization? Are there ablation studies or qualitative visualizations?",
+    "Are there any comparisons with existing noise filtering or adversarial training methods for NeRF?",
+    "How does the method handle occlusions or partial visibility in scenes? Does it degrade performance in such cases?"
+  ],
+  "Summary": "The paper presents a promising approach to enhance NeRF robustness by filtering noisy pixels using influence functions and segmentation. The method addresses a key practical challenge in NeRF training and shows strong potential on benchmark datasets. However, the lack of detailed implementation, comparative analysis, and scalability information limits its immediate impact and reproducibility. With more experimental rigor and clarity on integration, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.47,
+    "tokens_prompt": 672,
+    "tokens_generated": 460,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel noise filtering framework using influence functions to identify and prune noisy pixels in NeRF training, addressing a critical vulnerability in NeRF models.",
+    "Combines influence functions with segmentation for improved precision in pixel-level noise detection, enhancing robustness without requiring extensive data curation.",
+    "Demonstrates effectiveness on both synthetic and natural datasets, indicating generalizability across environments and practical relevance.",
+    "Addresses a fundamental limitation of prior methods \u2014 high loss values in high-frequency details \u2014 by introducing a principled, data-driven filtering mechanism."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture, hyperparameters, training protocols) that would be necessary for full reproducibility.",
+    "Does not provide a clear comparison against state-of-the-art methods or baseline models, making it difficult to assess relative performance gains.",
+    "No ablation studies or sensitivity analysis are presented, limiting understanding of the contribution of each component (influence functions vs. segmentation)."
+  ],
+  "Questions": [
+    "Could you provide the exact implementation details of the influence function computation and segmentation module? What is the architecture of the segmentation network, and how is it integrated with the NeRF model?",
+    "What are the specific metrics used to evaluate the effectiveness of noise filtering? Are there any qualitative visualizations or case studies showing the impact of pruning?",
+    "How does the method handle occlusions or partial visibility in scenes? Is there any analysis of its performance under such conditions?"
+  ],
+  "Summary": "The paper introduces a noise filtering framework for NeRF using influence functions and segmentation to improve robustness against distractors. It addresses a key limitation of current NeRF methods and shows promising results across datasets. However, the lack of detailed implementation and comparative analysis limits reproducibility and impact assessment. With more transparency and evaluation, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 88.41,
+    "tokens_prompt": 698,
+    "tokens_generated": 466,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel noise filtering framework using influence functions to improve NeRF robustness against distractors.",
+    "Combines influence functions with segmentation for refined pixel-level detection, enhancing precision.",
+    "Demonstrates effectiveness on both synthetic and natural datasets, indicating generalizability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the impact of noise filtering on 3D consistency metrics.",
+    "Does not compare against state-of-the-art methods in noise filtering or NeRF robustness, limiting benchmarking value.",
+    "Abstract does not specify implementation details or computational cost, which may affect reproducibility."
+  ],
+  "Questions": [
+    "What is the specific formulation of the influence function used, and how is it computed during training?",
+    "How does the segmentation module interact with the influence function? Is it a post-processing step or integrated into the network?"
+  ],
+  "Summary": "The paper introduces a noise filtering framework for NeRF using influence functions and segmentation to improve robustness against distractors. While the approach is conceptually sound and shows promise on benchmark datasets, the lack of comparative analysis, detailed implementation, and 3D consistency evaluation limits its impact. The method is novel but requires more rigorous experimental validation and clarity in methodology to be considered for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 67.88,
+    "tokens_prompt": 677,
+    "tokens_generated": 344,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

@@ -1,0 +1,25 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes SaNN, a scalable simplicial-aware neural network that reduces computational burden while preserving structural inductive bias.",
+    "Theoretical guarantees show SaNN is more powerful than WL and as powerful as SWL, with equivariance and simplicial-awareness properties.",
+    "Empirical results demonstrate state-of-the-art performance across trajectory prediction, simplicial closure, and graph classification tasks."
+  ],
+  "Weaknesses": [
+    "Lack of detailed experimental comparison against other recent SNN or simplicial learning baselines.",
+    "Limited discussion on practical deployment constraints or scalability beyond the stated theoretical guarantees.",
+    "Abstract does not specify the exact architecture or training procedure, leaving implementation details ambiguous."
+  ],
+  "Questions": [
+    "Could you clarify how the pre-aggregated features are computed and whether they are computed once or dynamically per input?",
+    "What is the computational complexity of the pre-aggregation step, and how does it scale with the size of the simplicial complex?"
+  ],
+  "Summary": "SaNN presents a novel, scalable approach to simplicial neural networks that avoids the computational explosion of traditional SNNs by leveraging pre-aggregated features. The paper offers strong theoretical guarantees and compelling empirical results, making it a significant contribution to the field. However, more detailed experimental comparisons and implementation clarity are needed for broader impact."
+}

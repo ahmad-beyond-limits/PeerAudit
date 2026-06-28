@@ -1,0 +1,38 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel end-to-end reinforcement learning framework for FJSP that unifies solution generation and refinement in a single training paradigm.",
+    "Demonstrates competitive performance on multiple public datasets with shorter runtime compared to baselines.",
+    "Highlights strong generalizability across scale, suggesting potential for broader combinatorial optimization applications."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical specifications including model architecture, training procedure, hyperparameters, and loss functions.",
+    "No comparative analysis with recent state-of-the-art RL or optimization methods in the literature.",
+    "Abstract does not specify evaluation metrics, dataset sizes, or statistical significance of results, reducing credibility and reproducibility."
+  ],
+  "Questions": [
+    "What is the specific architecture of the generative and refinement models? How are they coupled during training?",
+    "What baseline algorithms are compared? Are they recent or established in the FJSP literature? What metrics are used for evaluation?",
+    "Are the training datasets publicly available? Are hyperparameters and training configurations provided for replication?"
+  ],
+  "Summary": "The paper presents a promising unified RL approach for FJSP optimization, combining generation and refinement in a single training loop. While the abstract highlights performance gains and generalizability, the lack of technical detail, comparative benchmarks, and statistical validation limits its immediate impact and reproducibility. The approach is conceptually innovative but requires substantial elaboration to be evaluated rigorously or replicated. With more concrete methodology and evaluation, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 127.4,
+    "tokens_prompt": 2159,
+    "tokens_generated": 395,
+    "dry_run": false,
+    "error": null
+  }
+}

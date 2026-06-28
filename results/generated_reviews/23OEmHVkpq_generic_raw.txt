@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel differentiable topological loss for disentanglement learning, which is the first of its kind in the literature.",
+    "Demonstrates improvement in multiple disentanglement metrics (MIG, FactorVAE, SAP, DCI) while preserving reconstruction quality.",
+    "Operates in an unsupervised manner and handles correlated factors of variation, making it broadly applicable.",
+    "Extends to GANs for disentangled direction discovery, showing versatility beyond VAEs."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the topological loss function and its differentiation mechanism.",
+    "No comparison with recent topological methods (e.g., Topological Autoencoders, manifold learning-based disentanglement) is provided.",
+    "Limited discussion on computational cost or scalability, especially for high-dimensional data.",
+    "No ablation studies or sensitivity analysis to isolate the contribution of the topological loss."
+  ],
+  "Questions": [
+    "Could you provide a mathematical formulation of the topological loss and how it is computed for manifold traversals?",
+    "How does the topological loss handle non-Euclidean or complex data manifolds? Are there assumptions about the manifold structure?",
+    "Are there any visualizations or qualitative results showing disentanglement in the learned representations?"
+  ],
+  "Summary": "TopDis introduces a novel topological loss for disentanglement learning, offering a fresh perspective by optimizing manifold traversal similarity. The method shows strong empirical results across multiple disentanglement metrics and is applicable in unsupervised settings. However, the technical depth of the topological loss and comparative analysis with recent methods are lacking, and reproducibility is not fully addressed. Overall, this is a promising contribution with high potential for impact, but requires more detail and validation to solidify its position in the field."
+}

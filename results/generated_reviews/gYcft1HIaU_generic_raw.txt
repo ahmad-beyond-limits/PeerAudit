@@ -1,0 +1,31 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel evaluation framework (MedDisKEval) to assess clinical knowledge mastery in LLMs, addressing a critical gap in current benchmarks.",
+    "Constructs a comprehensive medical knowledge base (MedDisK) covering 10,632 diseases across 18 clinical aspects, providing a rich and structured evaluation ground.",
+    "Empirical findings highlight substantial inconsistencies between LLM outputs and medical knowledge, offering concrete evidence of knowledge gaps.",
+    "Comparative analysis with backbone models reveals that medical LLMs often underperform, suggesting that specialized fine-tuning may not be sufficient."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology: How is similarity measured? What metrics? What is the size/structure of the knowledge base? How are prompts designed?",
+    "No discussion of potential biases or limitations in the knowledge base (e.g., coverage, representativeness, or inclusion of rare diseases).",
+    "No mention of how the evaluation handles ambiguity, conflicting medical knowledge, or clinical context dependencies.",
+    "Limited discussion of the clinical relevance of the evaluation: Are the 18 aspects truly representative of real-world diagnostic needs?",
+    "No comparative analysis with other evaluation methods or clinical LLMs (e.g., those using medical datasets like MIMIC or MIMIC-III)."
+  ],
+  "Questions": [
+    "What is the exact method for measuring similarity between LLM-generated text and MedDisK content? What similarity metric is used (e.g., cosine similarity, edit distance, etc.)?",
+    "How were the 18 clinical knowledge aspects selected? Are they clinically validated or arbitrary?",
+    "What is the sample size of LLMs evaluated? Which models were included? What is the definition of 'adequate clinical knowledge'?",
+    "Are there any ethical or safety implications of using this evaluation framework in real clinical settings? Is there a statement on clinical safety or harm potential?",
+    "How does this evaluation compare to existing clinical evaluation benchmarks (e.g., MIMIC-III, MIMIC-III-based QA, or clinical decision support evaluations)?"
+  ],
+  "Summary": "The paper proposes a novel evaluation framework to assess whether LLMs have mastered sufficient clinical knowledge for real-world diagnostic assistance. The framework, MedDisKEval, is built on a large medical knowledge base (MedDisK) and reveals significant inconsistencies in LLM outputs compared to medical knowledge. While the findings are novel and raise important concerns about current LLM capabilities, the methodology lacks sufficient detail, and the clinical relevance and reproducibility are not clearly established. The paper is well-structured but requires more technical depth and comparative analysis to be fully convincing for the ICLR community."
+}

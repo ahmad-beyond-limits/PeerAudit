@@ -1,0 +1,38 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel framework (Directional Rank Reduction) that addresses a key limitation in pruning-based backdoor defense by focusing trigger effects via feature space transformation.",
+    "Empirically demonstrates significant improvements in ASR reduction and ACC increase over recent strong baselines, indicating practical utility.",
+    "Uses Sarle's Bimodality Coefficient as a criterion for transformation, which is theoretically motivated and empirically validated for separability."
+  ],
+  "Weaknesses": [
+    "Lacks theoretical justification for why orthogonal transformation + pruning + inverse transformation is superior to existing methods — this is critical for a theoretical paper.",
+    "Does not specify the datasets or model architectures used, limiting reproducibility and generalizability.",
+    "No comparison with non-pruning or non-neuron-level defenses, which would strengthen the claim of superiority."
+  ],
+  "Questions": [
+    "Could you provide the specific datasets and model architectures used in the experiments? This is essential for reproducibility.",
+    "What is the theoretical basis for the claim that 'pruning necessitates removal of neurons that affect normal performance'? Is this a general claim or specific to the proposed method?",
+    "How does the method handle adversarial robustness? Is it tested against adversarial attacks or only clean backdoor triggers?"
+  ],
+  "Summary": "The paper introduces Directional Rank Reduction as a novel pruning-based backdoor defense method that leverages feature space transformation to isolate trigger effects, achieving substantial ASR reduction and ACC improvement. The method is theoretically motivated and empirically validated, but lacks detailed experimental setup and theoretical grounding for its superiority over existing methods. The paper is well-structured and clear, but requires more detail on datasets, models, and comparative baselines to strengthen its impact and reproducibility.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 83.22,
+    "tokens_prompt": 685,
+    "tokens_generated": 439,
+    "dry_run": false,
+    "error": null
+  }
+}

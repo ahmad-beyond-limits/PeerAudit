@@ -1,0 +1,38 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel attack scenario targeting training data exposure via adversarial fine-tuning, which is distinct from prior work.",
+    "Proposes a practical method using pseudo-labels derived from membership probabilities to quantify and amplify data exposure without direct dataset access.",
+    "Empirical results show substantial increases in data exposure (4–8x) for large models, suggesting practical relevance and potential for future defense design."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup: model architecture, training data, fine-tuning protocol, and evaluation metrics are not specified.",
+    "No discussion of baseline methods or comparison against existing data exposure or poisoning attacks, limiting interpretability of results.",
+    "No statistical validation or confidence intervals for reported exposure increases, raising concerns about generalizability and robustness."
+  ],
+  "Questions": [
+    "What specific models and datasets were used? Please specify the pre-trained LM, training data, and fine-tuning hyperparameters.",
+    "How were membership probabilities computed? What is the exact method for generating pseudo-labels, and how were they used during fine-tuning?",
+    "Are the reported exposure increases statistically significant? What is the sample size, and are there confidence intervals or p-values?"
+  ],
+  "Summary": "The paper presents a novel adversarial fine-tuning attack aimed at amplifying training data exposure in large language models, using pseudo-labels derived from membership probabilities. While the concept is novel and potentially impactful, the lack of experimental detail and statistical rigor limits reproducibility and generalizability. The paper is well-structured but requires more technical transparency to be considered for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 79.32,
+    "tokens_prompt": 700,
+    "tokens_generated": 413,
+    "dry_run": false,
+    "error": null
+  }
+}

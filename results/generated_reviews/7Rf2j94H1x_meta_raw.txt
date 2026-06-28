@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel model-based episodic RL method (Episode Transformer) that improves data efficiency while retaining the benefits of trajectory-level reasoning.",
+    "Demonstrates significant performance gains (up to 5x fewer samples) across diverse robotic tasks under sparse, dense, and non-Markovian reward settings.",
+    "Combines episodic reasoning with transformer-based world modeling and trust region policy optimization, offering a principled approach to efficient learning."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (architecture, hyperparameters, training protocols) that would aid reproducibility.",
+    "No ablation studies or comparative analysis to isolate the contribution of each component (e.g., transformer vs. other models, trust region constraints).",
+    "Limited discussion on computational cost, scalability, or qualitative comparisons with recent model-based methods (e.g., MPO, DPO)."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the transformer world model, including input/output dimensions, attention heads, and training loss function?",
+    "What are the specific hyperparameters (e.g., trust region radius, learning rates, batch sizes) used for training the policy and world model?",
+    "Are there any qualitative or quantitative comparisons with other model-based methods (e.g., PPO with episodic states, DQN with episodic rewards)?"
+  ],
+  "Summary": "The paper introduces Episode Transformer, a model-based episodic RL method that achieves significant sample efficiency gains while preserving the advantages of trajectory-level reasoning. The method shows strong empirical performance across challenging robotic tasks. However, the lack of detailed implementation, hyperparameter reporting, and comparative analysis limits reproducibility and the ability to fully evaluate its novelty and robustness. With additional transparency and experimental detail, this work could be a strong contender for ICLR."
+}

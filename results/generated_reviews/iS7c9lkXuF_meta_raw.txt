@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 7,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel noise filtering framework using influence functions to identify and remove noisy pixels in NeRF training, addressing a critical vulnerability in current methods.",
+    "Combines influence functions with segmentation for improved precision in pixel-level noise detection, enhancing robustness without requiring extensive data curation.",
+    "Demonstrates effectiveness on both synthetic and natural datasets, indicating generalizability across environments and practical relevance."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture, hyperparameters, training protocols) necessary for full reproducibility.",
+    "Does not provide clear comparative analysis against state-of-the-art methods or baseline models, limiting impact assessment.",
+    "No ablation studies or sensitivity analysis are presented, limiting understanding of component contributions.",
+    "Does not address computational cost, scalability, or potential overfitting introduced by segmentation refinement."
+  ],
+  "Questions": [
+    "Could you provide the exact implementation details of the influence function computation and segmentation module? What is the architecture of the segmentation network, and how is it integrated with the NeRF model?",
+    "What are the specific metrics used to evaluate the effectiveness of noise filtering? Are there any qualitative visualizations or case studies showing the impact of pruning?",
+    "How does the method handle occlusions or partial visibility in scenes? Is there any analysis of its performance under such conditions?",
+    "What is the computational cost and training time of the proposed method? How does it scale with dataset size or resolution?"
+  ],
+  "Summary": "The paper presents a promising approach to enhance NeRF robustness by filtering noisy pixels using influence functions and segmentation, addressing a key practical challenge in NeRF training. While the method is conceptually sound and shows potential across datasets, the lack of detailed implementation, comparative analysis, and scalability information significantly limits its reproducibility and immediate impact. With additional experimental rigor and clarity on integration, this work could be a strong contender for ICLR. The consensus leans toward acceptance with significant revisions to meet reproducibility and evaluation standards."
+}

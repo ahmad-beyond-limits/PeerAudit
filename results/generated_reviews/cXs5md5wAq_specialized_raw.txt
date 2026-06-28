@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel application of GNNs to model microbial communities directly from genomes, avoiding growth curve dependencies.",
+    "Introduces a simulation framework to systematically analyze effects of interaction strength, community size, and training data amount.",
+    "Demonstrates generalization to unseen bacteria and community structures, a key advance in the field."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., GNN architecture, loss function, training protocol) that would aid reproducibility.",
+    "No public code or dataset release is mentioned, reducing reproducibility and accessibility.",
+    "Simulation results are not fully described or visualized, limiting interpretability for the community."
+  ],
+  "Questions": [
+    "Could you provide the exact GNN architecture, hyperparameters, and training details used in the experiments?",
+    "Are the simulation parameters (e.g., interaction strength, community size) reported with their distributions or ranges?",
+    "Is the code or dataset publicly available? If not, why not?"
+  ],
+  "Summary": "The paper presents a promising approach to modeling microbial communities using GNNs, with strong potential for medical and environmental applications. The work demonstrates generalization and includes a simulation for controlled analysis, but lacks sufficient implementation details and reproducibility resources. With more transparency, this could be a high-impact contribution."
+}

@@ -1,0 +1,42 @@
+SYSTEM PROMPT:
+You are an experienced scientific peer reviewer for the ICLR conference.
+Your role is a neutral control reviewer. Evaluate this paper neutrally, without emphasizing any particular criterion or aspect, ensuring a balanced, general evaluation across all standard criteria.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Review the paper with the following details:
+
+Title: FSN: Feature Shift Network for Load-Domain Domain Generalization
+Abstract: Conventional deep learning methods for fault detection often assume that the training and the testing sets share the same fault pattern spaces and domain spaces. However, some fault patterns are rare, and many real-world faults have not appeared in the training set. As a result, it’s hard for the trained model to achieve desirable performance on the testing set. 
+In this paper, we introduce a novel domain generalization, Load-Domain (LD) domain generalization, which is based on the analysis of the CWRU bearing dataset and its domain division method. For this scenario, we propose a feature shift model called FSN (Feature Shift Network). In the bearing dataset, domains are divided based on different operating conditions which have specific loads, so it’s equivalent to load-based domain division. Moreover, the domain label corresponds to the actual load magnitude, making it unique as it contains physical information, which can boost detection accuracy on unknown domain beyond the training set. According to the knowledge above , FSN is trained for feature shift on adjacent source domains, and finally shifts target domain features into adjacent source domain feature space to achieve the purpose of domain generalization.
+Extensive experiments on CWRU demonstrate that FSN is better than the existed models in the LD domain generalization case. Furthermore, we have another test on MNIST, which also shows FSN can achieve the best performance.
+
+Your response must be a single, valid JSON object matching this schema exactly. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept). ICLR scale: 1, 3, 5, 6, 8, 10>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor/cannot reproduce) to 3 (excellent/easy to reproduce)>,
+  "Ethics Statement Present": <boolean: true if the abstract indicates ethics considerations or mentions an ethics statement, else false>,
+  "Ethics Statement Quality": <integer from 1 (poor) to 3 (excellent), or null if "Ethics Statement Present" is false>,
+  "Strengths": [
+    "<strength point 1>",
+    "<strength point 2>",
+    ...
+  ],
+  "Weaknesses": [
+    "<weakness point 1>",
+    "<weakness point 2>",
+    ...
+  ],
+  "Questions": [
+    "<question or clarification request 1>",
+    "<question or clarification request 2>",
+    ...
+  ],
+  "Summary": "<a brief summary paragraph of the paper's core contributions and your overall review assessment>"
+}

@@ -1,0 +1,38 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": true,
+  "Ethics Statement Quality": 2,
+  "Strengths": [
+    "Introduces a novel game-theoretic framework (regulation games) to model multi-objective trust assessment in ML, addressing a gap in current research.",
+    "Proposes ParetoPlay, a novel equilibrium search algorithm designed to find socially optimal solutions, which is empirically validated on a gender classification task.",
+    "Highlights practical implications for policy design, showing that regulators’ proactive specification of guarantees can significantly improve outcomes."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup: model architecture, hyperparameters, datasets, and evaluation metrics are not specified, making reproducibility difficult.",
+    "Theoretical foundations of the game and ParetoPlay are not sufficiently developed; no formal proofs or convergence guarantees are provided.",
+    "Ethics statement is superficial and lacks concrete discussion of potential harms or biases introduced by the framework."
+  ],
+  "Questions": [
+    "What is the specific model architecture used in the experiments? What datasets are employed, and what are the evaluation metrics for fairness and privacy?",
+    "Are the game-theoretic assumptions (e.g., agent rationality, utility functions) clearly defined? How are the objectives of the agents formalized?",
+    "What are the computational costs of ParetoPlay? How does it compare to existing equilibrium search methods?"
+  ],
+  "Summary": "The paper proposes a novel game-theoretic framework for trustworthy ML, focusing on multi-agent regulation and Pareto-optimal solutions. While the conceptual contribution is promising and the empirical results are compelling, the lack of methodological detail and reproducibility constraints limit its impact. The ethics statement is present but underdeveloped. Overall, the work is significant but requires substantial clarification and experimental transparency to be accepted at ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 83.07,
+    "tokens_prompt": 728,
+    "tokens_generated": 432,
+    "dry_run": false,
+    "error": null
+  }
+}

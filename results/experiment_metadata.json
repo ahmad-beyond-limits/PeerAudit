@@ -1,0 +1,13 @@
+{
+  "date": "2026-06-28 08:33:05",
+  "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+  "quantization": "Q4_K_M",
+  "temperature": 0.0,
+  "seed": 42,
+  "sample_size": 50,
+  "llama_cpp_url": "http://localhost:8080/v1/chat/completions",
+  "dry_run": false,
+  "commit_hash": "N/A (Not a git repository)",
+  "prompt_version": "v1.2",
+  "llama_cpp_version": "N/A (Local server)"
+}

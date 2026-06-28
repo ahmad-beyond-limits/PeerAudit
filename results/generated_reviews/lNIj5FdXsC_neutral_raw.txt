@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture that reconciles the strengths of message-passing and graph transformers while avoiding their key limitations.",
+    "Introduces a recurrent distance-encoding mechanism that naturally encodes neighborhood structure without positional encodings, reducing computational complexity.",
+    "Empirically demonstrates competitive performance on multiple benchmarks with significantly reduced computational cost.",
+    "Theoretically establishes greater expressiveness compared to standard one-hop message-passing networks."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on scalability or memory usage under large graphs.",
+    "Does not provide a thorough comparison with recent graph transformer variants or other state-of-the-art methods beyond stated benchmarks.",
+    "Theoretical justification for expressiveness is not fully elaborated or formalized in the abstract."
+  ],
+  "Questions": [
+    "Could you clarify how the recurrent network over distance chains is parallelized and what the computational complexity reduction entails in practice?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the impact of different distance thresholds or recurrence depths?"
+  ],
+  "Summary": "The paper presents a novel recurrent distance-encoding architecture for graph representation learning that avoids positional encodings and reduces computational complexity while maintaining competitive performance. The model is theoretically more expressive than one-hop message-passing networks and empirically outperforms or matches state-of-the-art graph transformers on multiple benchmarks. However, the paper lacks detailed scalability analysis and theoretical formalization, and further ablation studies would strengthen the claims. Overall, this is a promising contribution with high potential for impact."
+}

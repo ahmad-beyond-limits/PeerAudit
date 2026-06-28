@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel causal inference framework (SYNMATCH) for citation impact evaluation using text embeddings and similarity matching.",
+    "Introduces CAUSALCITE as a causal formulation of citations, addressing the limitations of citation counts.",
+    "Demonstrates empirical validity on multiple criteria including expert judgment, test-of-time awards, and sub-field stability.",
+    "Provides actionable insights for future researchers on interpreting paper quality through the proposed metric."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the causal inference framework and its theoretical grounding.",
+    "Does not specify how the causal assumptions are validated or whether counterfactuals are properly identified.",
+    "Limited discussion on potential biases in text embeddings or similarity matching that may affect causal validity.",
+    "No comparative analysis against other citation-based or alternative impact metrics (e.g., h-index, altmetrics)."
+  ],
+  "Questions": [
+    "What are the specific causal assumptions underlying SYNMATCH? How are they justified or tested?",
+    "How does CAUSALCITE handle citation dynamics over time? Is it designed for static or evolving citation networks?",
+    "What is the sample size and composition of the 1K-paper dataset used for evaluation? Are there any known biases or limitations?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the robustness of the method to different embedding models or similarity thresholds?"
+  ],
+  "Summary": "The paper introduces CAUSALCITE, a causal-based metric for evaluating paper impact using text embeddings and similarity matching. While the method shows promise in aligning with expert judgment and historical awards, its theoretical grounding and empirical robustness are underdeveloped. The contribution is novel and potentially impactful, but requires more rigorous causal validation and comparative analysis to be considered for ICLR."
+}

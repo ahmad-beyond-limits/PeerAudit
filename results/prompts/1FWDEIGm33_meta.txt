@@ -1,0 +1,174 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Large Language Models as superpositions of cultural perspectives
+Abstract: Large language models (LLMs) are sometimes viewed as if they were individuals, with given values, personality, knowledge and abilities. We argue that this ”LLM as an individual” metaphor misrepresents their nature. As opposed to humans, they exhibit highly context-dependent values and personality traits. We propose a new metaphor, ”LLM as a superposition of perspectives” : LLMs simulate a multiplicity of behaviors, e.g. expressing values, which can be triggered by a given context. As a case study, we conduct experiments on how values vary as a function of context using psychology questionnaires. Crucially, we demonstrate that changes in the context that are unrelated to the topic of questionnaires - varying articles, simulated conversations on other topics, and textual formats - all result in significant unwanted, hard-to-predict changes in the expressed values. We refer to this as the unexpected perspective shift effect. We discuss how this questions the interpretations of studies using psychology questionnaires (and more generally benchmarks) to draw general conclusions about LLMs’ values, knowledge and abilities. Indeed, expressing some values on a questionnaire says little about which values a model would express in other contexts. Instead, models should be studied in terms of how the expressed values change over contexts in both expected and unexpected ways. Following this insight, we introduce the concept of perspective controllability - a model’s affordance to adopt various perspectives. We conduct a systematic comparison of the controllability of 16 different models over three questionnaires (PVQ, VSM, IPIP) and different methods for inducing perspectives. We conclude by examining the broader implications of our work and outline a variety of associated scientific questions.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel metaphor (LLM as superposition of perspectives) that challenges existing anthropomorphizing assumptions about LLMs.",
+    "Empirically investigates context-dependent value shifts using diverse stimuli and questionnaires, revealing unexpected and hard-to-predict behavior.",
+    "Proposes a new evaluation metric (perspective controllability) and conducts a systematic comparison across 16 models and 3 questionnaires.",
+    "Raises important methodological concerns about the validity of using static questionnaires to infer general LLM properties."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, sample sizes, or statistical significance reporting in abstract, making reproducibility uncertain.",
+    "Does not clarify whether the observed perspective shifts are due to model architecture, training data, or context encoding methods.",
+    "Abstract does not specify how the 'unexpected perspective shift effect' is quantified or whether it is statistically significant.",
+    "No discussion of potential biases in questionnaire design or how context manipulation affects model behavior beyond the stated examples."
+  ],
+  "Questions": [
+    "What specific methods were used to induce perspectives? Are they controlled or randomized?",
+    "How were the 16 models selected? What are the key architectural or training differences?",
+    "What statistical tests were used to assess the significance of perspective shifts? Are p-values or effect sizes reported?",
+    "How do the results compare across different LLM sizes or training data distributions?"
+  ],
+  "Summary": "The paper offers a thoughtful critique of anthropomorphizing LLMs and proposes a new conceptual framework \u2014 'LLM as superposition of perspectives' \u2014 supported by empirical evidence of context-dependent value shifts. While the conceptual contribution is valuable and timely, the abstract lacks sufficient methodological detail to assess reproducibility or statistical rigor. The paper\u2019s significance lies in challenging established benchmarks, but its current state does not fully justify a strong recommendation without more experimental transparency and analysis.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 93.2,
+    "tokens_prompt": 795,
+    "tokens_generated": 474,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel metaphor for LLMs as superpositions of perspectives, challenging the 'LLM as individual' assumption.",
+    "Conducts systematic comparisons across 16 models and multiple questionnaires, providing empirical grounding for the proposed concept.",
+    "Highlights the 'unexpected perspective shift effect' \u2014 a key insight into context-dependent behavior that undermines current benchmarking practices.",
+    "Proposes 'perspective controllability' as a new metric for evaluating LLM behavior, offering a direction for future research."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology for experimental design, including exact prompts, context variations, and statistical analysis procedures.",
+    "Does not report full implementation details (e.g., code, datasets, model versions, evaluation metrics) necessary for reproducibility.",
+    "Limited discussion of potential biases or confounding factors in questionnaire-based evaluations.",
+    "No clear statement on how the proposed framework compares to existing value alignment or alignment evaluation methods."
+  ],
+  "Questions": [
+    "Could you provide the exact prompts, context variations, and evaluation metrics used in the experiments?",
+    "What is the exact methodology for inducing perspectives? Are these methods standardized or arbitrary?",
+    "How were statistical significance tests conducted? What p-values or confidence intervals are reported?",
+    "Are the results robust across different LLM architectures or training data? What is the sample size per model?"
+  ],
+  "Summary": "The paper presents a compelling conceptual shift in how LLMs should be understood \u2014 as superpositions of perspectives rather than individuals \u2014 and provides empirical evidence through controlled experiments. While the core insight is valuable and timely, the lack of methodological transparency and reproducibility details limits its immediate impact and broader adoption. The paper is well-structured and clear, but requires more technical detail to be fully evaluated and replicated.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.19,
+    "tokens_prompt": 821,
+    "tokens_generated": 453,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel metaphor for LLMs as superpositions of perspectives, challenging the common 'LLM as individual' framing.",
+    "Empirically demonstrates context-dependent value shifts using diverse stimuli, revealing unexpected perspective shifts.",
+    "Proposes a new metric \u2014 perspective controllability \u2014 for comparing models across multiple questionnaires and methods.",
+    "Offers a critical perspective on current benchmarking practices and calls for context-aware evaluation methods."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology for inducing perspectives or controlling contexts may limit reproducibility.",
+    "Limited discussion on how these findings scale to real-world applications or deployment scenarios.",
+    "No comparative analysis with existing value alignment or alignment methods in the literature.",
+    "Abstract does not clearly specify the experimental setup or sample size for the 16 models and 3 questionnaires."
+  ],
+  "Questions": [
+    "Could you clarify the exact methods used to induce perspectives (e.g., prompt engineering, context injection, etc.) and how they were controlled?",
+    "What is the sample size and distribution of models across the 3 questionnaires? Are there any model-specific biases or limitations?",
+    "How do the results compare with existing value alignment or LLM behavior studies (e.g., from OpenAI, Anthropic, or recent ICLR papers)?"
+  ],
+  "Summary": "The paper presents a compelling critique of how LLMs are commonly interpreted as possessing fixed values or personalities, proposing instead a 'superposition of perspectives' metaphor. It demonstrates context-dependent value shifts through controlled experiments and introduces a novel metric for perspective controllability. While the conceptual contribution is strong and timely, methodological details and comparative analysis are underdeveloped, limiting broader impact and reproducibility. The paper is well-written and significant for the field, but requires more rigor and context to be fully convincing.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.7,
+    "tokens_prompt": 800,
+    "tokens_generated": 460,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel framework for node classification with a reject option using GAT, addressing a gap in the literature.",
+    "Proposes both cost-based and coverage-based models, offering flexible optimization perspectives for reject option learning.",
+    "Empirically evaluates on multiple benchmark datasets and observes clear performance differences between the two models.",
+    "Includes label smoothing for robustness under label noise, with insightful analysis of its behavior across models."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including hyperparameter tuning, training protocols, and comparative baselines.",
+    "Does not specify the exact formulation of cost and coverage functions or how they are parameterized or optimized.",
+    "Limited discussion on computational efficiency, scalability, or practical deployment implications.",
+    "No comparison with recent GNN architectures or other reject-option methods, reducing comparative value and novelty perception."
+  ],
+  "Questions": [
+    "Could you clarify the exact formulation of the cost and coverage functions used in the models? Are they differentiable? How are they optimized?",
+    "Please provide details on training procedure (optimizer, learning rate, batch size), datasets used, and evaluation metrics.",
+    "Are there ablation studies or sensitivity analyses to understand the impact of hyperparameters or model components?",
+    "How do the proposed models compare to existing GNN-based reject option methods (e.g., GAT with rejection thresholds or other GNNs with optional rejection)?"
+  ],
+  "Summary": "The paper presents a timely and conceptually novel approach to node classification with a reject option using GAT, with clear empirical results showing the superiority of cost-based models. However, the experimental design is underdeveloped, lacking detailed methodology, comparative benchmarks, and implementation transparency. The paper’s contribution is technically sound but limited by insufficient reproducibility and comparative analysis. With targeted improvements in experimental rigor and comparative evaluation, the work could be strengthened for broader impact and acceptance at ICLR."
+}

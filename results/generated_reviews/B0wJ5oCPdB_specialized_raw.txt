@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and practical method (CoS) that improves spatial reasoning in LLMs using symbolic representations instead of natural language.",
+    "Demonstrates strong performance gains (up to 60.8% accuracy improvement) across multiple spatial tasks with fewer tokens, indicating efficiency and effectiveness.",
+    "Method is plug-and-play, requiring no additional training, making it accessible and immediately applicable to existing LLMs."
+  ],
+  "Weaknesses": [
+    "Lack of detailed experimental design: no description of how symbolic representations were constructed, how they were mapped to natural language prompts, or how they were evaluated against baselines beyond CoT.",
+    "No comparison with other symbolic or structured prompting methods (e.g., tree-based, graph-based, or structured input formats).",
+    "Limited discussion on generalizability: results are reported only on Brick World and other specific spatial tasks; no broader evaluation across diverse environments or LLMs."
+  ],
+  "Questions": [
+    "Could you provide details on how the symbolic representations were generated and mapped to the LLM’s input format? What is the encoding scheme for symbols (e.g., tokens, operators, relations)?",
+    "What is the exact structure of the symbolic representations? Are they pre-defined, learned, or derived from the natural language descriptions?",
+    "Are the symbolic representations evaluated on a held-out test set? What is the statistical significance of the reported improvements? Are p-values or confidence intervals provided?"
+  ],
+  "Summary": "The paper presents a novel Chain-of-Symbol Prompting (CoS) method that significantly improves spatial reasoning in LLMs by using symbolic representations instead of natural language. The method achieves substantial performance gains and reduces token usage, making it both efficient and effective. However, the experimental design lacks transparency and comparative analysis with other methods, limiting reproducibility and generalizability. The method is promising and well-motivated, but requires more detail to be fully evaluated and replicated."
+}

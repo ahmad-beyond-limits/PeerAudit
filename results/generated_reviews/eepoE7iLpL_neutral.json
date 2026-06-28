@@ -1,0 +1,37 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel theoretical insight linking permutation invariance and sufficient statistics in set function learning, which is timely and theoretically grounded.",
+    "Proposes a simple yet effective aggregation module that integrates superset and subset representations, addressing a known gap in current methods.",
+    "Empirical evaluations across diverse tasks validate the method’s efficacy, demonstrating practical relevance in real-world applications like drug discovery."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup or ablation studies to isolate the contribution of the proposed module from other architectural or training factors.",
+    "Theoretical justification is presented at a high level; more formal derivations or proofs would strengthen the claim of invariance and sufficiency.",
+    "No comparison to recent state-of-the-art methods in the broader set function learning literature is provided, limiting the contextual impact."
+  ],
+  "Questions": [
+    "Could you provide more details on how the sufficient statistic is computed and why it is invariant under permutations?",
+    "Are there any ablation studies or comparisons to alternative aggregation methods (e.g., mean, max, attention) to demonstrate the uniqueness of your approach?"
+  ],
+  "Summary": "The paper presents a theoretically motivated and empirically validated approach to enhance neural subset selection by incorporating superset information through a permutation-invariant aggregation module. The method addresses a key gap in current set function learning and shows promise in practical applications. While the theoretical foundation is strong and the empirical results are encouraging, more detailed experimental analysis and comparisons with recent methods would further solidify its contribution.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.85,
+    "tokens_prompt": 698,
+    "tokens_generated": 392,
+    "dry_run": false,
+    "error": null
+  }
+}

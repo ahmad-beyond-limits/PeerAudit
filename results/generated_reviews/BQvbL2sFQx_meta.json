@@ -1,0 +1,38 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 3,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel, model-agnostic downsampling method that enforces shift equivariance without additional training, enabling easy retrofitting of existing CNNs.",
+    "Demonstrates performance improvements in both image classification and semantic segmentation benchmarks, suggesting practical utility.",
+    "Proposes a transferable approach using pretrained weights and layer replacement, facilitating broad applicability across architectures."
+  ],
+  "Weaknesses": [
+    "Lacks technical detail on how origin selection functions are computed or validated, critical for reproducibility and theoretical grounding.",
+    "No empirical comparison to existing shift-equivariant or shift-invariant methods, reducing perceived novelty or superiority.",
+    "Claims of 'perfect shift invariance' and 'shift equivariance' are not rigorously defined or empirically verified with mathematical proofs or ablation studies."
+  ],
+  "Questions": [
+    "Please provide a mathematical formulation of the origin selection functions and explain how they are derived from coordinate-independent statistics of feature maps.",
+    "Include empirical validation of shift equivariance under various shift magnitudes and image resolutions, and compare against state-of-the-art shift-equivariant methods.",
+    "Provide implementation code or publicly available datasets to enable reproducibility and benchmarking against existing work."
+  ],
+  "Summary": "The paper presents a promising, model-agnostic approach to achieving shift-equivariant downsampling in CNNs without additional training, with demonstrated performance gains. However, the abstract lacks sufficient technical detail, empirical validation, and comparative benchmarks to assess its novelty, robustness, or generalizability. The method’s theoretical soundness and reproducibility are significantly constrained by the absence of mathematical definitions, implementation details, and ablation studies. While the idea is theoretically interesting and practically useful, it requires substantial elaboration to meet ICLR’s standards for innovation and rigor.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 141.4,
+    "tokens_prompt": 2275,
+    "tokens_generated": 444,
+    "dry_run": false,
+    "error": null
+  }
+}

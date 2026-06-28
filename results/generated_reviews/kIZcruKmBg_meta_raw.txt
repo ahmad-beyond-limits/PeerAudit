@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel geometric transformation framework for PINNs, enabling robust handling of complex and manifold geometries.",
+    "Demonstrates effectiveness on diverse physical problems including surfaces, spirals, fluid dynamics, and shape optimization.",
+    "Generalizes PINN applicability to lower-dimensional manifolds and parametrized geometries, advancing PDE modeling in science and engineering."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the diffeomorphism implementation and derivative adaptation mechanism.",
+    "No comparative analysis against state-of-the-art PINN methods or geometric deep learning baselines.",
+    "Limited discussion on computational cost, scalability, convergence behavior, or numerical stability guarantees.",
+    "Abstract does not specify training methodology, loss function design, or convergence criteria, limiting reproducibility."
+  ],
+  "Questions": [
+    "Could you elaborate on how the diffeomorphism is constructed or parameterized? Is it learned or predefined?",
+    "Are there any numerical experiments comparing your method against standard PINNs or other geometric PDE solvers?",
+    "What are the assumptions on smoothness or regularity of the diffeomorphism? How are singularities or non-differentiable regions handled?",
+    "Could you provide implementation details (e.g., code, architecture, training parameters) to enable reproducibility?"
+  ],
+  "Summary": "The paper presents a promising extension of PINNs to handle geometric transformations and manifolds, with strong potential for applications in complex PDE modeling. While the method is conceptually novel and well-motivated, the technical details and comparative analysis are insufficient to fully assess its impact or reproducibility. The work is significant and timely, but requires more rigorous experimental validation and clarity in implementation to be fully evaluated for ICLR acceptance."
+}

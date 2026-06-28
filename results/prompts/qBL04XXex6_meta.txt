@@ -1,0 +1,165 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Boosting of Thoughts: Trial-and-Error Problem Solving with Large Language Models
+Abstract: The reasoning performance of Large Language Models (LLMs) on a wide range of problems critically relies on chain-of-thought prompting, which involves providing a few chain of thought demonstrations as exemplars in prompts. Recent work, e.g., Tree of Thoughts, has pointed out the importance of exploration and self-evaluation in reasoning step selection for complex problem solving. In this paper, we present Boosting of Thoughts (BoT), an automated prompting framework for problem solving with LLMs by iteratively exploring and self-evaluating many trees of thoughts in order to acquire an ensemble of trial-and-error reasoning experiences, which will serve as a new form of prompting to solve the complex problem. Starting from a simple prompt without requiring examples, BoT iteratively explores and evaluates a large collection of reasoning steps, and more importantly, uses error analysis obtained from the LLM on them to explicitly revise prompting, which in turn enhances reasoning step generation, until a final answer is attained. Our experiments with GPT-4 and Llama2 across extensive complex mathematical problems demonstrate that BoT consistently achieves higher or comparable problem-solving rates than other advanced prompting approaches.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel automated prompting framework (BoT) that iteratively explores and self-evaluates reasoning trees to improve LLM performance on complex problems.",
+    "Demonstrates competitive or superior performance compared to existing prompting methods on mathematical reasoning tasks.",
+    "Incorporates error analysis to dynamically revise prompting, enabling adaptive reasoning and potentially generalizable improvements."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology: How are reasoning trees generated? What is the evaluation metric for each step? How is 'error analysis' formalized or quantified?",
+    "No discussion of computational cost or scalability \u2014 a critical consideration for practical deployment.",
+    "Limited scope: Focuses on mathematical problems; potential applicability to other domains is not addressed."
+  ],
+  "Questions": [
+    "What is the specific algorithm or heuristic used to generate and select reasoning trees in each iteration?",
+    "How is 'error analysis' defined and utilized \u2014 is it based on LLM output quality, alignment with ground truth, or some other metric?",
+    "Are there any ablation studies or comparisons to other prompting methods beyond Tree of Thoughts and chain-of-thought prompting?"
+  ],
+  "Summary": "Boosting of Thoughts presents a promising automated prompting framework that iteratively refines reasoning through exploration and error-driven prompting. While the core idea is novel and shows strong empirical results on mathematical problems, the paper lacks sufficient technical detail and scalability analysis to fully assess its robustness and generalizability. The method holds significant potential for improving LLM reasoning, but requires more rigorous methodology and reproducibility details to be considered for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 79.06,
+    "tokens_prompt": 689,
+    "tokens_generated": 409,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel automated prompting framework (BoT) that iteratively explores and self-evaluates reasoning trees to improve LLM performance on complex problems.",
+    "Demonstrates consistent or superior performance compared to existing prompting methods on mathematical reasoning tasks using GPT-4 and Llama2.",
+    "Incorporates error analysis to dynamically revise prompting, enabling adaptive reasoning and enhancing the model\u2019s ability to generate effective reasoning steps."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including sample sizes, evaluation metrics, and statistical significance testing for comparisons with baselines.",
+    "Does not provide implementation details (e.g., code, hyperparameters, or training configurations) necessary for reproducibility.",
+    "Abstract does not specify the nature of the problems or the exact prompting strategy used in each iteration, limiting interpretability."
+  ],
+  "Questions": [
+    "What specific metrics were used to evaluate problem-solving success? Were they accuracy, completion rate, or something else?",
+    "How were the reasoning trees generated? What is the search space? What is the stopping criterion for iteration?",
+    "Are the results reported with confidence intervals or statistical significance tests? How do they compare to baselines in terms of p-values or effect sizes?"
+  ],
+  "Summary": "Boosting of Thoughts presents a novel automated prompting framework that iteratively explores and evaluates reasoning trees to improve LLM performance on complex problems. The method shows strong promise and is well-conceived, though the experimental design and implementation details are insufficient for full reproducibility or rigorous statistical validation. The paper is clear and significant, but requires more methodological transparency and statistical rigor to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 81.18,
+    "tokens_prompt": 715,
+    "tokens_generated": 422,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel automated prompting framework (BoT) that iteratively explores and self-evaluates reasoning trees to improve LLM performance on complex problems.",
+    "Demonstrates consistent or superior performance compared to existing prompting methods on mathematical reasoning tasks using GPT-4 and Llama2.",
+    "Incorporates error analysis to dynamically revise prompting, enabling adaptive reasoning and potentially generalizable improvements."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including baseline comparisons, hyperparameter tuning, or statistical significance reporting.",
+    "Does not specify how the 'trial-and-error' process is implemented or how the LLMs are evaluated for correctness beyond final answer rates.",
+    "Limited discussion on computational cost, scalability, or practical deployment constraints of the proposed method."
+  ],
+  "Questions": [
+    "What is the specific mechanism for selecting which reasoning steps to explore next? Is it random, heuristic-based, or guided by some scoring function?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the contribution of each component (e.g., error analysis, iterative prompting) to performance gains?"
+  ],
+  "Summary": "Boosting of Thoughts presents a promising approach to enhance LLM reasoning through iterative exploration and self-evaluation. The method shows strong empirical results on mathematical problems, but lacks depth in experimental design and implementation details. The paper is clear and well-structured, but requires more rigorous analysis and discussion to fully establish its significance and reproducibility.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 74.49,
+    "tokens_prompt": 694,
+    "tokens_generated": 383,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

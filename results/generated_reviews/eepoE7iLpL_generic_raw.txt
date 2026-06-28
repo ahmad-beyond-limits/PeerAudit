@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel theoretical insight linking permutation invariance and sufficient statistics in set function learning, which is underexplored in the literature.",
+    "Proposes a simple yet effective aggregation module that integrates superset and subset representations, addressing a key gap in current methods.",
+    "Empirical validation across diverse tasks and datasets demonstrates practical efficacy, supporting the theoretical claims.",
+    "Relevant to real-world applications such as AI-aided drug discovery, highlighting broad impact."
+  ],
+  "Weaknesses": [
+    "The abstract lacks technical details on the model architecture, loss function, or training procedure, making it difficult to assess implementation rigor.",
+    "Theoretical justification is presented at a high level; more formal derivation or proof sketch would strengthen credibility.",
+    "No mention of baselines, ablation studies, or comparison to recent state-of-the-art methods, which are expected at ICLR.",
+    "No discussion of computational complexity or scalability, which is important for practical deployment."
+  ],
+  "Questions": [
+    "Could you provide more details on the specific aggregation module’s architecture and how it ensures permutation invariance?",
+    "What are the key differences between your method and existing set-based models (e.g., Set Transformer, Set2Set)?",
+    "Are there any ablation studies or comparisons to recent baselines to demonstrate relative performance gains?",
+    "How does your method handle large-scale datasets or high-dimensional sets?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to enhancing neural subset selection by incorporating superset information through a permutation-invariant aggregation module. The contribution is timely and impactful, particularly for applications like drug discovery. However, the abstract lacks sufficient technical detail and comparative analysis, which would strengthen its standing at ICLR. With minor clarifications and additional empirical validation, this work has strong potential for acceptance."
+}

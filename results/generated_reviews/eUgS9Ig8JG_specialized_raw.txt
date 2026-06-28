@@ -1,0 +1,27 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes SaNN, a scalable simplicial-aware neural network that reduces computational burden while preserving structural inductive bias.",
+    "Provides theoretical guarantees that SaNN is more powerful than WL and as powerful as SWL, with equivariance and simplicial-awareness properties.",
+    "Demonstrates state-of-the-art performance across trajectory prediction, simplicial closure, and graph classification tasks.",
+    "Clear experimental validation and well-motivated design addressing scalability issues in existing SNNs."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture specifics, training protocols, hyperparameters) that would aid reproducibility.",
+    "Theoretical claims require more formalization or proof sketches to strengthen credibility for the ICLR audience.",
+    "No comparison against recent baselines in the simplicial learning literature, which may limit perceived novelty."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the neural network component in SaNN, including layer sizes, activation functions, and training loss functions?",
+    "What are the specific conditions under which SaNN is provably more powerful than WL? Are these conditions verifiable or empirical?",
+    "Are the experimental results reproducible with the provided code or data? If not, what is the level of detail provided for replication?"
+  ],
+  "Summary": "SaNN presents a novel, scalable approach to simplicial neural networks that addresses computational scalability while maintaining strong theoretical guarantees and empirical performance. The paper is well-structured and makes meaningful contributions to the field, though reproducibility and theoretical rigor could be strengthened with more implementation details and formal proofs. Overall, it is a strong contender for ICLR acceptance."
+}

@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 7,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Addresses a critical gap in personalized reward modeling for LLMs by proposing domain-specific preference datasets and a multi-stage learning framework.",
+    "Introduces practical domain-specific datasets (e.g., religion, politics, culture) that reflect real-world preference diversity, enhancing applicability.",
+    "Proposes data-efficient training strategies to preserve general preference ability while adapting to domain-specific preferences, offering practical guidance for researchers."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology for data collection, annotation, or domain selection — potential bias or representativeness issues not addressed.",
+    "No comparative analysis against state-of-the-art methods or baselines, making it hard to assess relative performance gains.",
+    "Abstract does not specify evaluation metrics, baselines, or ablation study results — critical for reproducibility and impact.",
+    "No discussion of potential ethical implications of personalized preference modeling, despite the topic’s sensitivity."
+  ],
+  "Questions": [
+    "What are the specific domains covered in the DSP dataset, and how were preferences annotated? Are there any demographic or cultural biases in the data?",
+    "How do the proposed training strategies compare against existing methods for personalized reward modeling? What are the key ablation results?",
+    "What metrics are used to evaluate the performance of the customized RMs? Are they aligned with human preference alignment benchmarks?",
+    "Are there any ethical considerations or safeguards in place to prevent misuse of personalized preference data?"
+  ],
+  "Summary": "The paper presents a timely and conceptually valuable approach to personalized reward modeling for LLMs, addressing real-world pluralism in human preferences through domain-specific datasets and a three-stage learning scheme. However, the lack of methodological detail, comparative analysis, and ethical discussion significantly limits its reproducibility and impact. While the contributions are promising, the paper requires substantial expansion in experimental rigor, technical transparency, and ethical framing to meet ICLR standards. With these revisions, the work could become highly significant for the field.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 156.34,
+    "tokens_prompt": 2460,
+    "tokens_generated": 480,
+    "dry_run": false,
+    "error": null
+  }
+}

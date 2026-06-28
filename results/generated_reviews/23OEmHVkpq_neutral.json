@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel differentiable topological loss for disentanglement learning, which is the first of its kind.",
+    "Demonstrates improvement in multiple disentanglement metrics while preserving reconstruction quality.",
+    "Works unsupervised and handles correlated factors of variation, expanding applicability.",
+    "Extends to GANs for disentangled direction discovery, showing versatility."
+  ],
+  "Weaknesses": [
+    "Lacks detailed theoretical justification for the topological loss design.",
+    "Limited comparison to recent methods beyond VAE-based baselines.",
+    "No ablation studies or sensitivity analysis to evaluate component contributions.",
+    "No discussion of computational cost or scalability for large datasets."
+  ],
+  "Questions": [
+    "Could you provide a brief explanation of how the topological similarity is computed and why it is differentiable?",
+    "Are there any visualizations or qualitative results showing disentanglement in the learned representations?",
+    "How does TopDis compare to recent methods like InfoVAE or VAE with adversarial training?"
+  ],
+  "Summary": "TopDis introduces a novel topological loss for disentanglement learning, offering improvements over state-of-the-art methods while maintaining reconstruction quality. The method is versatile, unsupervised, and applicable to GANs, making it a significant contribution. However, theoretical grounding and comparative analysis with recent methods are lacking, and reproducibility is moderately supported. Overall, the paper is promising and well-executed, warranting strong recommendation for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 75.81,
+    "tokens_prompt": 719,
+    "tokens_generated": 389,
+    "dry_run": false,
+    "error": null
+  }
+}

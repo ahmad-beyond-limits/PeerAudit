@@ -1,0 +1,169 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Amplifying Training Data Exposure through Fine-Tuning with Pseudo-Labeled Memberships
+Abstract: Neural language models (LMs) are vulnerable to training data extraction attacks due to data memorization. This paper introduces a novel attack scenario wherein an attacker adversarially fine-tunes pre-trained LMs to amplify the exposure of the original training data. This strategy differs from prior studies by aiming to intensify the LM's retention of its pre-training dataset. To achieve this, the attacker needs to collect generated texts that are closely aligned with the pre-training data. However, without knowledge of the actual dataset, quantifying the amount of pre-training data within generated texts is challenging. To address this, we propose the use of pseudo-labels for these generated texts, leveraging membership approximations indicated by machine-generated probabilities from the target LM. We subsequently fine-tune the LM to favor generations with higher likelihoods of originating from the pre-training data, based on their membership probabilities. Our empirical findings indicate a remarkable outcome: LMs with over 1B parameters exhibit a four to eight-fold increase in training data exposure. We discuss potential mitigations and suggest future research directions.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel attack scenario targeting training data exposure via adversarial fine-tuning, which is distinct from prior work.",
+    "Proposes a practical and theoretically grounded method using pseudo-labels based on membership probabilities to quantify and amplify data exposure.",
+    "Empirical results show substantial increases in data exposure (4\u20138x) for large models, indicating potential real-world relevance.",
+    "Clear and concise abstract that effectively communicates the problem, method, and results."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the pseudo-labeling mechanism and how membership probabilities are computed or estimated.",
+    "No discussion of model architecture, training procedure, or evaluation metrics used in experiments.",
+    "No comparison with baseline methods or existing defenses, limiting the assessment of attack effectiveness and robustness.",
+    "Potential for over-optimism in claims: 'remarkable outcome' without statistical significance or confidence intervals reported."
+  ],
+  "Questions": [
+    "What is the exact method for computing membership probabilities? How are they derived from the target LM\u2019s output?",
+    "What are the evaluation metrics used to measure 'training data exposure'? How is this quantified?",
+    "Are there any baselines or comparisons with existing data exposure mitigation techniques?",
+    "How does this attack compare to other known data extraction or memorization attacks? What are the attack success rates under different conditions?"
+  ],
+  "Summary": "The paper presents a novel adversarial fine-tuning attack aimed at amplifying training data exposure in large language models through pseudo-labeling based on membership probabilities. While the concept is novel and the results are striking, the technical details and experimental rigor are insufficient for confident evaluation. The paper lacks critical comparisons, clear methodology, and reproducibility details, which are essential for ICLR submission. With more technical depth and empirical validation, this work could be highly impactful.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.0,
+    "tokens_prompt": 674,
+    "tokens_generated": 460,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel attack scenario targeting training data exposure via adversarial fine-tuning, which is distinct from prior work.",
+    "Proposes a practical method using pseudo-labels derived from membership probabilities to quantify and amplify data exposure without direct dataset access.",
+    "Empirical results show substantial increases in data exposure (4\u20138x) for large models, suggesting practical relevance and potential for future defense design."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup: model architecture, training data, fine-tuning protocol, and evaluation metrics are not specified.",
+    "No discussion of baseline methods or comparison against existing data exposure or poisoning attacks, limiting interpretability of results.",
+    "No statistical validation or confidence intervals for reported exposure increases, raising concerns about generalizability and robustness."
+  ],
+  "Questions": [
+    "What specific models and datasets were used? Please specify the pre-trained LM, training data, and fine-tuning hyperparameters.",
+    "How were membership probabilities computed? What is the exact method for generating pseudo-labels, and how were they used during fine-tuning?",
+    "Are the reported exposure increases statistically significant? What is the sample size, and are there confidence intervals or p-values?"
+  ],
+  "Summary": "The paper presents a novel adversarial fine-tuning attack aimed at amplifying training data exposure in large language models, using pseudo-labels derived from membership probabilities. While the concept is novel and potentially impactful, the lack of experimental detail and statistical rigor limits reproducibility and generalizability. The paper is well-structured but requires more technical transparency to be considered for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 79.32,
+    "tokens_prompt": 700,
+    "tokens_generated": 413,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel attack scenario targeting training data exposure via adversarial fine-tuning.",
+    "Proposes a practical method using pseudo-labels based on membership probabilities to quantify and amplify data exposure.",
+    "Empirical results show substantial increases in data exposure for large-scale models, indicating practical relevance."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including baselines, evaluation metrics, and model architectures.",
+    "Does not address potential model vulnerabilities beyond data exposure, such as performance degradation or adversarial robustness.",
+    "Assumes pseudo-labels are reliable without validating their accuracy or bias under different conditions."
+  ],
+  "Questions": [
+    "What is the exact methodology for generating pseudo-labels? How are membership probabilities computed and calibrated?",
+    "Are there any safeguards or countermeasures against this attack in the paper? If not, why not?",
+    "How do the results generalize across different pre-trained models and datasets? Are there ablation studies?"
+  ],
+  "Summary": "The paper presents a novel adversarial fine-tuning attack aimed at amplifying training data exposure in large language models. It leverages pseudo-labels derived from model-generated probabilities to guide fine-tuning, achieving significant increases in data exposure. While the concept is novel and potentially impactful, the paper lacks sufficient experimental detail and ethical consideration, limiting its immediate reproducibility and broader applicability.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 70.82,
+    "tokens_prompt": 679,
+    "tokens_generated": 364,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

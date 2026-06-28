@@ -1,0 +1,41 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel degradation-free pre-training strategy that freezes shallow text encoder layers to preserve generalization, addressing a key limitation in current video foundation models.",
+    "Introduces TVTSv2 with up to 1B parameters and achieves SOTA performance on multiple video benchmarks without fine-tuning, demonstrating strong out-of-the-box capabilities.",
+    "Uses transcript sorting with masking for scalable training, offering a practical and efficient objective for large-scale video representation learning.",
+    "Clear motivation and empirical analysis linking language supervision distortion to degraded video representations, providing a theoretically grounded problem statement."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture specifics, hyperparameters, training schedule) that would be critical for reproducibility.",
+    "Does not provide statistical significance or ablation studies to rigorously validate the impact of freezing shallow layers or the transcript sorting objective.",
+    "No comparison to recent video foundation models beyond mentioning ImageBind and InternVideo, which limits the contextual evaluation of the proposed method.",
+    "No discussion of computational cost, memory usage, or scalability beyond parameter count, which is important for practical deployment."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the frozen text encoder and how many layers are frozen? What is the depth of the video backbone?",
+    "What are the specific masking techniques used in the transcript sorting task? How is the masking applied to transcripts or video frames?",
+    "Are there any ablation studies comparing different freezing strategies or masking ratios? What is the effect of freezing vs. training different layers?",
+    "What is the training data size and distribution? How is the transcript sorting task evaluated? Are there any metrics or benchmarks used to validate the objective?"
+  ],
+  "Summary": "TVTSv2 presents a compelling approach to building out-of-the-box video foundation models by mitigating language supervision distortion through selective freezing of text encoder layers. The method achieves state-of-the-art results without fine-tuning and demonstrates strong generalization, making it a significant contribution to video representation learning. However, the paper lacks sufficient technical detail and statistical validation to fully support reproducibility and comparative analysis. With more implementation transparency and ablation studies, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 105.31,
+    "tokens_prompt": 833,
+    "tokens_generated": 538,
+    "dry_run": false,
+    "error": null
+  }
+}

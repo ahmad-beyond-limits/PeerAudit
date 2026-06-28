@@ -1,0 +1,41 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel differentiable topological loss for disentanglement learning, which is the first of its kind in the literature.",
+    "Demonstrates improvement in multiple disentanglement metrics (MIG, FactorVAE, SAP, DCI) while preserving reconstruction quality.",
+    "Operates in an unsupervised manner and handles correlated factors of variation, making it broadly applicable.",
+    "Extends to GANs for disentangled direction discovery, broadening the applicability of the method."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the topological loss function, its differentiation mechanism, and the specific topological metric used (e.g., persistence diagrams, Betti numbers, etc.).",
+    "No comparative analysis with recent topological or manifold-based disentanglement methods (e.g., Topological Autoencoders, manifold regularization).",
+    "No ablation studies, sensitivity analyses, or statistical validation for disentanglement scores.",
+    "Limited discussion on computational cost, scalability, or implementation details that would aid reproducibility."
+  ],
+  "Questions": [
+    "Could you provide a mathematical formulation of the topological loss and the specific topological metric (e.g., persistence diagram, Wasserstein distance) used, along with how it is computed and made differentiable?",
+    "What are the exact hyperparameters (learning rate, batch size, scale factors, etc.) and training setup used in the experiments?",
+    "Are there any visualizations or qualitative results showing disentanglement in the learned representations?",
+    "How does TopDis compare to recent methods like InfoVAE, VAE with adversarial training, or other topological disentanglement approaches?"
+  ],
+  "Summary": "TopDis introduces a novel topological loss for disentanglement learning, offering a fresh perspective by optimizing manifold traversal similarity. The method shows strong empirical results across multiple disentanglement metrics and is applicable in unsupervised settings, even with correlated factors. However, the technical depth of the topological loss, comparative analysis with recent methods, and reproducibility details are lacking. The paper is significant and well-conceived, but requires more transparency, theoretical grounding, and validation to solidify its position in the field. Strong recommendation for ICLR with requested clarifications.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 174.23,
+    "tokens_prompt": 2522,
+    "tokens_generated": 554,
+    "dry_run": false,
+    "error": null
+  }
+}

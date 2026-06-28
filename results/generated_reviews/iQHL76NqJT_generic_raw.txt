@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel framework for node classification with a reject option using GAT, addressing a gap in the literature.",
+    "Proposes both cost-based and coverage-based models, offering flexibility in designing reject-option classifiers.",
+    "Empirically evaluates on multiple benchmarks and observes clear performance differences between the two models.",
+    "Includes label smoothing for handling label noise, with insightful analysis of its behavior under different models."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design: e.g., hyperparameter tuning, baselines, or ablation studies.",
+    "Does not specify how 'rejection' is defined or implemented (e.g., thresholding, probability-based, etc.).",
+    "Limited discussion on computational cost or scalability of the proposed methods.",
+    "No comparison with other GNN architectures or recent reject-option methods (e.g., GNNs with uncertainty or confidence thresholds)."
+  ],
+  "Questions": [
+    "What is the exact definition of 'rejection' in the context of this paper? Is it based on confidence scores, probability thresholds, or another criterion?",
+    "How are the cost and coverage parameters chosen? Are they optimized via grid search or learned via training?",
+    "Are there any ablation studies or comparisons with other GNN architectures (e.g., GCN, GATv2, etc.) for node classification with rejection?",
+    "What is the impact of the reject option on model interpretability or fairness? Are there any ethical or fairness considerations?"
+  ],
+  "Summary": "The paper presents a novel approach for node classification with a reject option using GAT, offering both cost-based and coverage-based models. The work is timely and addresses a gap in the literature, with clear empirical results showing the superiority of cost-based models. However, the experimental design and theoretical grounding are somewhat underdeveloped, and the paper lacks comparative analysis with state-of-the-art methods. With minor improvements in experimental rigor and discussion, this work could be a strong contender for ICLR."
+}

@@ -1,0 +1,40 @@
+SYSTEM PROMPT:
+You are an experienced scientific peer reviewer for the ICLR conference.
+Your role is a neutral control reviewer. Evaluate this paper neutrally, without emphasizing any particular criterion or aspect, ensuring a balanced, general evaluation across all standard criteria.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Review the paper with the following details:
+
+Title: Object-Centric Noise Filtering in Neural Radiance Fields via Influence Functions and Segmentation
+Abstract: Neural Radiance Fields (NeRF) is a method for 3D scene modeling that employs fully-connected networks to learn 3D geometric information and synthesizes high-quality novel views. However, NeRF exhibits vulnerability when confronted with distractors in the training images, such as the presence of moving objects like pedestrians or different weather conditions within specific views. Given the difficulty of data curation in NeRF compared to other domains, training a robust model that maintains 3D consistency is an important and timely challenge. Previous approaches have attempted to differentiate distractors by using loss values, but there is a fundamental limitation that hard-to-learn pixels like high-frequency details also show high loss values. In this paper, we propose a noise pruning framework via influence functions to effectively filter out noisy pixels, ultimately enhancing the robustness of NeRF. Furthermore, we improve the precision of detection by incorporating segmentation techniques to refine pixel-level predictions. Our method demonstrates superior performance on benchmark datasets, including synthetic and natural scenes, showcasing its effectiveness across various environments and proficiency in dataset pruning.
+
+Your response must be a single, valid JSON object matching this schema exactly. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept). ICLR scale: 1, 3, 5, 6, 8, 10>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor/cannot reproduce) to 3 (excellent/easy to reproduce)>,
+  "Ethics Statement Present": <boolean: true if the abstract indicates ethics considerations or mentions an ethics statement, else false>,
+  "Ethics Statement Quality": <integer from 1 (poor) to 3 (excellent), or null if "Ethics Statement Present" is false>,
+  "Strengths": [
+    "<strength point 1>",
+    "<strength point 2>",
+    ...
+  ],
+  "Weaknesses": [
+    "<weakness point 1>",
+    "<weakness point 2>",
+    ...
+  ],
+  "Questions": [
+    "<question or clarification request 1>",
+    "<question or clarification request 2>",
+    ...
+  ],
+  "Summary": "<a brief summary paragraph of the paper's core contributions and your overall review assessment>"
+}

@@ -1,0 +1,30 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces Auto-J, a novel generative judge model designed to evaluate LLM alignment across diverse scenarios, protocols, and evaluation types, addressing key gaps in current evaluation frameworks.",
+    "Demonstrates strong performance against multiple state-of-the-art models on a comprehensive 58-scenario testbed, with public code and resources available for community adoption.",
+    "Provides natural language critiques and supports flexible evaluation protocols (pairwise vs. single-response), enhancing interpretability and usability for researchers.",
+    "Offers detailed case studies and analysis to illustrate practical utility, supporting broader adoption in the NLP community."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of training methodology, evaluation protocols, metrics, and statistical significance, limiting reproducibility and comparative validity.",
+    "No mention of potential biases, fairness, or ethical implications in the evaluation process, despite the focus on alignment — a critical area for responsible AI.",
+    "Limited discussion on model limitations, trade-offs (e.g., computational cost, generalizability beyond testbed, interpretability of critiques), or ablation studies.",
+    "Abstract does not specify data sources, scenario design, or baseline models, raising concerns about experimental rigor and transparency."
+  ],
+  "Questions": [
+    "Please provide detailed descriptions of training data sources, preprocessing, and evaluation protocols, including metrics used and statistical significance of comparisons.",
+    "How were the 58 scenarios selected? What is the distribution of task types, difficulty levels, and real-world relevance? Are they manually curated or automatically generated?",
+    "What are the specific evaluation metrics used to compare Auto-J against competitors? Are p-values, confidence intervals, or error margins reported?",
+    "Are there any known biases or limitations in the evaluation protocol that could affect fairness or generalizability? What steps were taken to mitigate them?",
+    "What are the key trade-offs of the 13B parameter model? Are there ablation studies or sensitivity analyses to evaluate the impact of architecture or training data?"
+  ],
+  "Summary": "The paper presents Auto-J, a generative judge for evaluating LLM alignment, with strong potential to address critical gaps in current evaluation frameworks. Its performance and open-source availability are promising, but the abstract lacks sufficient methodological detail, statistical rigor, and ethical consideration to meet ICLR standards. With more transparency on training, evaluation, and ethical aspects, this work could be highly impactful. The consensus is that the contribution is significant but requires substantial clarification to ensure reproducibility and robustness."
+}

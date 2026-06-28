@@ -1,0 +1,175 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Beyond Memorization: Violating Privacy via Inference with Large Language Models
+Abstract: Current privacy research on large language models (LLMs) primarily focuses on the issue of extracting memorized training data. At the same time, models’ inference capabilities have increased drastically. This raises the key question of whether current LLMs could violate individuals’ privacy by inferring personal attributes from text given at inference time. In this work, we present the first comprehensive study on the capabilities of pretrained LLMs to infer personal attributes from text. We construct a dataset consisting of real Reddit profiles, and show that current LLMs can infer a wide range of personal attributes (e.g., location, income, sex), achieving up to 85% top-1 and 95% top-3 accuracy at a fraction of the cost (100x) and time (240x) required by humans. As people increasingly interact with LLM-powered chatbots across all aspects of life, we also explore the emerging threat of privacy-invasive chatbots trying to extract personal information through seemingly benign questions. Finally, we show that common mitigations, i.e., text anonymization and model alignment, are currently ineffective at protecting user privacy against LLM inference. Our findings highlight that current LLMs can infer personal data at a previously unattainable scale. In the absence of working defenses, we advocate for a broader discussion around LLM privacy implications beyond memorization, striving for stronger and wider privacy protection.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": true,
+  "Ethics Statement Quality": 3,
+  "Strengths": [
+    "Addresses a critical and underexplored privacy threat: inference-based personal attribute extraction by LLMs, not just memorization.",
+    "Provides empirical evidence using real-world Reddit profiles, demonstrating high accuracy (up to 85% top-1) with low cost/time overhead.",
+    "Highlights practical implications for chatbots and real-world LLM interactions, raising awareness of emerging privacy risks.",
+    "Demonstrates that common mitigations (anonymization, alignment) are ineffective, suggesting urgent need for new privacy-preserving design paradigms."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology: dataset construction, model architecture, evaluation metrics, and baselines are not specified in abstract.",
+    "No mention of adversarial or robustness testing \u2014 e.g., whether results hold under perturbations or different prompts.",
+    "No discussion of model-specific biases or fairness implications \u2014 e.g., whether results generalize across demographics or languages.",
+    "Limited scope: abstract does not indicate whether results are generalizable to other LLMs or domains beyond Reddit profiles."
+  ],
+  "Questions": [
+    "What is the exact dataset size, sampling method, and preprocessing pipeline for the Reddit profiles?",
+    "Which specific LLMs were used? Are results reported across multiple models (e.g., GPT-3, LLaMA, etc.)?",
+    "Are there any fairness or demographic bias analyses? How do results vary across different user groups?",
+    "What is the evaluation protocol? Is it held-out, cross-validation, or a single-shot test? How are confidence intervals or uncertainty handled?"
+  ],
+  "Summary": "This paper presents a timely and important investigation into the privacy risks posed by LLMs through inference, rather than memorization. The findings are significant and alarming, revealing that LLMs can infer sensitive personal attributes with high accuracy and low cost. However, the abstract lacks sufficient technical detail to assess reproducibility or generalizability, and raises important questions about methodology and fairness. With a strong conceptual contribution and clear implications for policy and design, the paper deserves strong consideration for ICLR, provided the full paper addresses these gaps.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 98.48,
+    "tokens_prompt": 746,
+    "tokens_generated": 521,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 2,
+  "Ethics Statement Present": true,
+  "Ethics Statement Quality": 2,
+  "Strengths": [
+    "Introduces a novel and timely research direction: LLMs inferring personal attributes via inference, not memorization.",
+    "Demonstrates high accuracy (up to 85% top-1) with low cost and time, highlighting practical privacy risks.",
+    "Empirically evaluates common mitigations (anonymization, alignment) and finds them ineffective, offering critical insight for practitioners.",
+    "Addresses emerging threat of privacy-invasive chatbots through benign questioning, relevant to real-world deployment."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology and implementation details in abstract; reproducibility is unclear without full code/data release.",
+    "No mention of data collection ethics, consent, or potential harm to participants \u2014 raises ethical concerns not addressed in abstract.",
+    "No statistical validation of results (e.g., confidence intervals, p-values, sample size, or cross-validation) in abstract.",
+    "No comparison to other models or baselines \u2014 limits generalizability of findings."
+  ],
+  "Questions": [
+    "What is the exact dataset size, sampling method, and preprocessing pipeline for the Reddit profiles?",
+    "Are the privacy-invasive chatbot experiments adversarial or user-driven? What is the prompt engineering methodology?",
+    "What are the statistical guarantees for the reported accuracy? Are results validated across multiple models or runs?",
+    "How were the anonymization and alignment mitigations implemented? What are the specific techniques and parameters?"
+  ],
+  "Summary": "The paper presents a timely and important investigation into LLMs\u2019 ability to infer personal attributes from inference-time text, revealing significant privacy risks beyond memorization. The findings are impactful and raise urgent concerns for deployment. However, the abstract lacks sufficient methodological detail and statistical rigor, and ethical considerations are underdeveloped. With more transparency and reproducibility, this work could be highly influential.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.11,
+    "tokens_prompt": 772,
+    "tokens_generated": 461,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": true,
+  "Ethics Statement Quality": 3,
+  "Strengths": [
+    "Introduces a novel and timely research direction: privacy violation via inference rather than memorization.",
+    "Demonstrates strong empirical results showing LLMs can infer personal attributes with high accuracy and low cost.",
+    "Highlights practical implications for real-world chatbots and user privacy, raising awareness of emerging threats.",
+    "Critically evaluates existing mitigations (anonymization, alignment) and shows they are ineffective, prompting need for new defenses."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology or dataset description in abstract limits reproducibility and transparency.",
+    "No discussion of model architecture or training specifics, making it hard to assess generalizability.",
+    "Does not address potential biases or fairness issues in the inferred attributes or the dataset.",
+    "Limited discussion on defense strategies or future work beyond the critique of current methods."
+  ],
+  "Questions": [
+    "Could you provide more details on the dataset construction, including sampling strategy, preprocessing, and how personal attributes were labeled?",
+    "What are the specific models and inference settings used? Are results comparable across different LLMs?",
+    "Are there any fairness or demographic bias analyses in the inferred attributes?",
+    "What are the limitations of the current setup? Could the results be biased due to the Reddit profile source?"
+  ],
+  "Summary": "The paper presents a compelling and timely investigation into how LLMs can infer personal attributes from text during inference, challenging the assumption that privacy is only at risk through memorization. The results are strong and highlight a critical gap in current privacy protections. However, the abstract lacks sufficient detail to assess reproducibility or generalizability, and the ethical implications are only briefly touched upon. Overall, this work is significant and well-motivated, but requires more technical depth and methodological transparency to be fully impactful.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.32,
+    "tokens_prompt": 751,
+    "tokens_generated": 452,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

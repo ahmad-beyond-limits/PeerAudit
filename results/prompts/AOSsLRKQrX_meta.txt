@@ -1,0 +1,187 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: DisFormer: Disentangled Object Representations for Learning Visual Dynamics Via Transformers
+Abstract: We focus on the task of visual dynamics prediction. Recent work has shown that object-centric representations can greatly help improve the accuracy of learning such dynamics in an unsupervised way. Building on top of this work, we ask the question: would it help to learn disentangled object representations, possibly separating the attributes which contribute to the motion dynamics vs which don’t? Though there is some prior work which aims to achieve this, we argue in this paper either it is limiting in their setting, or does not use the learned representation explicitly for predicting visual dynamics, making them sub-optimal. In response, we propose DisFormer, an approach for learning disentangled object representation and use them for predicting visual dynamics. Our architecture extends the notion of slots Locatello et al. (2020) to taking attention over individual objectrepresentations: each slot learns the representation for a block by attending over different parts of an object, and each block is expressed as a linear combination
+over a small set of learned concepts. We perform an iterative refinement over
+these slots to extract a disentangled representation, which is then fed to a trans-
+former architecture to predict the next set of latent object representations. Since
+our loss is unsupervised, we need to align the output object masks with those ex-
+tracted from the ground truth image, and we design a novel permutation module
+to achieve this alignment by learning a canonical ordering. We perform a series
+of experiments demonstrating that our learned representations help predict future
+dynamics in the standard setting, where we test on the same environment as train-
+ing, and in the setting of transfer, where certain object combinations are never
+seen before. Our method outperforms existing baselines in terms of
+pixel prediction and deciphering the dynamics, especially in the zero-shot transfer
+setting where existing approaches fail miserably. Further analysis reveals that our
+learned representations indeed help with significantly better disentanglement of
+objects compared to existing techniques.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture (DisFormer) that explicitly learns disentangled object representations for visual dynamics prediction, addressing a gap in prior work.",
+    "Introduces a permutation module to align predicted object masks with ground truth, enabling unsupervised training without explicit supervision.",
+    "Demonstrates strong performance in both standard and zero-shot transfer settings, outperforming existing baselines, especially in transfer scenarios.",
+    "Provides analysis confirming that learned representations are disentangled and beneficial for dynamics prediction, supporting the core claim."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical details on how the iterative refinement of slots works or how the linear combination of concepts is computed.",
+    "No comparison with recent state-of-the-art methods in the visual dynamics prediction domain (e.g., MotionFormer, VideoFormer, etc.) is mentioned.",
+    "Limited discussion on computational cost or scalability, which may be important for practical deployment.",
+    "No mention of ablation studies or sensitivity analysis to isolate the contribution of each component (slots, permutation module, transformer)."
+  ],
+  "Questions": [
+    "Could you clarify how the iterative refinement of slots is implemented? What is the objective function used for refinement?",
+    "What is the role of the 'canonical ordering' learned by the permutation module? Is it learned jointly with the transformer or separately?",
+    "How do you ensure that the disentangled representations are truly disentangled? Are there quantitative metrics (e.g., mutual information, VAE-based disentanglement scores) reported?",
+    "Are there any qualitative visualizations or case studies showing how the disentangled representations improve dynamics prediction?"
+  ],
+  "Summary": "DisFormer presents a compelling approach to learning disentangled object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method is novel, well-motivated, and addresses a clear gap in the literature. However, the technical details are somewhat sparse, and more comparative analysis with recent methods and ablation studies would strengthen the contribution. The paper is well-written and impactful, warranting a strong recommendation for acceptance with minor revisions.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 101.66,
+    "tokens_prompt": 861,
+    "tokens_generated": 516,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes DisFormer, a novel architecture that learns disentangled object representations for visual dynamics prediction, addressing a gap in prior work.",
+    "Introduces a permutation module to align predicted object masks with ground truth, enabling unsupervised training without explicit supervision.",
+    "Demonstrates strong performance in both standard and zero-shot transfer settings, outperforming existing baselines in pixel prediction and dynamics deciphering.",
+    "Provides analysis showing improved disentanglement compared to prior methods, supporting the claim that disentangled representations aid dynamics prediction."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., hyperparameters, training schedules, dataset splits) that would aid reproducibility.",
+    "Abstract mentions 'iterative refinement' but does not describe the algorithmic procedure or convergence criteria, raising concerns about reproducibility and soundness.",
+    "No comparison to recent state-of-the-art methods in the same setting (e.g., recent transformer-based or contrastive learning approaches).",
+    "No discussion of computational cost or scalability, which is important for practical deployment."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture diagram and hyperparameters for the DisFormer model? Specifically, how are the slots refined iteratively, and what is the loss function used for alignment?",
+    "What is the exact dataset and evaluation protocol used? Are there any ablation studies or comparisons to recent SOTA methods?",
+    "How do you ensure that the permutation module generalizes across different object configurations and does not overfit to specific object types?"
+  ],
+  "Summary": "DisFormer presents a compelling approach to disentangle object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method is novel and well-motivated, though implementation details and comparisons to recent SOTA methods are lacking, limiting reproducibility and broader impact. The paper is clear and significant, but requires more technical detail to be fully evaluated for reproducibility and soundness.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 99.39,
+    "tokens_prompt": 887,
+    "tokens_generated": 491,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture (DisFormer) that learns disentangled object representations for visual dynamics prediction, addressing a gap in prior work.",
+    "Introduces a permutation module to align predicted object masks with ground truth, enabling unsupervised learning in dynamic prediction tasks.",
+    "Demonstrates strong performance in both standard and zero-shot transfer settings, outperforming existing baselines.",
+    "Provides analysis confirming that learned representations are disentangled and beneficial for dynamics prediction."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup or ablation studies to isolate the contribution of each component (e.g., slot attention, permutation module).",
+    "Does not clearly articulate how disentanglement is measured or validated beyond qualitative claims.",
+    "Limited discussion on computational cost or scalability, which may be relevant for practical deployment.",
+    "Abstract does not specify the exact datasets or metrics used, reducing reproducibility for external reviewers."
+  ],
+  "Questions": [
+    "Could you clarify how the disentanglement is quantified and compared to prior methods?",
+    "What is the computational complexity of the permutation module, and how does it scale with object count?",
+    "Are there any ablation studies to isolate the contribution of each architectural component?"
+  ],
+  "Summary": "DisFormer presents a novel approach to learning disentangled object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method introduces a permutation module for unsupervised alignment and outperforms existing baselines. However, the paper lacks detailed ablation studies and clear metrics for disentanglement, and the experimental setup is not fully specified. Overall, it is a promising contribution with high potential for impact, though further clarity and reproducibility details are needed.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.78,
+    "tokens_prompt": 866,
+    "tokens_generated": 444,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

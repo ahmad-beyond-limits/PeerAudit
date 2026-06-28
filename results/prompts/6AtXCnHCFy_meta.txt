@@ -1,0 +1,170 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: FSN: Feature Shift Network for Load-Domain Domain Generalization
+Abstract: Conventional deep learning methods for fault detection often assume that the training and the testing sets share the same fault pattern spaces and domain spaces. However, some fault patterns are rare, and many real-world faults have not appeared in the training set. As a result, it’s hard for the trained model to achieve desirable performance on the testing set. 
+In this paper, we introduce a novel domain generalization, Load-Domain (LD) domain generalization, which is based on the analysis of the CWRU bearing dataset and its domain division method. For this scenario, we propose a feature shift model called FSN (Feature Shift Network). In the bearing dataset, domains are divided based on different operating conditions which have specific loads, so it’s equivalent to load-based domain division. Moreover, the domain label corresponds to the actual load magnitude, making it unique as it contains physical information, which can boost detection accuracy on unknown domain beyond the training set. According to the knowledge above , FSN is trained for feature shift on adjacent source domains, and finally shifts target domain features into adjacent source domain feature space to achieve the purpose of domain generalization.
+Extensive experiments on CWRU demonstrate that FSN is better than the existed models in the LD domain generalization case. Furthermore, we have another test on MNIST, which also shows FSN can achieve the best performance.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel domain generalization framework (Load-Domain) tailored for real-world fault detection scenarios where fault patterns are rare or unseen.",
+    "Proposes FSN, a feature shift network that leverages physical domain information (load magnitude) to improve generalization beyond training domains.",
+    "Demonstrates competitive performance on CWRU bearing dataset and shows promise on MNIST, suggesting broader applicability."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: model architecture, training procedure, and feature shift mechanism are not described.",
+    "No comparison with state-of-the-art domain generalization methods in the LD setting, limiting benchmarking value.",
+    "MNIST results are superficial; lack of detailed analysis or ablation studies to validate the proposed mechanism.",
+    "No discussion of computational cost, scalability, or limitations of the feature shift approach."
+  ],
+  "Questions": [
+    "What is the specific architecture of FSN? How does the feature shift operation work mathematically?",
+    "How are the 'adjacent source domains' defined? Is this based on load magnitude or other criteria?",
+    "What is the evaluation metric used for comparison? Are there any ablation studies or sensitivity analyses?",
+    "Are there any limitations or assumptions in the load-domain division that might affect generalizability?"
+  ],
+  "Summary": "The paper proposes FSN, a feature shift network for Load-Domain domain generalization, targeting rare fault detection in real-world scenarios. While the concept is novel and grounded in physical domain information (load magnitude), the abstract lacks technical detail and comparative benchmarks. The results on CWRU and MNIST are promising but insufficiently analyzed. With more technical depth and rigorous evaluation, this work could be highly impactful. Recommended for review with revisions.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 85.7,
+    "tokens_prompt": 733,
+    "tokens_generated": 443,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel domain generalization framework (Load-Domain) tailored for rare fault scenarios in industrial settings.",
+    "Proposes FSN, a feature shift network that leverages physical domain labels (load magnitude) to improve generalization beyond training domains.",
+    "Demonstrates competitive performance on CWRU bearing dataset and shows promise on MNIST, suggesting broader applicability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including domain splits, hyperparameters, and evaluation metrics, making reproducibility difficult.",
+    "No comparison with state-of-the-art domain generalization methods beyond the LD setting, limiting benchmarking value.",
+    "Abstract lacks technical depth; methodological details and implementation choices are not disclosed."
+  ],
+  "Questions": [
+    "What is the exact domain partitioning method used for load-based domains in CWRU? How are the domains defined (e.g., load ranges, operational conditions)?",
+    "Are the feature shift operations explicitly defined (e.g., linear transformation, neural network layer, or other)? What is the architecture of FSN?",
+    "What are the specific metrics used for evaluation? How is performance measured across domains? Are there ablation studies or sensitivity analyses?"
+  ],
+  "Summary": "The paper proposes FSN for Load-Domain domain generalization, targeting rare fault detection in industrial settings. While the concept is novel and grounded in physical domain labels, the lack of methodological detail and experimental transparency limits reproducibility and comparative validity. The paper is promising but requires substantial elaboration to meet ICLR standards for reproducibility and rigor.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 80.51,
+    "tokens_prompt": 759,
+    "tokens_generated": 409,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel domain generalization framework tailored to load-based domain shifts, which is physically meaningful and relevant to real-world fault detection.",
+    "Demonstrates effectiveness on a well-known benchmark (CWRU) and extends validation to MNIST, suggesting broader applicability.",
+    "Proposes a feature shift mechanism that aligns with domain-specific physical attributes (load magnitude), potentially improving generalization beyond training data."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth; model architecture, training details, and evaluation metrics are not described, making reproducibility and comparison difficult.",
+    "No comparison with state-of-the-art domain generalization methods beyond baseline models, limiting the perceived novelty or superiority.",
+    "Limited discussion on limitations, scalability, or generalizability beyond the CWRU and MNIST datasets."
+  ],
+  "Questions": [
+    "Could you provide details on the model architecture, loss function, and training protocol for FSN?",
+    "What are the specific domain shifts and feature alignment mechanisms used in the feature shift process?",
+    "Are there any ablation studies or sensitivity analyses to validate the contribution of load-based domain division?"
+  ],
+  "Summary": "The paper proposes FSN, a feature shift network designed for load-domain generalization in fault detection, leveraging physical load information to improve generalization. While the concept is novel and validated on CWRU and MNIST, the abstract lacks technical detail, and comparisons with existing methods are insufficient. The paper is technically sound but requires more clarity and experimental rigor to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 77.96,
+    "tokens_prompt": 738,
+    "tokens_generated": 398,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

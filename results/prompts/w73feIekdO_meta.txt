@@ -1,0 +1,171 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Real-time computer vision on low-end boards via clustering motion vectors
+Abstract: In this work, we suggest computer vision methods, specifically for video tracking and map creation from video.
+To this end, we utilize motion vectors and clusters, which are computed very efficiently in standard video encoders, usually via dedicated hardware.
+We suggest a provably good tracking algorithm for clustering these vectors, by considering them as segments.
+For this, we utilize a definition of a \emph{coreset} which is essentially a weighted set of points that approximates the fitting loss for every model, up to a multiplicative factor of $1\pm\varepsilon$.
+Our method supports $M$-estimators that are robust to outliers, convex shapes, lines, and hyper-planes.
+We demonstrate the empirical contribution of our clustering method for video tracking and map creation from video, by running it on micro-computers (Le-Potato and Raspberry Pi) on synthetic and real-world videos with real-time running time.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Leverages existing hardware-efficient motion vectors for real-time computer vision, making it suitable for low-end boards.",
+    "Proposes a provably good clustering algorithm using coresets, which is theoretically sound and supports robust M-estimators.",
+    "Demonstrates empirical performance on real-world and synthetic videos using micro-computers, indicating practical applicability."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: core set construction, M-estimator specifics, and clustering guarantees are not elaborated.",
+    "No comparison to state-of-the-art methods in the abstract, making it hard to assess relative contribution.",
+    "No mention of computational complexity, memory usage, or scalability beyond micro-boards, limiting generalizability."
+  ],
+  "Questions": [
+    "What is the exact definition of the coreset and how is the approximation factor $1\\pm\\varepsilon$ quantified in practice?",
+    "How do the proposed methods compare to existing real-time video tracking and mapping algorithms in terms of accuracy and latency?",
+    "Are the results on Le-Potato and Raspberry Pi reproducible with the provided code or hardware specs?"
+  ],
+  "Summary": "The paper proposes a novel real-time computer vision approach using motion vectors and coreset-based clustering for tracking and map creation on low-end hardware. While the idea is technically sound and timely, the abstract lacks sufficient detail to assess its novelty or impact. The method\u2019s theoretical guarantees and empirical comparisons are not elaborated, and reproducibility is not clearly addressed. Overall, it has potential but requires more technical depth and comparative analysis to be compelling for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.6,
+    "tokens_prompt": 645,
+    "tokens_generated": 412,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel, efficient clustering method for motion vectors using coresets, suitable for low-end hardware.",
+    "Demonstrates real-time performance on micro-computers (Le-Potato, Raspberry Pi), indicating practical deployment potential.",
+    "Supports robust M-estimators for various geometric models (convex shapes, lines, hyperplanes), enhancing applicability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details or code repository, making reproducibility difficult.",
+    "Abstract does not specify experimental setup, evaluation metrics, or baselines for comparison.",
+    "No discussion of computational complexity or memory usage on target hardware, limiting practical guidance."
+  ],
+  "Questions": [
+    "Could you provide the exact implementation details, code, or dataset links for reproducibility?",
+    "What are the specific evaluation metrics used for tracking and map creation? How do results compare to existing methods?",
+    "Are there any performance trade-offs between accuracy, speed, and memory usage on the target hardware?"
+  ],
+  "Summary": "The paper introduces a computationally efficient clustering method for motion vectors on low-end boards, leveraging coresets and M-estimators for robustness. While the concept is promising and demonstrates real-time performance on embedded systems, the lack of implementation details, evaluation metrics, and reproducibility resources limits its immediate impact. The method\u2019s novelty and hardware suitability are notable, but the paper\u2019s clarity and reproducibility are insufficient for confident acceptance.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 73.67,
+    "tokens_prompt": 671,
+    "tokens_generated": 381,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Leverages motion vectors from standard video encoders, enabling efficient real-time computer vision on low-end hardware.",
+    "Proposes a provably good clustering algorithm using coresets, which is robust to outliers and supports multiple geometric models.",
+    "Demonstrates empirical results on real-world and synthetic videos using micro-computers, indicating practical applicability."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth; core algorithm details and theoretical guarantees are not elaborated.",
+    "No comparison with state-of-the-art methods in the abstract, making impact unclear.",
+    "Limited discussion of computational complexity or memory usage on target hardware."
+  ],
+  "Questions": [
+    "Could you clarify how the coreset approximation guarantees are derived and what the specific \u03b5 value is in your experiments?",
+    "What are the performance metrics (e.g., FPS, accuracy, precision/recall) for tracking and map creation on the target boards?",
+    "Are there any limitations or trade-offs between clustering accuracy and real-time performance?"
+  ],
+  "Summary": "The paper presents a novel approach to real-time computer vision on low-end boards by clustering motion vectors via coreset approximation. While the idea is technically sound and demonstrates practical deployment, the abstract lacks sufficient detail to assess its novelty or impact. The method\u2019s theoretical guarantees and empirical comparisons are not clearly presented, limiting confidence in its contribution. The work is relevant for resource-constrained vision applications but requires more elaboration to be judged as high-impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 73.06,
+    "tokens_prompt": 650,
+    "tokens_generated": 382,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

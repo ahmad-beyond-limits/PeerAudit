@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel generative judge (Auto-J) designed to evaluate alignment in LLMs across diverse scenarios, addressing key evaluation challenges like generality, flexibility, and interpretability.",
+    "Provides a comprehensive testbed with 58 scenarios and demonstrates strong performance over multiple state-of-the-art models.",
+    "Open-sources implementation and resources, facilitating reproducibility and community adoption."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental methodology, including training data sources, evaluation protocols, and statistical significance of comparisons.",
+    "No clear justification for model architecture choices or why 13B parameters were selected over other sizes.",
+    "Abstract does not specify evaluation metrics or baselines beyond 'strong competitors', limiting reproducibility and comparability."
+  ],
+  "Questions": [
+    "What specific training data was used to train Auto-J? Are there any biases or limitations in the data distribution?",
+    "What metrics were used to evaluate performance? Are p-values or confidence intervals reported for statistical significance?",
+    "How were the 58 scenarios selected? Are they representative of real-world usage or artificially constructed?"
+  ],
+  "Summary": "The paper presents Auto-J, a generative judge for evaluating LLM alignment, with promising results across diverse scenarios. While the contribution is significant and the code is open-sourced, the experimental design lacks sufficient detail to ensure reproducibility and statistical rigor. The abstract does not mention ethics considerations, which is notable for an alignment-focused work. Overall, the paper is well-structured and impactful but requires more methodological transparency to meet ICLR standards."
+}

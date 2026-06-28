@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel probabilistic inference framework to analyze GNN expressive power, offering a fresh perspective beyond traditional WL-based approaches.",
+    "Proposes methods that can provably enhance GNNs' capacity to capture complex dependencies, which is a significant theoretical contribution.",
+    "Includes experiments on both synthetic and real-world datasets, demonstrating practical effectiveness."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details and code availability, making reproducibility difficult.",
+    "Theoretical analysis is abstract and lacks concrete examples or formal proofs to ground claims in probabilistic graphical models.",
+    "Limited discussion on computational cost or scalability of proposed methods, which is critical for practical adoption."
+  ],
+  "Questions": [
+    "Could you provide the exact mathematical formulation of the probabilistic inference framework and how it connects to GNNs?",
+    "Are the proposed methods theoretically proven to improve expressive power, or are they only empirically validated?",
+    "What are the computational trade-offs of the proposed methods? Are they scalable to large graphs?"
+  ],
+  "Summary": "The paper presents a novel probabilistic framework to analyze and enhance GNN expressive power, offering theoretical and empirical insights. However, the lack of implementation details and formal proofs limits reproducibility and theoretical grounding. The contribution is significant but requires more clarity and rigor to meet ICLR standards."
+}

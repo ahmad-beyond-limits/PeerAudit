@@ -1,0 +1,32 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": true,
+  "Ethics Statement Quality": 2,
+  "Strengths": [
+    "Introduces a novel game-theoretic framework (regulation games) to model multi-objective trust assessment in ML, addressing a gap in current research.",
+    "Proposes ParetoPlay, a Pareto-optimal equilibrium search algorithm, which avoids inefficiencies of traditional equilibria.",
+    "Provides empirical evidence (e.g., 3.76× privacy degradation) to illustrate the importance of regulator-initiated specification in achieving socially optimal outcomes.",
+    "Connects ML development with regulatory policy, offering practical guidance for stakeholders beyond model builders."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical exposition of the game formulation, equilibrium properties, or algorithmic guarantees.",
+    "Limited experimental evaluation: no comparison to other game-theoretic or optimization methods, or scalability analysis.",
+    "Abstract does not specify the scope of the model (e.g., whether it applies to all ML tasks or is limited to fairness/privacy).",
+    "Ethics statement is superficial and lacks concrete discussion of potential harms or biases introduced by the framework."
+  ],
+  "Questions": [
+    "What is the formal definition of the game’s payoff functions and constraints? How are agents’ objectives quantified?",
+    "What are the assumptions about the model builder’s behavior? Are there any adversarial or cooperative assumptions?",
+    "How does ParetoPlay compare to existing equilibrium concepts (e.g., Nash, correlated equilibrium)? What are its computational trade-offs?",
+    "Are there any case studies or real-world regulatory scenarios used to validate the framework? What is the scope of the gender classification example?",
+    "What is the computational cost of ParetoPlay? Is it scalable for real-world applications?",
+    "What are the assumptions underlying the game model? How do agents’ utility functions and constraints interact in practice?",
+    "What are the model architecture, datasets, and evaluation metrics used in the experiments? Are they reproducible?"
+  ],
+  "Summary": "The paper proposes a novel game-theoretic framework for trustworthy ML, termed 'regulation games', to model interactions between model builders and regulators. It introduces the SpecGame and ParetoPlay algorithm to achieve socially optimal outcomes. While the conceptual contribution is novel and potentially impactful, the technical depth, experimental validation, and reproducibility are underdeveloped. The ethics statement is present but lacks detail. Overall, the work is promising but requires substantial expansion to meet ICLR standards. The consensus among reviewers is that the framework addresses an important gap but lacks sufficient methodological detail and empirical rigor to be accepted at this stage."
+}

@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel model-based episodic RL method (Episode Transformer) that improves data efficiency while retaining the benefits of trajectory-level reasoning.",
+    "Demonstrates significant performance gains (up to 5x fewer samples) across diverse robotic tasks under challenging reward settings.",
+    "Combines episodic reasoning with transformer-based world modeling and trust region policy optimization, offering a principled approach to efficient learning."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or ablation studies to isolate the contribution of each component (e.g., transformer vs. other models, trust region constraints).",
+    "No discussion of computational cost or scalability, which is critical for real-world deployment.",
+    "Abstract does not specify the baseline methods or evaluation metrics used, limiting reproducibility and comparison clarity."
+  ],
+  "Questions": [
+    "What are the specific architectural choices for the transformer world model? How does it differ from prior episodic models?",
+    "Are the reported sample efficiency gains robust across all environments, or do they depend on specific task characteristics?",
+    "How does Episode Transformer compare to recent model-based RL methods like MPO or DPO in terms of sample efficiency and policy quality?"
+  ],
+  "Summary": "Episode Transformer presents a compelling approach to model-based episodic RL that significantly improves data efficiency without sacrificing performance. The method leverages trajectory-level reasoning via a transformer world model and trust region policy optimization, showing strong results on challenging robotic tasks. However, the paper lacks sufficient experimental detail and comparative analysis to fully establish its novelty and robustness. With more clarity on implementation and ablation studies, this work could be a strong contender for ICLR."
+}

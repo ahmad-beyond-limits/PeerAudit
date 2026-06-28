@@ -1,0 +1,25 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel automated prompting framework (BoT) that iteratively explores and self-evaluates reasoning trees to improve LLM performance on complex problems.",
+    "Demonstrates consistent or superior performance compared to existing prompting methods on mathematical reasoning tasks using GPT-4 and Llama2.",
+    "Incorporates error analysis to dynamically revise prompting, enabling adaptive reasoning and potentially generalizable improvements."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including baseline comparisons, hyperparameter tuning, or statistical significance reporting.",
+    "Does not specify how the 'trial-and-error' process is implemented or how the LLMs are evaluated for correctness beyond final answer rates.",
+    "Limited discussion on computational cost, scalability, or practical deployment constraints of the proposed method."
+  ],
+  "Questions": [
+    "What is the specific mechanism for selecting which reasoning steps to explore next? Is it random, heuristic-based, or guided by some scoring function?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the contribution of each component (e.g., error analysis, iterative prompting) to performance gains?"
+  ],
+  "Summary": "Boosting of Thoughts presents a promising approach to enhance LLM reasoning through iterative exploration and self-evaluation. The method shows strong empirical results on mathematical problems, but lacks depth in experimental design and implementation details. The paper is clear and well-structured, but requires more rigorous analysis and discussion to fully establish its significance and reproducibility."
+}

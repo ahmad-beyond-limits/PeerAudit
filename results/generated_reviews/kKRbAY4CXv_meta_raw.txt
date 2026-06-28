@@ -1,0 +1,27 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel method (NEKM) that integrates mathematical prior knowledge via pre-trained Green functions into neural network architectures for evolutionary PDEs, potentially reducing parameter count and improving training efficiency.",
+    "Proposes a framework leveraging operator splitting and boundary integral techniques to preserve PDE structure while enabling efficient solution approximation on complex domains and manifolds.",
+    "Demonstrates practical efficacy on heat and Allen-Cahn equations, suggesting utility in data-driven scientific computing applications."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: no details on kernel formulation, network architecture, training protocol, or experimental settings are provided.",
+    "No comparative analysis with state-of-the-art PDE solvers (e.g., PINN, FNO, FEM, FDM) to establish relative performance or novelty.",
+    "Claims of 'serious reduction in parameters' and 'very efficient training' are unsupported by quantitative metrics, ablation studies, or theoretical justification.",
+    "No convergence analysis, error bounds, or statistical validation metrics are included, limiting reproducibility and theoretical credibility."
+  ],
+  "Questions": [
+    "Please provide the specific form of the evolutionary kernels, how they are constructed from pre-trained Green functions, and the neural network architecture (layers, activation functions, loss function, training protocol).",
+    "What are the experimental domains, mesh resolutions, training epochs, and statistical validation metrics used? Compare with baseline methods (e.g., PINN, FNO, FEM).",
+    "What is the theoretical basis for the claimed reduction in parameters? Are there convergence or stability guarantees for the method?"
+  ],
+  "Summary": "The paper proposes the Neural Evolutionary Kernel Method (NEKM) as a knowledge-integrated DNN approach for solving evolutionary PDEs, with promising efficiency gains. However, the abstract lacks sufficient technical detail, comparative benchmarks, and theoretical grounding to assess its novelty or effectiveness. The method’s claims are not substantiated with experimental or analytical evidence, limiting its immediate credibility for the ICLR community. While conceptually innovative, the paper requires significant elaboration on methodology, reproducibility, and comparative performance to meet conference standards."
+}

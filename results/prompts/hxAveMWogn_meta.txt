@@ -1,0 +1,175 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: InstaTAP: Instance Motion Estimation for Tracking Any Point
+Abstract: This paper tackles a challenge in learning the long-term point trajectories in videos, like the Tracking Any Point (TAP) task. Fundamentally, the estimation of point-level motions is hindered by the significant uncertainty inherent in comprehensive comparisons across the entire video frame. While existing models attempt to mitigate this issue by considering a regularized comparison space (e.g., the cost volumes), point-level motion remains highly noisy, often leading to failures on individual points. To tackle the issue, our key idea is to jointly track multiple points within a given semantic object: since points in an object tend to move together on average, individual noise trajectories can be effectively marginalized, subsequently obtaining fine-grained motion information. Specifically, we predict the object mask using point-prompted segmentation provided by Segment Anything Models (SAM) and enhance the performance of existing models through a systematic two-stage procedure: (a) estimating the average motion of points within the object mask (predicted by SAM) as the initial estimate, and (b) refining this estimate to achieve point-level tracking. In stage (b), we actively generate fine-grained features around the initial estimate, preserving high-frequency details for precise tracking. Consequently, our method not only overcomes the failure modes seen in existing state-of-the-art methods but also demonstrates superior precision in tracking results. For example, on the recent TAP-Vid benchmark, our method advances the state-of-the-art performance, achieving up to a 25% improvement in accuracy at the 1-pixel error threshold. Furthermore, we showcase the advantages of our method in two downstream tasks: video depth estimation and video frame interpolation, exploiting the point-wise correspondence in each task.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel two-stage framework that leverages object-level motion averaging to mitigate point-level noise in long-term tracking.",
+    "Demonstrates significant performance gains (up to 25% improvement at 1-pixel error threshold) on the TAP-Vid benchmark.",
+    "Shows practical utility in downstream tasks like depth estimation and frame interpolation, highlighting broader applicability.",
+    "Utilizes SAM for point-prompted segmentation, integrating state-of-the-art segmentation with motion estimation in a principled way."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis: e.g., ablation studies, comparison with other segmentation methods, or sensitivity to object mask quality.",
+    "Does not specify how the 'fine-grained feature generation' stage is implemented or what features are preserved \u2014 this is critical for reproducibility.",
+    "No discussion of computational cost or scalability, which is important for real-world deployment.",
+    "Abstract does not mention training details, loss functions, or evaluation metrics beyond the 1-pixel threshold \u2014 essential for peer review."
+  ],
+  "Questions": [
+    "Can you provide a detailed breakdown of the 'fine-grained feature generation' stage? What features are preserved, and how are they used to refine point motion?",
+    "What is the impact of object mask inaccuracies (e.g., from SAM) on the final tracking performance? Are there ablation studies or sensitivity analyses?",
+    "How do you handle occlusions or sparse point regions? Is there any analysis of failure modes beyond the 1-pixel threshold?",
+    "Are there any comparisons with recent methods that also use object-level motion priors? What is the relative performance gain over those?"
+  ],
+  "Summary": "InstaTAP presents a compelling approach to improve point-level motion estimation by leveraging object-level motion averaging, which reduces noise and improves tracking accuracy. The method shows strong performance gains on TAP-Vid and extends to downstream tasks, making it both technically novel and practically relevant. However, the lack of detailed implementation, ablation studies, and computational analysis limits its immediate impact and reproducibility. With more experimental rigor, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 101.88,
+    "tokens_prompt": 794,
+    "tokens_generated": 528,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel two-stage framework that leverages object-level motion averaging to mitigate point-level noise in long-term tracking.",
+    "Demonstrates significant performance gains (up to 25% improvement at 1-pixel error threshold) on the TAP-Vid benchmark.",
+    "Shows practical utility in downstream tasks like depth estimation and frame interpolation, highlighting broader applicability.",
+    "Uses SAM for point-prompted segmentation, enabling flexible and semantically grounded object masking."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., model architecture, training protocols, hyperparameters) that would aid reproducibility.",
+    "Does not provide ablation studies or comparative analysis against multiple baselines beyond SOTA, limiting generalizability claims.",
+    "No discussion of computational cost or scalability, which is critical for real-world deployment.",
+    "Abstract does not specify how fine-grained feature generation in stage (b) is implemented or what features are preserved."
+  ],
+  "Questions": [
+    "Could you provide the model architecture, training details, and hyperparameters used for reproducibility?",
+    "What is the exact method for generating fine-grained features in stage (b)? How are high-frequency details preserved?",
+    "Are there ablation studies comparing different object segmentation methods or motion estimation strategies?",
+    "How do the results compare to other recent methods on the TAP-Vid benchmark beyond the 1-pixel threshold?"
+  ],
+  "Summary": "InstaTAP presents a compelling approach to improve point-level motion estimation by leveraging object-level motion averaging, achieving significant performance gains on the TAP-Vid benchmark. The method is well-conceived and demonstrates strong potential for downstream applications. However, the lack of detailed implementation and ablation studies limits reproducibility and comparative rigor. With more technical details and validation, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 91.94,
+    "tokens_prompt": 820,
+    "tokens_generated": 467,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel two-stage framework that leverages object-level motion averaging to improve point-level tracking accuracy.",
+    "Demonstrates significant performance gains (up to 25% improvement at 1-pixel error threshold) on the TAP-Vid benchmark.",
+    "Shows applicability to downstream tasks like video depth estimation and frame interpolation, highlighting broader utility.",
+    "Utilizes SAM for point-prompted segmentation, enabling flexible and efficient object masking for motion estimation."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on model generalization across diverse object types or challenging scenarios.",
+    "Does not provide a thorough comparison with recent methods that also use object-level priors or motion priors.",
+    "Limited discussion on computational cost or real-time applicability, which may be important for practical deployment.",
+    "No ablation studies to isolate the contribution of each component (e.g., SAM segmentation vs. motion averaging vs. feature refinement)."
+  ],
+  "Questions": [
+    "Could you provide more details on how the motion averaging is computed and whether it is per-frame or across frames?",
+    "Are there any qualitative visualizations or case studies showing how noise is marginalized and how fine-grained features are generated?",
+    "How does the method handle occlusions or partial object visibility during tracking?",
+    "What is the computational complexity of the two-stage pipeline, and how does it scale with video length or resolution?"
+  ],
+  "Summary": "InstaTAP presents a compelling approach to improve point-level motion estimation by leveraging object-level motion averaging, achieving state-of-the-art results on the TAP-Vid benchmark. The method is well-structured, technically sound, and demonstrates strong downstream applicability. However, further experimental analysis and ablation studies are needed to fully validate its robustness and generalizability. The paper is clear and impactful, but lacks some critical details for full reproducibility and comparative analysis.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 92.76,
+    "tokens_prompt": 799,
+    "tokens_generated": 474,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

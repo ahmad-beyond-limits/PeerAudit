@@ -1,0 +1,40 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture (DisFormer) that learns disentangled object representations for visual dynamics prediction, addressing a gap in prior work.",
+    "Introduces a permutation module to align predicted object masks with ground truth, enabling unsupervised learning in dynamic prediction tasks.",
+    "Demonstrates strong performance in both standard and zero-shot transfer settings, outperforming existing baselines.",
+    "Provides analysis confirming that learned representations are disentangled and beneficial for dynamics prediction."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup or ablation studies to isolate the contribution of each component (e.g., slot attention, permutation module).",
+    "Does not clearly articulate how disentanglement is measured or validated beyond qualitative claims.",
+    "Limited discussion on computational cost or scalability, which may be relevant for practical deployment.",
+    "Abstract does not specify the exact datasets or metrics used, reducing reproducibility for external reviewers."
+  ],
+  "Questions": [
+    "Could you clarify how the disentanglement is quantified and compared to prior methods?",
+    "What is the computational complexity of the permutation module, and how does it scale with object count?",
+    "Are there any ablation studies to isolate the contribution of each architectural component?"
+  ],
+  "Summary": "DisFormer presents a novel approach to learning disentangled object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method introduces a permutation module for unsupervised alignment and outperforms existing baselines. However, the paper lacks detailed ablation studies and clear metrics for disentanglement, and the experimental setup is not fully specified. Overall, it is a promising contribution with high potential for impact, though further clarity and reproducibility details are needed.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.78,
+    "tokens_prompt": 866,
+    "tokens_generated": 444,
+    "dry_run": false,
+    "error": null
+  }
+}

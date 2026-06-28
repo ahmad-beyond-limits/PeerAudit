@@ -1,0 +1,37 @@
+{
+  "Overall Recommendation": 3,
+  "Confidence": 3,
+  "Soundness": 2,
+  "Clarity": 2,
+  "Significance": 2,
+  "Reproducibility": 1,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [],
+  "Weaknesses": [
+    "The paper lacks empirical validation or experimental design, relying on conceptual claims without data or methodology.",
+    "No implementation details, code, or reproducibility steps are provided, making it impossible to verify claims.",
+    "The abstract is vague and lacks specificity on the proposed AI generation methods or behavioral models.",
+    "Claims about 'neurological representations of communication' are not grounded in established neuroscience or behavioral science literature.",
+    "No clear distinction is made between the proposed model and existing generative AI or content optimization techniques."
+  ],
+  "Questions": [
+    "What is the specific AI model or algorithm used for content generation? What are its architecture, training data, and evaluation metrics?",
+    "How are the 'neurological representations of decision-making' formalized? Are they derived from empirical studies or theoretical constructs?",
+    "What is the experimental setup? What user studies, A/B tests, or metrics are used to evaluate the effectiveness of the proposed content generation?",
+    "How does the proposed model differ from existing hyperpersonalization or SEO-based content generation methods?"
+  ],
+  "Summary": "The paper proposes a novel framework for content generation using neuroscientific and behavioral models to optimize attention in digital media. However, it lacks empirical validation, methodological detail, and reproducibility. The claims are conceptual and not substantiated with data or experimental design, making it unsuitable for ICLR review. Without clear implementation or evaluation, the contributions remain theoretical and unverifiable.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 77.83,
+    "tokens_prompt": 805,
+    "tokens_generated": 384,
+    "dry_run": false,
+    "error": null
+  }
+}

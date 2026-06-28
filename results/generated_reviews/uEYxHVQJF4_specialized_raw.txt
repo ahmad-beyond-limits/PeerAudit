@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 3,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a benchmark to evaluate Hierarchical Representation Capability (HRC) in hyperbolic neural networks, addressing a critical gap in the field.",
+    "Conducts large-scale experiments to empirically validate claims about HNNs' limitations and effectiveness, providing actionable insights.",
+    "Introduces pre-training strategies to enhance HRC, offering practical improvements for downstream tasks and validating the analysis."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup, including hyperparameters, training protocols, and dataset specifics, limiting reproducibility.",
+    "Does not clearly define or justify the 'theoretical optimal embedding' claimed to be unattainable, reducing methodological rigor.",
+    "No statistical analysis or error bars reported for key results, making claims about HRC impact and pre-training efficacy less robust."
+  ],
+  "Questions": [
+    "What specific datasets and architectures were used in the experiments? Please provide full details for reproducibility.",
+    "How was the 'theoretical optimal embedding' defined? What is the mathematical basis for claiming it is unattainable?",
+    "Are the pre-training strategies described in detail? What are the hyperparameters, training schedules, and evaluation metrics used?"
+  ],
+  "Summary": "The paper addresses a foundational question in hyperbolic neural networks by proposing a benchmark and empirical analysis of hierarchical representation capability. While the contributions are novel and potentially impactful, the lack of experimental transparency and statistical rigor limits reproducibility and confidence in the claims. The paper is well-structured but requires more detail to be considered for ICLR acceptance."
+}

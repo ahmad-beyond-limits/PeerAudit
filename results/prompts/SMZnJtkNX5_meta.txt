@@ -1,0 +1,174 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Temporal Parallelization for GPU Acceleration of Spiking Neural Networks
+Abstract: Inspired by neurobiological structures, Spiking Neural Networks (SNNs) are heralded as a significant advancement in deep learning, given their potential for superior computational efficiency. However, this potential often remains untapped on contemporary hardware platforms. Specifically, when deployed on standard GPUs, SNNs tend to require extended computation times, placing them at a disadvantage compared to traditional Artificial Neural Networks (ANNs). Such inefficiencies have somehow diminished enthusiasm for SNN research and presented the tangible challenge to achieving scalability. To address such a challenge, this study introduces a temporal parallelization method specifically tailored for accelerating the propagation dynamics of SNNs on GPUs. Furthermore, we furnish two distinct implementations\footnote{The source code will be made publicly available.} based on the CUDA and JAX frameworks respectively, ensuring adaptability across both single and multi-GPU setups. When benchmarked against several established SNN implementations, the empirical analysis confirmed the efficacy of our proposed method. Notably, with the Leaky Integrate-and-Fire model as a test case, the CUDA-based implementation achieved $5\times$ to $40\times$ acceleration on the A100 GPU.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel temporal parallelization technique tailored for GPU acceleration of SNNs, addressing a key bottleneck in current SNN deployment.",
+    "Provides two distinct implementations (CUDA and JAX) enabling flexibility across single and multi-GPU setups.",
+    "Empirical results show substantial acceleration (5x\u201340x) on A100 GPU using Leaky Integrate-and-Fire model, demonstrating practical impact.",
+    "Publicly available source code enhances reproducibility and adoption potential."
+  ],
+  "Weaknesses": [
+    "Abstract lacks detailed methodology, architecture, or experimental design, making it difficult to assess technical soundness.",
+    "No comparison to state-of-the-art SNN implementations beyond general benchmarking; lacks specific baselines or metrics.",
+    "No discussion of memory usage, latency, or trade-offs between speed and accuracy, which are critical for real-world deployment.",
+    "No mention of scalability beyond single A100 GPU; multi-GPU scaling behavior is not evaluated."
+  ],
+  "Questions": [
+    "What is the specific temporal parallelization strategy? How does it differ from existing GPU-accelerated SNN methods?",
+    "What are the baseline SNN implementations being compared against? Are they recent or widely accepted benchmarks?",
+    "Are there any performance degradation or accuracy trade-offs observed with the proposed method?",
+    "How does the method handle spiking timing precision and event-driven computation on GPUs?"
+  ],
+  "Summary": "The paper presents a promising approach to accelerate Spiking Neural Networks on GPUs via temporal parallelization, with strong empirical results on the A100. While the method shows significant speedup potential, the abstract lacks sufficient technical detail and comparative benchmarks to fully assess its novelty and robustness. The work is timely and impactful for SNN research, but requires more rigorous experimental reporting and methodological clarity for ICLR acceptance.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.41,
+    "tokens_prompt": 695,
+    "tokens_generated": 463,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel temporal parallelization method tailored for GPU acceleration of SNNs, addressing a key bottleneck in SNN deployment.",
+    "Provides two distinct implementations (CUDA and JAX) enabling flexibility across single and multi-GPU setups.",
+    "Empirical results show substantial acceleration (5x\u201340x) on A100 GPU using Leaky Integrate-and-Fire model, demonstrating practical efficacy.",
+    "Source code will be made publicly available, enhancing reproducibility and community adoption."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design: no description of baseline SNN implementations, training protocols, or evaluation metrics beyond speed.",
+    "No discussion of memory usage, latency, or energy efficiency \u2014 critical for real-world deployment.",
+    "No comparison to other parallelization strategies (e.g., spatial vs. temporal) or hardware-specific optimizations.",
+    "Abstract does not specify the scope of the benchmarked SNNs or the datasets used \u2014 limits generalizability."
+  ],
+  "Questions": [
+    "Could you provide details on the baseline SNN implementations and the datasets used for benchmarking?",
+    "What are the memory and energy efficiency trade-offs of the proposed method?",
+    "Are there any comparisons with other parallelization techniques (e.g., spatial parallelism, event-driven scheduling)?",
+    "How does the method scale across different GPU architectures (e.g., V100, A100, H100)?"
+  ],
+  "Summary": "The paper presents a promising temporal parallelization approach for accelerating SNNs on GPUs, with strong empirical results on the A100. While the method shows significant speedups, the lack of experimental detail, scalability analysis, and comparative benchmarks limits its impact. The public code availability is a positive step for reproducibility. Overall, the work is technically sound and timely, but requires more rigorous experimental reporting to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.24,
+    "tokens_prompt": 721,
+    "tokens_generated": 476,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel temporal parallelization method tailored for GPU acceleration of SNNs, addressing a key performance bottleneck.",
+    "Provides two distinct implementations (CUDA and JAX) enabling flexibility across single and multi-GPU setups.",
+    "Empirical results show substantial acceleration (5x\u201340x) on A100 GPU using Leaky Integrate-and-Fire model, demonstrating practical impact.",
+    "Source code will be made publicly available, enhancing reproducibility and community adoption."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup, including baseline SNN implementations and comparison metrics, limiting benchmarking transparency.",
+    "No discussion of memory bandwidth or GPU resource utilization, which are critical for understanding scalability limits.",
+    "Abstract does not specify the nature of the temporal parallelization algorithm or its theoretical basis, limiting theoretical contribution clarity.",
+    "No mention of potential trade-offs (e.g., precision, latency, or energy efficiency) that may affect real-world deployment."
+  ],
+  "Questions": [
+    "Could you clarify the specific temporal parallelization technique and how it differs from existing GPU-accelerated SNN methods?",
+    "What are the baseline SNN implementations used for comparison, and how are they evaluated (e.g., training time, inference latency, accuracy)?",
+    "Are there any performance degradation or side effects (e.g., numerical instability, precision loss) observed with the proposed method?"
+  ],
+  "Summary": "The paper presents a practical and effective temporal parallelization approach for accelerating Spiking Neural Networks on GPUs, achieving significant speedups on A100 hardware. While the method shows strong empirical results and offers flexible implementations, the lack of detailed experimental design and theoretical justification limits its broader impact and reproducibility. The work is timely and relevant to the SNN community, but requires more rigorous comparison and explanation to strengthen its contribution.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.67,
+    "tokens_prompt": 700,
+    "tokens_generated": 463,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

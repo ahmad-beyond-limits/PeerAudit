@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel framework for fair domain generalization with arbitrary sensitive attributes, overcoming the $2^n$ model explosion problem.",
+    "Introduces a selective domain invariant representation to transfer fairness across domains with varying sensitive attribute sets, improving scalability.",
+    "Demonstrates superior performance over state-of-the-art methods on unseen target domains across multiple experimental settings."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on the trade-off between fairness, generalization, and computational cost.",
+    "Does not provide a clear theoretical justification for why the selective representation improves fairness transfer across domains.",
+    "Limited discussion on how the method handles domain shifts beyond attribute variation (e.g., distributional shifts)."
+  ],
+  "Questions": [
+    "Could you clarify how the selective representation is learned and how it ensures fairness across domains with different sensitive attributes?",
+    "Are there ablation studies or sensitivity analyses to show the impact of each component of the proposed method?",
+    "How does the method handle cases where sensitive attributes are not fully known or are partially overlapping across domains?"
+  ],
+  "Summary": "The paper presents a novel approach to fair domain generalization with arbitrary sensitive attributes, reducing the computational burden from $2^n$ models to a single one. The method introduces a selective domain invariant representation to transfer fairness across domains with varying sensitive attribute sets, and shows strong empirical performance. However, the theoretical grounding and experimental rigor could be strengthened. The work is significant and timely, but requires more detailed analysis and clarification to fully establish its robustness and generalizability."
+}

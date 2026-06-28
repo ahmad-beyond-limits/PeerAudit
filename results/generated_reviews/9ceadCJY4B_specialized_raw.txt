@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel Follow-up Questioning Mechanism to evaluate LLM judgement consistency under disturbance, addressing a critical real-world concern.",
+    "Empirically evaluates multiple prominent LLMs across eight reasoning benchmarks, providing robust comparative results.",
+    "Includes detailed error analysis and sensitivity studies on sampling temperature and prompt tone, enhancing interpretability.",
+    "Proposes prompting methods to mitigate judgement vacillation, with empirical validation of effectiveness."
+  ],
+  "Weaknesses": [
+    "Lack of open-source code or detailed implementation details hinders full reproducibility.",
+    "No clear statement of evaluation protocols (e.g., prompt construction, sampling strategy, metric calculation) in the abstract or main text.",
+    "Limited discussion on potential biases or fairness implications of the questioning mechanism or prompting strategies.",
+    "No comparison with existing methods for improving LLM consistency or robustness under adversarial questioning."
+  ],
+  "Questions": [
+    "Could you provide the exact prompt templates used for the follow-up questioning mechanism? Are they publicly available?",
+    "What specific metrics were used to quantify judgement consistency, and how were they computed? Are they standard or novel?",
+    "Are the sampling temperature settings and prompt tones varied systematically, and if so, what is the range and granularity of variation?",
+    "How were the ‘disturbance’ conditions (questioning, negation, misleading) constructed? Were they controlled or user-generated?"
+  ],
+  "Summary": "The paper presents a timely and methodologically sound investigation into LLM judgement vacillation under questioning, offering novel evaluation tools and mitigation strategies. While the empirical results are compelling and the problem is significant, reproducibility and methodological transparency are currently limited, and ethical implications are not addressed. With clearer implementation details and broader comparisons, this work could be a strong contender for ICLR."
+}

@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 2,
+  "Ethics Statement Present": true,
+  "Ethics Statement Quality": 2,
+  "Strengths": [
+    "Introduces a novel and timely research direction: LLMs inferring personal attributes via inference, not memorization.",
+    "Demonstrates high accuracy (up to 85% top-1) with low cost and time, highlighting practical privacy risks.",
+    "Empirically evaluates common mitigations (anonymization, alignment) and finds them ineffective, offering critical insight for practitioners.",
+    "Addresses emerging threat of privacy-invasive chatbots through benign questioning, relevant to real-world deployment."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology and implementation details in abstract; reproducibility is unclear without full code/data release.",
+    "No mention of data collection ethics, consent, or potential harm to participants — raises ethical concerns not addressed in abstract.",
+    "No statistical validation of results (e.g., confidence intervals, p-values, sample size, or cross-validation) in abstract.",
+    "No comparison to other models or baselines — limits generalizability of findings."
+  ],
+  "Questions": [
+    "What is the exact dataset size, sampling method, and preprocessing pipeline for the Reddit profiles?",
+    "Are the privacy-invasive chatbot experiments adversarial or user-driven? What is the prompt engineering methodology?",
+    "What are the statistical guarantees for the reported accuracy? Are results validated across multiple models or runs?",
+    "How were the anonymization and alignment mitigations implemented? What are the specific techniques and parameters?"
+  ],
+  "Summary": "The paper presents a timely and important investigation into LLMs’ ability to infer personal attributes from inference-time text, revealing significant privacy risks beyond memorization. The findings are impactful and raise urgent concerns for deployment. However, the abstract lacks sufficient methodological detail and statistical rigor, and ethical considerations are underdeveloped. With more transparency and reproducibility, this work could be highly influential."
+}

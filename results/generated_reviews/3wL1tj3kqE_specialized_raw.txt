@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel framework for fair domain generalization with arbitrary sensitive attributes, overcoming the $2^n$ model explosion problem.",
+    "Introduces two representations — domain invariant and selective domain invariant — to enable fairness transfer across domains with varying sensitive attribute sets.",
+    "Demonstrates superior performance over state-of-the-art methods on unseen target domains across multiple experimental settings.",
+    "Clear problem formulation and motivation distinguish this work from prior methods that assume a fixed sensitive attribute."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture, loss functions, hyperparameters) that would aid reproducibility.",
+    "No ablation studies or comparative analysis against other multi-attribute fairness methods are provided.",
+    "Experimental evaluation is limited to a few settings; broader validation across domains and attribute combinations is needed.",
+    "No discussion of computational cost or scalability of the proposed method for large $n$."
+  ],
+  "Questions": [
+    "Could you provide the full implementation details (e.g., model architecture, training procedure, hyperparameters) to enable reproducibility?",
+    "Are there any ablation studies or comparisons with other multi-attribute fairness methods?",
+    "What is the computational complexity of your method as $n$ increases? How does it scale?",
+    "Are there any ethical implications or fairness guarantees beyond the technical performance metrics?"
+  ],
+  "Summary": "The paper presents a novel approach to fair domain generalization with arbitrary sensitive attributes, reducing the $2^n$ model burden to a single model. The method introduces two representations to enable fairness transfer across domains with varying sensitive attributes, and shows strong performance. However, the lack of implementation details and ablation studies limits reproducibility and comparative analysis. The work is significant and well-motivated, but requires more experimental rigor and transparency to be fully convincing for ICLR."
+}

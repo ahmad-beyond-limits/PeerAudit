@@ -1,0 +1,27 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel inference framework (model arithmetic) for fine-grained text control without retraining or specialized datasets.",
+    "Demonstrates superior performance over state-of-the-art on toxicity reduction, a critical real-world application.",
+    "Extends speculative sampling to the framework, enabling efficient multi-model composition with minimal overhead.",
+    "Open-source implementation available, facilitating community adoption and further research."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design and statistical validation in the abstract; full methodology and results are not provided here.",
+    "No discussion of potential biases or side effects of model arithmetic in controlled generation.",
+    "Limited comparison to recent baselines in the abstract; empirical results are not included in this summary."
+  ],
+  "Questions": [
+    "Could you provide details on the experimental setup, including model sizes, evaluation metrics, and statistical significance of results?",
+    "How does model arithmetic compare to recent methods like LoRA, prompt engineering, or other control techniques in terms of computational cost and accuracy?",
+    "Are there any ethical or safety considerations addressed in the full paper? The abstract does not mention them."
+  ],
+  "Summary": "The paper presents a novel inference framework for controlled text generation via language model arithmetic, enabling fine-grained manipulation without retraining. It shows strong performance on toxicity reduction and integrates speculative sampling for efficiency. While the framework is promising and well-documented, the abstract lacks sufficient experimental detail and ethical discussion, and reproducibility is not fully assured without the full paper. Overall, this is a high-impact contribution with strong potential for real-world deployment."
+}

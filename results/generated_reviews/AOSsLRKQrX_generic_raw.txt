@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel architecture (DisFormer) that explicitly learns disentangled object representations for visual dynamics prediction, addressing a gap in prior work.",
+    "Introduces a permutation module to align predicted object masks with ground truth, enabling unsupervised training without explicit supervision.",
+    "Demonstrates strong performance in both standard and zero-shot transfer settings, outperforming existing baselines, especially in transfer scenarios.",
+    "Provides analysis confirming that learned representations are disentangled and beneficial for dynamics prediction, supporting the core claim."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical details on how the iterative refinement of slots works or how the linear combination of concepts is computed.",
+    "No comparison with recent state-of-the-art methods in the visual dynamics prediction domain (e.g., MotionFormer, VideoFormer, etc.) is mentioned.",
+    "Limited discussion on computational cost or scalability, which may be important for practical deployment.",
+    "No mention of ablation studies or sensitivity analysis to isolate the contribution of each component (slots, permutation module, transformer)."
+  ],
+  "Questions": [
+    "Could you clarify how the iterative refinement of slots is implemented? What is the objective function used for refinement?",
+    "What is the role of the 'canonical ordering' learned by the permutation module? Is it learned jointly with the transformer or separately?",
+    "How do you ensure that the disentangled representations are truly disentangled? Are there quantitative metrics (e.g., mutual information, VAE-based disentanglement scores) reported?",
+    "Are there any qualitative visualizations or case studies showing how the disentangled representations improve dynamics prediction?"
+  ],
+  "Summary": "DisFormer presents a compelling approach to learning disentangled object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method is novel, well-motivated, and addresses a clear gap in the literature. However, the technical details are somewhat sparse, and more comparative analysis with recent methods and ablation studies would strengthen the contribution. The paper is well-written and impactful, warranting a strong recommendation for acceptance with minor revisions."
+}

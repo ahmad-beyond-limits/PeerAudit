@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel application of GNNs to model microbial communities directly from genomes, leveraging permutation invariance and combinatorial generalization.",
+    "Introduces a method to predict community abundance profiles at steady state without requiring growth curves, which is a significant simplification and practical advantage.",
+    "Demonstrates generalization to unseen bacteria and community structures on real-world datasets, indicating strong inductive bias and applicability.",
+    "Includes a simulation framework to analyze effects of interaction strength, community size, and training data amount — a valuable tool for understanding model behavior."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or statistical validation in the abstract; specific metrics, baselines, or comparison methods are not mentioned.",
+    "No mention of model architecture, training details, or hyperparameter tuning — critical for reproducibility and comparison.",
+    "Abstract does not specify whether the GNNs are designed to capture pairwise interactions, community structure, or other biological features — this is a key assumption.",
+    "No discussion of potential biological plausibility or limitations of the model’s assumptions (e.g., steady-state assumption, genome-only input)."
+  ],
+  "Questions": [
+    "What specific GNN architecture is used? Are there any attention mechanisms, message-passing layers, or graph construction strategies described?",
+    "What are the evaluation metrics used? How are predictions compared to ground truth or biological expectations?",
+    "Are there any known or controlled biological baselines (e.g., known community structures, known abundance profiles) used for comparison?",
+    "How does the model handle noise or uncertainty in the genome data? Is there any sensitivity analysis or robustness evaluation?"
+  ],
+  "Summary": "The paper presents a promising approach to modeling microbial communities using GNNs, with strong theoretical motivation and initial empirical results. The work addresses a significant gap in microbial modeling by avoiding growth curve dependencies and enabling generalization. However, the abstract lacks critical technical and experimental details necessary for reproducibility and comparison. The simulation component is a valuable addition, but the paper should clarify its scope and limitations. Overall, the contribution is significant and timely, warranting a strong recommendation with requests for clarification and expansion in the full paper."
+}

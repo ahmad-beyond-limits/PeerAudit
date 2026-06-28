@@ -1,0 +1,175 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Node-CwR: Node Classification with Reject Option
+Abstract: Graph attention networks (GAT) have been state-of-the-art GNN architecture used as the backbone for various graph learning problems. One of the key tasks in graph learning is node classification. While several works cover multiple aspects of node classification, there has yet to be an attempt to understand the behaviour of GAT models for node classification with a reject option. This paper proposes a new approach called Node-CwR, which models node classification with a reject option using GAT. We offer both cost-based and coverage-based models to include the reject option in the node classification task. Cost-based models find the optimal classifier for a given cost of rejection value. Such models are trained by minimizing the rejection and misclassification rates on unrejected samples. Coverage-based methods take coverage as input and find the optimal model for a given coverage rate. We empirically evaluate our approaches on three benchmark datasets and show their effectiveness in learning efficient reject option models for node classification tasks. We observe that, in general, cost-based methods outperform coverage-based models for reject option. Additionally, our results include robust learning of node classifiers using label smoothing in the presence of label noise. We observe that label smoothing works well to handle label noise in cost-based models, while it works adversely in coverage-based models.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel framework for node classification with a reject option using GAT, addressing a gap in the literature.",
+    "Proposes both cost-based and coverage-based models, offering flexibility in designing reject-option classifiers.",
+    "Empirically evaluates on multiple benchmarks and observes clear performance differences between the two models.",
+    "Includes label smoothing for handling label noise, with insightful analysis of its behavior under different models."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design: e.g., hyperparameter tuning, baselines, or ablation studies.",
+    "Does not specify how 'rejection' is defined or implemented (e.g., thresholding, probability-based, etc.).",
+    "Limited discussion on computational cost or scalability of the proposed methods.",
+    "No comparison with other GNN architectures or recent reject-option methods (e.g., GNNs with uncertainty or confidence thresholds)."
+  ],
+  "Questions": [
+    "What is the exact definition of 'rejection' in the context of this paper? Is it based on confidence scores, probability thresholds, or another criterion?",
+    "How are the cost and coverage parameters chosen? Are they optimized via grid search or learned via training?",
+    "Are there any ablation studies or comparisons with other GNN architectures (e.g., GCN, GATv2, etc.) for node classification with rejection?",
+    "What is the impact of the reject option on model interpretability or fairness? Are there any ethical or fairness considerations?"
+  ],
+  "Summary": "The paper presents a novel approach for node classification with a reject option using GAT, offering both cost-based and coverage-based models. The work is timely and addresses a gap in the literature, with clear empirical results showing the superiority of cost-based models. However, the experimental design and theoretical grounding are somewhat underdeveloped, and the paper lacks comparative analysis with state-of-the-art methods. With minor improvements in experimental rigor and discussion, this work could be a strong contender for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 92.21,
+    "tokens_prompt": 709,
+    "tokens_generated": 489,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel framework for node classification with a reject option using GAT, addressing a gap in the literature.",
+    "Proposes both cost-based and coverage-based models, offering different optimization perspectives for reject option learning.",
+    "Empirically evaluates on multiple benchmark datasets, demonstrating effectiveness of the proposed methods.",
+    "Includes analysis of label smoothing under noise, showing its beneficial impact in cost-based models and adverse effects in coverage-based models."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup, including hyperparameter choices, training protocols, and evaluation metrics, which hinders reproducibility.",
+    "Does not provide implementation details or code, making it difficult for others to reproduce or extend the work.",
+    "Limited discussion on computational efficiency or scalability of the proposed models.",
+    "No comparative analysis with recent state-of-the-art GNN-based reject option methods, reducing the perceived novelty or impact."
+  ],
+  "Questions": [
+    "Could you provide details on the training procedure, including optimizer, learning rate schedule, and batch size?",
+    "Are the datasets used publicly available? If so, please provide links or citation details.",
+    "What is the exact formulation of the cost and coverage functions? Are they differentiable? How are they optimized?",
+    "How do the proposed models compare to existing GNN-based reject option methods (e.g., GAT with rejection thresholds or other GNNs with optional rejection)?"
+  ],
+  "Summary": "The paper presents a novel approach for node classification with a reject option using GAT, offering both cost-based and coverage-based models. The work is conceptually sound and empirically supported, though lacks sufficient experimental transparency and implementation details to ensure reproducibility. The contribution is notable for its focus on reject option learning, but the lack of comparative benchmarks and detailed methodology limits its broader impact. Overall, the paper is acceptable for ICLR with significant improvements in reproducibility and comparative analysis.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 90.42,
+    "tokens_prompt": 735,
+    "tokens_generated": 476,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel framework for node classification with a reject option using GAT, addressing a gap in the literature.",
+    "Proposes both cost-based and coverage-based models, offering flexible approaches to incorporate rejection in classification.",
+    "Empirically evaluates on multiple benchmarks and observes clear performance differences between the two models.",
+    "Includes label smoothing for robustness under label noise, with insightful analysis of its behavior across models."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis on model convergence, training time, or scalability.",
+    "Does not compare against other GNN architectures or baselines with reject options, limiting comparative value.",
+    "Limited discussion on the practical implications or deployment considerations of the reject option.",
+    "Abstract does not specify the exact rejection cost/coverage definitions or how they are parameterized."
+  ],
+  "Questions": [
+    "Could you clarify the exact formulation of the cost and coverage functions used in the models?",
+    "Are there ablation studies or sensitivity analyses to understand the impact of hyperparameters?",
+    "How do the models perform on graphs with varying densities or structures?",
+    "What is the computational cost or memory footprint of the reject option models compared to standard GAT?"
+  ],
+  "Summary": "The paper presents Node-CwR, a novel approach to node classification with a reject option using GAT, and evaluates it on benchmark datasets. The cost-based model shows superior performance, and label smoothing is shown to be effective under noise. However, the paper lacks comparative analysis with other methods, detailed ablation studies, and practical deployment insights. The contribution is timely and technically sound, but the experimental depth and clarity of methodology could be improved for broader impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 81.62,
+    "tokens_prompt": 714,
+    "tokens_generated": 426,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

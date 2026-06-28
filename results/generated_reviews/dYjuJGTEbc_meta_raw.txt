@@ -1,0 +1,32 @@
+{
+  "Overall Recommendation": 7,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 4,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel GW barycenter method that relaxes cluster size constraints and leverages positive semi-definite matrices, enhancing flexibility of existing GW-based clustering models.",
+    "Proposes an efficient algorithm using regularization and successive upper-bound minimization to solve the non-convex optimization problem, offering practical utility.",
+    "Demonstrates empirical superiority over state-of-the-art methods on both directed and undirected graphs, validating theoretical claims.",
+    "Bridges OT-based clustering with classical methods (NMF, Min-Cut, Max-Cut), offering a unifying perspective and potential for broader adoption.",
+    "Contributes to the growing field of graph clustering via Gromov-Wasserstein distance, addressing complex topological structures."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental comparison with recent baselines beyond 'state-of-the-art', limiting benchmarking rigor.",
+    "Algorithmic details (e.g., regularization parameters, convergence guarantees) are not fully elaborated, reducing reproducibility and theoretical depth.",
+    "Abstract does not specify computational complexity, scalability, or evaluation protocols, which are critical for practical deployment.",
+    "Theoretical framework is mentioned but not elaborated; mathematical derivations or convergence proofs are missing.",
+    "No clear statement on how the proposed method differs from existing GW barycenter approaches beyond the relaxation of cluster size."
+  ],
+  "Questions": [
+    "Could you provide detailed implementation details (code, hyperparameters, solver settings) to enable full reproducibility?",
+    "What are the specific mathematical derivations or convergence guarantees for the proposed algorithm?",
+    "Which datasets and evaluation metrics were used in the experiments? How do results compare to recent OT-based clustering methods?",
+    "Are there any ablation studies or sensitivity analyses to validate the impact of key design choices (e.g., regularization strength, matrix class)?",
+    "How does the method perform on large-scale graphs? Are there scalability considerations or empirical results for such cases?"
+  ],
+  "Summary": "The paper presents a novel enhancement to Gromov-Wasserstein-based clustering by relaxing cluster size constraints and leveraging positive semi-definite matrices, accompanied by an efficient algorithm and empirical validation. While the contributions are significant and well-motivated, the abstract and experimental details lack sufficient technical depth, reproducibility, and theoretical elaboration to meet ICLR standards. The work is promising but requires substantial clarification, detailed comparisons, and algorithmic rigor to strengthen its impact and reproducibility. A revision addressing these gaps is strongly encouraged before consideration for acceptance."
+}

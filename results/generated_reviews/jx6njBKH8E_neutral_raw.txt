@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel attack scenario targeting training data exposure via adversarial fine-tuning.",
+    "Proposes a practical method using pseudo-labels based on membership probabilities to quantify and amplify data exposure.",
+    "Empirical results show substantial increases in data exposure for large-scale models, indicating practical relevance."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including baselines, evaluation metrics, and model architectures.",
+    "Does not address potential model vulnerabilities beyond data exposure, such as performance degradation or adversarial robustness.",
+    "Assumes pseudo-labels are reliable without validating their accuracy or bias under different conditions."
+  ],
+  "Questions": [
+    "What is the exact methodology for generating pseudo-labels? How are membership probabilities computed and calibrated?",
+    "Are there any safeguards or countermeasures against this attack in the paper? If not, why not?",
+    "How do the results generalize across different pre-trained models and datasets? Are there ablation studies?"
+  ],
+  "Summary": "The paper presents a novel adversarial fine-tuning attack aimed at amplifying training data exposure in large language models. It leverages pseudo-labels derived from model-generated probabilities to guide fine-tuning, achieving significant increases in data exposure. While the concept is novel and potentially impactful, the paper lacks sufficient experimental detail and ethical consideration, limiting its immediate reproducibility and broader applicability."
+}

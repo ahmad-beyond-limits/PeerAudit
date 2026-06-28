@@ -1,0 +1,41 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes novel doubly robust estimators that relax the strict unbiasedness condition, making them more practical in real-world settings with imperfect pseudo-labeling.",
+    "Introduces a principled propensity reconstruction learning approach with attention-based adaptive weight updates, which effectively controls variance.",
+    "Empirical results on multiple datasets demonstrate significant performance gains over state-of-the-art methods.",
+    "Theoretical justification for unbiasedness under relaxed conditions provides a strong foundation for practical debiasing in recommender systems."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., code, hyperparameters, training protocols) that would be necessary for full reproducibility.",
+    "Theoretical analysis is presented at a high level; more formal derivations or assumptions would strengthen the soundness.",
+    "No comparison with recent debiasing methods that do not rely on doubly robust estimators, which limits the broader impact assessment.",
+    "No discussion of computational cost or scalability, which is critical for real-world deployment."
+  ],
+  "Questions": [
+    "Could you provide the exact implementation details (e.g., code repository, hyperparameters, training settings) to enable full reproducibility?",
+    "What are the specific assumptions or conditions under which the proposed estimators are unbiased? Are these assumptions verifiable in practice?",
+    "How do the proposed methods compare to other debiasing techniques (e.g., counterfactual learning, importance weighting) in terms of bias-variance tradeoff?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the impact of the attention mechanism or constraint weights?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to relax the unbiasedness condition of doubly robust estimators in recommender systems, addressing a key practical limitation in debiasing. The proposed methods show strong performance gains, but lack sufficient implementation details and comparative analysis to fully support reproducibility and broader impact. The work is significant and well-motivated, but requires more transparency and experimental rigor to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 94.6,
+    "tokens_prompt": 760,
+    "tokens_generated": 496,
+    "dry_run": false,
+    "error": null
+  }
+}

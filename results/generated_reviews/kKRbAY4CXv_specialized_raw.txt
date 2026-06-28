@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel method (NEKM) that integrates mathematical prior knowledge via pre-trained Green functions into DNN-based kernels for evolutionary PDEs.",
+    "Demonstrates efficiency and accuracy in solving heat and Allen-Cahn equations on complex domains and manifolds, suggesting practical utility in scientific computing.",
+    "Proposes architectures leveraging operator splitting and boundary integral techniques to preserve PDE structure while reducing parameter count."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details, training protocols, or hyperparameter choices necessary for reproducibility.",
+    "Abstract does not specify experimental settings (e.g., domain size, mesh resolution, training epochs, loss functions) or statistical validation metrics.",
+    "No comparison with established PDE solvers (e.g., FEM, FDM, or other DNN-based methods) to establish relative performance or novelty."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the neural networks, including layer sizes, activation functions, and training loss functions?",
+    "What are the specific domains and manifold types used in experiments? Are they synthetic or real-world?",
+    "Are there any statistical tests (e.g., convergence rates, error bounds, confidence intervals) to validate the accuracy claims?"
+  ],
+  "Summary": "The paper presents the Neural Evolutionary Kernel Method (NEKM) as a knowledge-integrated DNN approach for solving evolutionary PDEs, with promising efficiency gains. However, the lack of implementation details, experimental rigor, and comparative benchmarks limits reproducibility and impact. The method’s novelty is evident, but its broader applicability and statistical validation require further clarification."
+}

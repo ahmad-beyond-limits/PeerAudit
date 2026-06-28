@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel theoretical insight linking permutation invariance and sufficient statistics in set function learning, which addresses a key gap in the field.",
+    "Proposes a simple yet effective aggregation module that integrates superset and subset representations, validated across multiple tasks and datasets.",
+    "Demonstrates practical efficacy in real-world contexts like AI-aided drug discovery, highlighting broad applicability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details and hyperparameter choices, making full reproducibility challenging.",
+    "Theoretical justification is compelling but lacks formal proofs or mathematical derivations in the abstract, which may limit peer verification.",
+    "Empirical evaluation lacks a clear comparison against state-of-the-art baselines or ablation studies to isolate the contribution of the proposed module."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the aggregation module, including loss function, training procedure, and initialization strategy?",
+    "What are the specific datasets and metrics used in the empirical evaluations? Are they publicly available?",
+    "Are there any ablation studies or sensitivity analyses to demonstrate the necessity of the proposed module?"
+  ],
+  "Summary": "The paper presents a theoretically grounded and empirically validated approach to enhancing neural subset selection by incorporating superset information through a permutation-invariant aggregation module. The work addresses a meaningful gap in the field and shows strong practical performance. However, the lack of detailed implementation and evaluation protocols reduces reproducibility and limits the rigor of the claims. With more transparency, this work could be a strong contender for ICLR."
+}

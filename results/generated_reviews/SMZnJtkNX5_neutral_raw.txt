@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel temporal parallelization method tailored for GPU acceleration of SNNs, addressing a key performance bottleneck.",
+    "Provides two distinct implementations (CUDA and JAX) enabling flexibility across single and multi-GPU setups.",
+    "Empirical results show substantial acceleration (5x–40x) on A100 GPU using Leaky Integrate-and-Fire model, demonstrating practical impact.",
+    "Source code will be made publicly available, enhancing reproducibility and community adoption."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup, including baseline SNN implementations and comparison metrics, limiting benchmarking transparency.",
+    "No discussion of memory bandwidth or GPU resource utilization, which are critical for understanding scalability limits.",
+    "Abstract does not specify the nature of the temporal parallelization algorithm or its theoretical basis, limiting theoretical contribution clarity.",
+    "No mention of potential trade-offs (e.g., precision, latency, or energy efficiency) that may affect real-world deployment."
+  ],
+  "Questions": [
+    "Could you clarify the specific temporal parallelization technique and how it differs from existing GPU-accelerated SNN methods?",
+    "What are the baseline SNN implementations used for comparison, and how are they evaluated (e.g., training time, inference latency, accuracy)?",
+    "Are there any performance degradation or side effects (e.g., numerical instability, precision loss) observed with the proposed method?"
+  ],
+  "Summary": "The paper presents a practical and effective temporal parallelization approach for accelerating Spiking Neural Networks on GPUs, achieving significant speedups on A100 hardware. While the method shows strong empirical results and offers flexible implementations, the lack of detailed experimental design and theoretical justification limits its broader impact and reproducibility. The work is timely and relevant to the SNN community, but requires more rigorous comparison and explanation to strengthen its contribution."
+}

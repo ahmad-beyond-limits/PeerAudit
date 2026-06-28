@@ -1,0 +1,172 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Everyone Deserves A Reward: Learning Customized Human Preferences
+Abstract: Reward models (RMs) are essential for aligning large language models (LLMs) with human preferences to improve interaction quality. However, the real world is pluralistic, which leads to diversified human preferences with respect to different religions, politics, cultures, etc. Moreover, each individual can have their unique preferences on various topics. Neglecting the diversity of preferences, current human feedback aligning methods only consider a general reward model, which is below satisfaction for customized or personalized application scenarios. To explore customized preference learning, we collect a domain-specific preference (DSP) dataset, which consists of comprehensive user queries and corresponding responses preferred from four practical domains. Besides, from the perspective of data efficiency, we propose a three-stage customized RM learning scheme, then empirically verify its effectiveness on both general preference datasets and our DSP set. Furthermore, we test multiple training and data strategies on the three learning stages. We find several ways to better preserve the general preferring ability while training the customized RMs, especially general preference enrichment, and customized preference imitation learning.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Addresses a critical gap in personalized reward modeling for LLMs by proposing domain-specific preference datasets and a multi-stage learning framework.",
+    "Introduces practical domain-specific datasets (e.g., religion, politics, culture) that reflect real-world preference diversity, enhancing applicability.",
+    "Proposes data-efficient training strategies that preserve general preference ability while adapting to domain-specific preferences, offering practical guidance for researchers.",
+    "Empirical validation across general and domain-specific datasets strengthens the claim of effectiveness and generalizability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed methodology for data collection, annotation, or domain selection \u2014 potential bias or representativeness issues not addressed.",
+    "No comparative analysis against state-of-the-art methods or baselines, making it hard to assess relative performance gains.",
+    "Abstract does not specify evaluation metrics, baselines, or ablation study results \u2014 critical for reproducibility and impact.",
+    "No discussion of potential ethical implications of personalized preference modeling, despite the topic\u2019s sensitivity."
+  ],
+  "Questions": [
+    "What are the specific domains covered in the DSP dataset, and how were preferences annotated? Are there any demographic or cultural biases in the data?",
+    "How do the proposed training strategies compare against existing methods for personalized reward modeling? What are the key ablation results?",
+    "What metrics are used to evaluate the performance of the customized RMs? Are they aligned with human preference alignment benchmarks?",
+    "Are there any ethical considerations or safeguards in place to prevent misuse of personalized preference data?"
+  ],
+  "Summary": "The paper presents a novel approach to personalized reward modeling for LLMs by introducing domain-specific preference datasets and a three-stage learning framework. While the contributions are timely and address a real-world need, the lack of methodological detail, comparative analysis, and ethical discussion limits its immediate impact and reproducibility. With more rigorous evaluation and ethical framing, this work could be highly significant for the field.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 88.68,
+    "tokens_prompt": 665,
+    "tokens_generated": 477,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel three-stage customized reward model learning scheme tailored for diverse human preferences across domains.",
+    "Collects a domain-specific preference dataset (DSP) from four practical domains, addressing real-world pluralism in human preferences.",
+    "Empirically validates the method on both general and domain-specific datasets, demonstrating data efficiency and preference preservation.",
+    "Proposes practical training strategies to balance general preference retention and domain-specific customization."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., model architecture, training hyperparameters, data preprocessing) that would aid reproducibility.",
+    "No comparative analysis against state-of-the-art methods or baselines in the literature, limiting impact assessment.",
+    "Abstract does not specify evaluation metrics or statistical significance of results, reducing confidence in empirical claims.",
+    "No mention of potential biases or ethical implications in data collection or preference modeling, despite the topic\u2019s sensitivity."
+  ],
+  "Questions": [
+    "Could you provide the exact model architecture, training loss function, and hyperparameters used in each stage of the three-stage learning scheme?",
+    "What are the evaluation metrics used to measure preference preservation and generalization? Are p-values or confidence intervals reported?",
+    "How were the domain-specific preferences collected? Were they explicitly labeled by humans or inferred from user interactions?",
+    "Are there any ablation studies or comparisons with existing methods (e.g., RLHF, PPO, or other preference alignment techniques)?"
+  ],
+  "Summary": "The paper proposes a novel approach to customize reward models for diverse human preferences using a domain-specific preference dataset and a three-stage learning scheme. While the contributions are timely and address a real-world gap, the lack of implementation details, statistical rigor, and comparative analysis limits reproducibility and impact. The paper is well-structured but requires more technical transparency and empirical validation to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.17,
+    "tokens_prompt": 691,
+    "tokens_generated": 463,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a domain-specific preference dataset and a three-stage learning scheme for customized reward models, addressing real-world preference diversity.",
+    "Empirically evaluates the method on both general and domain-specific datasets, demonstrating effectiveness and data efficiency gains.",
+    "Proposes novel strategies like general preference enrichment and imitation learning to preserve general preference ability during customization."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, ablation studies, or comparative baselines to fully establish superiority over existing methods.",
+    "Abstract does not specify the size, structure, or sampling method of the DSP dataset, limiting reproducibility and generalizability.",
+    "No discussion of potential biases or fairness implications in the customized preference learning process."
+  ],
+  "Questions": [
+    "Could you provide more details on the domain-specific datasets (e.g., size, domain examples, data collection methodology)?",
+    "What are the specific metrics used to evaluate the performance of the customized RMs, and how do they compare to baseline models?",
+    "Are there any ethical considerations or safeguards against bias amplification in the customized preference learning process?"
+  ],
+  "Summary": "The paper presents a novel approach to learning customized reward models for diverse human preferences, using a domain-specific dataset and a three-stage learning scheme. While the contributions are conceptually valuable and empirically supported, the paper lacks sufficient detail on methodology, evaluation, and ethical implications, limiting its impact and reproducibility. Overall, it is a promising direction with room for deeper technical and ethical rigor.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 74.73,
+    "tokens_prompt": 670,
+    "tokens_generated": 391,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

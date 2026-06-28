@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Leverages motion vectors from standard video encoders, enabling efficient real-time computer vision on low-end hardware.",
+    "Proposes a provably good clustering algorithm using coresets, which is robust to outliers and supports multiple geometric models.",
+    "Demonstrates empirical results on real-world and synthetic videos using micro-computers, indicating practical applicability."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth; core algorithm details and theoretical guarantees are not elaborated.",
+    "No comparison with state-of-the-art methods in the abstract, making impact unclear.",
+    "Limited discussion of computational complexity or memory usage on target hardware."
+  ],
+  "Questions": [
+    "Could you clarify how the coreset approximation guarantees are derived and what the specific ε value is in your experiments?",
+    "What are the performance metrics (e.g., FPS, accuracy, precision/recall) for tracking and map creation on the target boards?",
+    "Are there any limitations or trade-offs between clustering accuracy and real-time performance?"
+  ],
+  "Summary": "The paper presents a novel approach to real-time computer vision on low-end boards by clustering motion vectors via coreset approximation. While the idea is technically sound and demonstrates practical deployment, the abstract lacks sufficient detail to assess its novelty or impact. The method’s theoretical guarantees and empirical comparisons are not clearly presented, limiting confidence in its contribution. The work is relevant for resource-constrained vision applications but requires more elaboration to be judged as high-impact."
+}

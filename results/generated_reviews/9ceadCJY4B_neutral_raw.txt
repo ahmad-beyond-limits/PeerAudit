@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel evaluation mechanism for assessing LLM judgement consistency under questioning and disturbance, which is timely and relevant.",
+    "Empirically evaluates multiple prominent LLMs across reasoning benchmarks, providing clear insights into their behavioural instability.",
+    "Includes a thorough error analysis and explores prompting strategies to mitigate the observed instability, offering practical guidance.",
+    "Connects LLM behaviour to educational questioning strategies, suggesting broader theoretical relevance."
+  ],
+  "Weaknesses": [
+    "Lack of detailed methodology for the evaluation metrics and prompting strategies, making reproducibility challenging.",
+    "Limited discussion on why this instability occurs — potential lack of deeper model architecture or training data analysis.",
+    "No comparison with other LLMs or baselines in terms of judgement consistency under similar conditions, reducing comparative context.",
+    "Abstract does not mention any ethical considerations, which is expected in ICLR but may be a gap for responsible AI research."
+  ],
+  "Questions": [
+    "Could you provide more details on the design and computation of the evaluation metrics used?",
+    "Are the prompting methods described in sufficient detail to allow replication? If not, what are the key parameters or strategies?",
+    "Is there any analysis of whether the instability is due to model architecture, training data, or prompt design?",
+    "How do the results compare to other LLMs or baselines in terms of judgement consistency under similar conditions?"
+  ],
+  "Summary": "The paper presents a novel and timely investigation into the instability of LLM judgements under questioning, using a structured evaluation framework and prompting interventions. The empirical results are compelling and offer practical insights, though the methodology and reproducibility are somewhat underdeveloped. The work is significant for improving LLM reliability in real-world applications, but requires more detailed reporting and comparative analysis to strengthen its impact."
+}

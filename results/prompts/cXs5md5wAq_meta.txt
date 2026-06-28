@@ -1,0 +1,173 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Modelling Microbial Communities with Graph Neural Networks
+Abstract: Understanding the interactions and interplay of microorganisms is a great challenge with many applications in medical and environmental settings. In this work, we model bacterial communities directly from their genomes using graph neural networks (GNNs). GNNs leverage the inductive bias induced by the set nature of bacteria, enforcing permutation invariance and granting combinatorial generalization. We propose to learn the dynamics implicitly by directly predicting community relative abundance profiles at steady state, thus escaping the need for growth curves. On two real-world datasets, we show for the first time generalization to unseen bacteria and different community structures. 
+To investigate the prediction results more deeply, we created a simulation for flexible data generation and analyze effects of bacteria interaction strength, community size, and training data amount.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel application of GNNs to model microbial communities directly from genomes, leveraging permutation invariance and combinatorial generalization.",
+    "Introduces a method to predict community abundance profiles at steady state without requiring growth curves, which is a significant simplification and practical advantage.",
+    "Demonstrates generalization to unseen bacteria and community structures on real-world datasets, indicating strong inductive bias and applicability.",
+    "Includes a simulation framework to analyze effects of interaction strength, community size, and training data amount \u2014 a valuable tool for understanding model behavior."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or statistical validation in the abstract; specific metrics, baselines, or comparison methods are not mentioned.",
+    "No mention of model architecture, training details, or hyperparameter tuning \u2014 critical for reproducibility and comparison.",
+    "Abstract does not specify whether the GNNs are designed to capture pairwise interactions, community structure, or other biological features \u2014 this is a key assumption.",
+    "No discussion of potential biological plausibility or limitations of the model\u2019s assumptions (e.g., steady-state assumption, genome-only input)."
+  ],
+  "Questions": [
+    "What specific GNN architecture is used? Are there any attention mechanisms, message-passing layers, or graph construction strategies described?",
+    "What are the evaluation metrics used? How are predictions compared to ground truth or biological expectations?",
+    "Are there any known or controlled biological baselines (e.g., known community structures, known abundance profiles) used for comparison?",
+    "How does the model handle noise or uncertainty in the genome data? Is there any sensitivity analysis or robustness evaluation?"
+  ],
+  "Summary": "The paper presents a promising approach to modeling microbial communities using GNNs, with strong theoretical motivation and initial empirical results. The work addresses a significant gap in microbial modeling by avoiding growth curve dependencies and enabling generalization. However, the abstract lacks critical technical and experimental details necessary for reproducibility and comparison. The simulation component is a valuable addition, but the paper should clarify its scope and limitations. Overall, the contribution is significant and timely, warranting a strong recommendation with requests for clarification and expansion in the full paper.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 95.8,
+    "tokens_prompt": 607,
+    "tokens_generated": 533,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel application of GNNs to model microbial communities directly from genomes, avoiding growth curve dependencies.",
+    "Introduces a simulation framework to systematically analyze effects of interaction strength, community size, and training data amount.",
+    "Demonstrates generalization to unseen bacteria and community structures, a key advance in the field."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., GNN architecture, loss function, training protocol) that would aid reproducibility.",
+    "No public code or dataset release is mentioned, reducing reproducibility and accessibility.",
+    "Simulation results are not fully described or visualized, limiting interpretability for the community."
+  ],
+  "Questions": [
+    "Could you provide the exact GNN architecture, hyperparameters, and training details used in the experiments?",
+    "Are the simulation parameters (e.g., interaction strength, community size) reported with their distributions or ranges?",
+    "Is the code or dataset publicly available? If not, why not?"
+  ],
+  "Summary": "The paper presents a promising approach to modeling microbial communities using GNNs, with strong potential for medical and environmental applications. The work demonstrates generalization and includes a simulation for controlled analysis, but lacks sufficient implementation details and reproducibility resources. With more transparency, this could be a high-impact contribution.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 67.97,
+    "tokens_prompt": 633,
+    "tokens_generated": 356,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel application of GNNs to model microbial communities directly from genomes, leveraging permutation invariance and combinatorial generalization.",
+    "Introduces a method to predict community abundance profiles without requiring growth curves, which is a significant simplification in the modeling pipeline.",
+    "Demonstrates generalization to unseen bacteria and community structures on real-world datasets, indicating strong inductive bias and transfer capability.",
+    "Includes a simulation framework to analyze effects of interaction strength, community size, and training data amount, providing deeper insight into model behavior."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or statistical validation for generalization claims, potentially limiting confidence in transfer performance.",
+    "Does not report baseline comparisons with other community modeling methods (e.g., matrix factorization, traditional machine learning models).",
+    "Simulation results are described qualitatively; quantitative analysis or ablation studies are missing to fully assess model sensitivity to parameters.",
+    "No discussion of computational complexity or scalability for large-scale microbial datasets."
+  ],
+  "Questions": [
+    "Could you provide more details on the simulation setup, including how interaction strengths are generated and how community sizes are varied?",
+    "What are the specific metrics used to evaluate generalization performance? Are there statistical tests or confidence intervals reported?",
+    "Are there any comparisons with existing methods for microbial community modeling, especially those that do not rely on growth curves?",
+    "How does the model handle noise or uncertainty in genomic data? Are there any robustness or sensitivity analyses?"
+  ],
+  "Summary": "The paper presents a promising approach to modeling microbial communities using GNNs, leveraging genomic data to predict community abundance profiles without growth curve dependencies. The method demonstrates generalization to unseen bacteria and community structures, and includes a simulation framework for parameter analysis. However, the experimental validation and comparative analysis are limited, and the reproducibility and robustness of the model are not thoroughly addressed. Overall, the work is novel and impactful, but requires more rigorous evaluation to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 89.3,
+    "tokens_prompt": 612,
+    "tokens_generated": 494,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

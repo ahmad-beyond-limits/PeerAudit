@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel and theoretically grounded method (VLAP) to bridge vision and language spaces using optimal transport and linear projection, enabling frozen LLMs to understand visual content.",
+    "Demonstrates strong empirical performance improvements over linear transformation baselines across multiple vision-language tasks.",
+    "Proposes a semantic taxonomy preservation mechanism, enabling visual semantic arithmetic and deeper multimodal alignment.",
+    "Approach is efficient and general-purpose, leveraging existing word embeddings and pretrained vision models without requiring fine-tuning."
+  ],
+  "Weaknesses": [
+    "Lack of detailed experimental analysis on model convergence, training stability, or sensitivity to hyperparameters.",
+    "Limited discussion on computational cost or scalability of the optimal transport formulation in practice.",
+    "No comparative analysis with recent multimodal alignment methods (e.g., CLIP, Flamingo, etc.) to contextualize novelty.",
+    "Abstract does not specify how the assignment problem is solved computationally or whether it is solved via gradient descent or other optimization methods."
+  ],
+  "Questions": [
+    "Could you clarify how the optimal transport problem is formulated and solved? Is it a specific algorithm (e.g., Sinkhorn, Wasserstein) or a general formulation?",
+    "What is the computational complexity of the assignment procedure? How does it scale with the size of the vocabulary or image features?",
+    "Are there any ablation studies or sensitivity analyses to show the necessity of the optimal transport formulation versus simpler linear projections?"
+  ],
+  "Summary": "VLAP presents a compelling and theoretically motivated approach to align vision and language representations via optimal transport and linear projection, enabling frozen LLMs to interpret visual content. The method shows strong empirical results across multiple tasks and introduces a novel semantic taxonomy preservation mechanism. However, the paper lacks detailed technical implementation details and comparative analysis with recent state-of-the-art methods, and the computational feasibility of the approach remains unclear. Overall, the work is significant and well-executed, warranting strong recommendation for ICLR."
+}

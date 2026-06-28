@@ -1,0 +1,26 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel framework (Directional Rank Reduction) that addresses a key limitation in pruning-based backdoor defense by focusing trigger effects via feature space transformation, achieving substantial ASR reduction and ACC improvement over recent baselines.",
+    "Leverages Sarle’s Bimodality Coefficient as a criterion for transformation matrix optimization, adding methodological specificity and theoretical motivation based on feature separability.",
+    "Demonstrates practical utility through empirical results, suggesting real-world applicability of the proposed method."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental setup including model architecture, datasets, pruning thresholds, and hyperparameters, limiting reproducibility and generalizability.",
+    "Theoretical justification for the superiority of the proposed three-step framework (orthogonal transformation, pruning, inverse transformation) is insufficient; no formal analysis or validation of the separability assumption is provided.",
+    "No comparative analysis with non-pruning or non-neuron-level backdoor defense methods, limiting broader impact assessment."
+  ],
+  "Questions": [
+    "Please specify the model architectures, datasets, pruning thresholds, and hyperparameters used in the experiments to enable full reproducibility.",
+    "Provide a theoretical analysis or empirical validation of the separability assumption underlying the optimization of the transformation matrix using Sarle’s Bimodality Coefficient.",
+    "Include ablation studies or sensitivity analyses to evaluate the contribution of each component (orthogonal transformation, pruning, inverse transformation) and compare with other feature transformation or adversarial training methods."
+  ],
+  "Summary": "The paper presents a novel pruning-based backdoor defense framework, Directional Rank Reduction, that improves efficiency and performance by transforming feature space before pruning. The method shows strong empirical results and is theoretically motivated, but lacks sufficient experimental detail, theoretical grounding, and comparative analysis to fully support its claims. The consensus is that the work is promising and impactful, but requires significant clarification and validation to meet ICLR standards for reproducibility and soundness. Acceptance is conditional on addressing these key gaps."
+}

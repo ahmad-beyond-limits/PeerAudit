@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 7,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel temporal parallelization method tailored for GPU acceleration of SNNs, addressing a key bottleneck in current SNN deployment.",
+    "Provides two distinct implementations (CUDA and JAX) enabling flexibility across single and multi-GPU setups.",
+    "Empirical results show substantial acceleration (5x–40x) on A100 GPU using Leaky Integrate-and-Fire model, demonstrating practical impact.",
+    "Publicly available source code enhances reproducibility and adoption potential."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design, including baseline SNN implementations, evaluation metrics, and comparison benchmarks, limiting reproducibility and impact assessment.",
+    "No discussion of memory usage, latency, energy efficiency, or accuracy trade-offs — critical for real-world deployment.",
+    "Abstract does not specify the nature of the temporal parallelization algorithm or its theoretical basis, limiting theoretical contribution clarity.",
+    "No evaluation of scalability across different GPU architectures or multi-GPU setups, limiting generalizability."
+  ],
+  "Questions": [
+    "Could you clarify the specific temporal parallelization technique and how it differs from existing GPU-accelerated SNN methods?",
+    "What are the baseline SNN implementations used for comparison, and how are they evaluated (e.g., training time, inference latency, accuracy)?",
+    "Are there any performance degradation or side effects (e.g., numerical instability, precision loss) observed with the proposed method?",
+    "How does the method scale across different GPU architectures (e.g., V100, A100, H100)?"
+  ],
+  "Summary": "The paper presents a promising temporal parallelization approach for accelerating SNNs on GPUs, with strong empirical results on the A100. While the method shows significant speedups and offers flexible implementations, the abstract lacks sufficient technical detail, comparative benchmarks, and scalability analysis to fully assess its novelty and robustness. The public code availability is a positive step for reproducibility. The work is timely and impactful for SNN research, but requires more rigorous experimental reporting and methodological clarity to meet ICLR standards. A revised submission with detailed methodology, baseline comparisons, and scalability evaluation is strongly encouraged."
+}

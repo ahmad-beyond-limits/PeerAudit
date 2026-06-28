@@ -1,0 +1,168 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Neural Evolutionary Kernel Method: A Knowledge-Based Learning Architechture for Evolutionary PDEs
+Abstract: Numerical solution of partial differential equations (PDEs) plays a vital role in various fields of science and engineering. In recent years, deep neural networks (DNNs) have emerged as a powerful tool for solving PDEs. DNN-based methods exploit the approximation capabilities of neural networks to obtain solutions to PDEs in general domains or high-dimensional spaces. However, many of these methods lack the use of mathematical prior knowledge, and DNN-based methods usually require a large number of sample points and parameters, making them computationally expensive and challenging to train. This paper aims to introduce a novel method named the Neural Evolutionary Kernel Method (NEKM) for solving a class of evolutionary PDEs through DNNs based kernels. By using operator splitting and boundary integral techniques, we propose particular neural network architectures which approximate evolutionary kernels of solutions and preserve structures of time-dependent PDEs. Mathematical prior knowledge are naturally built into these DNNs based kernels through convolutional representation with pre-trained Green functions, leading to serious reduction in the number of parameters in the NEKM and very efficient training processes. Experimental results demonstrate the efficiency and accuracy of the NEKM in solving heat equations and Allen-Cahn equations in complex domains and on manifolds, showcasing its promising potential for applications in data driven scientific computing.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel method (NEKM) that integrates mathematical prior knowledge via pre-trained Green functions into neural network architectures for evolutionary PDEs.",
+    "Proposes a framework that reduces parameter count and computational cost by leveraging convolutional representations and operator splitting techniques.",
+    "Demonstrates efficacy on complex domains and manifolds, suggesting potential for broader scientific computing applications."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: no details on kernel formulation, network architecture, or training procedure are provided.",
+    "No comparison with existing state-of-the-art PDE solvers is mentioned, making it hard to assess relative performance or novelty.",
+    "Claims of 'serious reduction in parameters' and 'very efficient training' are vague without quantitative metrics or ablation studies.",
+    "No mention of convergence analysis, error bounds, or theoretical guarantees for the proposed method."
+  ],
+  "Questions": [
+    "What is the specific form of the evolutionary kernels being approximated? How are they constructed from Green functions?",
+    "Can you provide details on the neural network architecture (e.g., number of layers, activation functions, loss function) and training protocol?",
+    "Are there any experiments comparing NEKM with other DNN-based PDE solvers (e.g., PINN, FNO, etc.)?",
+    "What is the theoretical basis for the claimed reduction in parameters? Is there a mathematical justification for the use of pre-trained Green functions?"
+  ],
+  "Summary": "The paper proposes the Neural Evolutionary Kernel Method (NEKM) as a novel approach to solving evolutionary PDEs using DNNs with embedded mathematical priors via Green functions. While the concept is promising and potentially impactful for data-driven scientific computing, the abstract lacks sufficient technical detail, comparative analysis, and theoretical grounding to assess its novelty or effectiveness. The method\u2019s claims of efficiency and accuracy are not substantiated with experimental or analytical evidence, limiting its immediate credibility for the ICLR community.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 91.28,
+    "tokens_prompt": 727,
+    "tokens_generated": 480,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel method (NEKM) that integrates mathematical prior knowledge via pre-trained Green functions into DNN-based kernels for evolutionary PDEs.",
+    "Demonstrates efficiency and accuracy in solving heat and Allen-Cahn equations on complex domains and manifolds, suggesting practical utility in scientific computing.",
+    "Proposes architectures leveraging operator splitting and boundary integral techniques to preserve PDE structure while reducing parameter count."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details, training protocols, or hyperparameter choices necessary for reproducibility.",
+    "Abstract does not specify experimental settings (e.g., domain size, mesh resolution, training epochs, loss functions) or statistical validation metrics.",
+    "No comparison with established PDE solvers (e.g., FEM, FDM, or other DNN-based methods) to establish relative performance or novelty."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture of the neural networks, including layer sizes, activation functions, and training loss functions?",
+    "What are the specific domains and manifold types used in experiments? Are they synthetic or real-world?",
+    "Are there any statistical tests (e.g., convergence rates, error bounds, confidence intervals) to validate the accuracy claims?"
+  ],
+  "Summary": "The paper presents the Neural Evolutionary Kernel Method (NEKM) as a knowledge-integrated DNN approach for solving evolutionary PDEs, with promising efficiency gains. However, the lack of implementation details, experimental rigor, and comparative benchmarks limits reproducibility and impact. The method\u2019s novelty is evident, but its broader applicability and statistical validation require further clarification.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 81.18,
+    "tokens_prompt": 753,
+    "tokens_generated": 415,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel method (NEKM) that integrates mathematical prior knowledge via pre-trained Green functions into neural network architectures for evolutionary PDEs.",
+    "Proposes operator splitting and boundary integral techniques to preserve PDE structure and reduce parameter count, improving efficiency.",
+    "Demonstrates effectiveness on complex domains and manifolds, suggesting broader applicability in data-driven scientific computing."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the kernel approximation mechanism and how convolutional representations are integrated with DNNs.",
+    "Experimental results are limited to heat and Allen-Cahn equations; broader validation across PDE classes is needed.",
+    "No comparison with state-of-the-art DNN-based PDE solvers to establish relative performance gains."
+  ],
+  "Questions": [
+    "Can you clarify how the convolutional representation with pre-trained Green functions is implemented in the neural network architecture?",
+    "What is the theoretical basis for the reduction in parameters and training efficiency? Are there convergence or stability guarantees?",
+    "Are the experimental results reproducible with the provided code or data? What are the baseline methods used for comparison?"
+  ],
+  "Summary": "The paper presents the Neural Evolutionary Kernel Method (NEKM) as a novel approach to solving evolutionary PDEs using DNNs with embedded mathematical priors via Green functions. While the method shows promise in reducing computational cost and improving training efficiency, the technical depth and experimental rigor are insufficient for strong ICLR acceptance. The paper is conceptually innovative but requires more detailed methodology, comparative analysis, and reproducibility details to meet conference standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 80.43,
+    "tokens_prompt": 732,
+    "tokens_generated": 407,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

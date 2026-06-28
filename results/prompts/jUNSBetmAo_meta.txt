@@ -1,0 +1,174 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Beyond Disentanglement: On the Orthogonality of Learned Representations
+Abstract: Evaluating learned representations independently of designated downstream tasks is pivotal for crafting robust and adaptable algorithms across a diverse array of applications. Among such evaluations, the assessment of disentanglement in a learned representation has emerged as a significant technique. In a disentangled representation, independent data generating factors are encoded in mutually orthogonal subspaces, a characteristic enhancing numerous downstream applications, potentially bolstering interpretability, fairness, and robustness. However, a representation is often deemed well-disentangled if these orthogonal subspaces are one-dimensional and align with the canonical basis of the latent space – a powerful yet frequently challenging or unattainable condition in real-world scenarios – thus narrowing the applicability of disentanglement. Addressing this, we propose a novel evaluation scheme, Importance-Weighted Orthogonality (IWO), to gauge the mutual orthogonality between subspaces encoding the data generating factors, irrespective of their dimensionality or alignment with the canonical basis. For that matter, we introduce a new method, Latent Orthogonal Analysis (LOA), which identifies the subspace encoding each data generating factor and establishes an importance-ranked basis spanning it, thereby forming the foundational bedrock for IWO. Through extensive comparisons of learned representations from synthetic and real-world datasets, we demonstrate that, relative to existing disentanglement metrics, IWO offers a superior assessment of orthogonality and exhibits stronger correlation with downstream task performance across a spectrum of applications.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel evaluation metric (IWO) that assesses orthogonality of learned subspaces without requiring alignment with canonical basis, addressing a key limitation in current disentanglement metrics.",
+    "Introduces Latent Orthogonal Analysis (LOA) as a foundational method for identifying and ranking basis vectors of data generating factor subspaces, which is conceptually novel and potentially broadly applicable.",
+    "Demonstrates strong correlation between IWO scores and downstream task performance across synthetic and real-world datasets, suggesting practical utility beyond theoretical evaluation.",
+    "Addresses a critical gap in the field: the lack of disentanglement metrics that are dimensionally and orientationally agnostic, which is essential for real-world applications."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical details on the algorithmic implementation of LOA or IWO, making it difficult to assess the novelty or feasibility of the methods.",
+    "No mention of computational complexity, scalability, or comparison with state-of-the-art baselines in terms of runtime or memory usage.",
+    "No discussion of potential limitations or assumptions of the method (e.g., whether orthogonality is a sufficient or necessary condition for disentanglement).",
+    "Lack of comparison with other disentanglement metrics (e.g., VAE-based, InfoNCE, or recent disentanglement benchmarks) to establish relative performance."
+  ],
+  "Questions": [
+    "Could you provide a brief technical description of how LOA identifies the subspace for each data generating factor and constructs the importance-ranked basis?",
+    "What is the computational complexity of IWO, and how does it scale with the dimensionality of the latent space?",
+    "How does IWO compare to existing disentanglement metrics in terms of interpretability and theoretical guarantees?",
+    "Are there any known cases where high orthogonality (as measured by IWO) does not translate to good downstream performance, and if so, what might explain this?"
+  ],
+  "Summary": "The paper proposes a novel evaluation framework (IWO) for learned representations that measures orthogonality of subspaces encoding data generating factors, without requiring alignment with the canonical basis. This addresses a critical limitation in current disentanglement metrics and shows strong correlation with downstream performance. While the conceptual contribution is significant and the method is theoretically sound, the abstract lacks technical depth and comparative analysis, raising questions about reproducibility and practical utility. The paper is well-positioned for ICLR, but requires more detailed technical exposition and empirical comparisons to strengthen its impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 113.08,
+    "tokens_prompt": 753,
+    "tokens_generated": 604,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel evaluation metric (IWO) that assesses orthogonality of learned subspaces without requiring alignment with canonical basis, addressing a key limitation in current disentanglement metrics.",
+    "Proposes Latent Orthogonal Analysis (LOA) as a foundational method for identifying and ranking basis vectors of data generating factor subspaces, enabling generalizable orthogonality assessment.",
+    "Demonstrates strong correlation between IWO scores and downstream task performance across synthetic and real-world datasets, suggesting practical utility beyond theoretical disentanglement.",
+    "Addresses a critical gap in the field by evaluating representations based on orthogonality regardless of dimensionality or basis alignment, broadening applicability of disentanglement metrics."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., code, hyperparameters, training protocols) that would be essential for reproducibility and independent verification.",
+    "Does not provide a clear comparison against the most recent or state-of-the-art disentanglement metrics (e.g., VAE-based, InfoNCE, or recent disentanglement benchmarks), limiting the contextual evaluation of IWO\u2019s superiority.",
+    "Abstract does not specify the scope of downstream tasks evaluated \u2014 whether classification, reconstruction, or other \u2014 which limits the interpretability of the 'strong correlation' claim.",
+    "No discussion of computational cost, scalability, or sensitivity to hyperparameters, which are critical for practical adoption."
+  ],
+  "Questions": [
+    "Could you provide the full implementation code, hyperparameters, and training protocols for LOA and IWO to enable full reproducibility?",
+    "Which specific disentanglement metrics were compared against? Please list them and provide a brief description of their evaluation methodology.",
+    "What is the range of downstream tasks evaluated? Are they from standard benchmarks (e.g., MNIST, CIFAR-10, CelebA) or custom tasks? What are the performance metrics used?",
+    "Are there any ablation studies or sensitivity analyses regarding the choice of basis ranking or subspace dimensionality?"
+  ],
+  "Summary": "The paper proposes a novel evaluation framework (IWO) for learned representations based on subspace orthogonality, independent of dimensionality or basis alignment, addressing a key limitation in current disentanglement metrics. The method, built on Latent Orthogonal Analysis (LOA), shows strong correlation with downstream performance across diverse datasets. While the contributions are theoretically sound and conceptually significant, the lack of implementation details and comparative benchmarks limits reproducibility and contextual evaluation. The paper is well-structured and clear, but requires more technical transparency to meet ICLR\u2019s reproducibility standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 117.74,
+    "tokens_prompt": 779,
+    "tokens_generated": 631,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel evaluation metric (IWO) that assesses orthogonality of learned representations without requiring alignment with canonical basis, addressing a key limitation in current disentanglement metrics.",
+    "Proposes Latent Orthogonal Analysis (LOA) as a foundational method to identify subspace encodings of data generating factors, enabling more flexible and realistic evaluation.",
+    "Demonstrates superior performance compared to existing metrics across synthetic and real-world datasets, with strong correlation to downstream task performance.",
+    "Addresses a practical gap in representation learning by evaluating representations independently of downstream tasks, enhancing generalizability and interpretability."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design or statistical validation for IWO\u2019s superiority \u2014 e.g., p-values, confidence intervals, or ablation studies.",
+    "Does not clearly articulate how LOA handles high-dimensional or non-linear subspaces, nor how it ensures uniqueness or stability of the identified bases.",
+    "Limited discussion on computational cost or scalability of IWO/LOA, which may be critical for practical deployment.",
+    "No comparison to other disentanglement metrics (e.g., VAE-based, InfoNCE, or mutual information-based) in terms of theoretical guarantees or theoretical bounds."
+  ],
+  "Questions": [
+    "Could you provide a theoretical justification for why IWO is a better measure of orthogonality than existing metrics, especially in non-canonical or high-dimensional settings?",
+    "What is the computational complexity of LOA and IWO? Are they scalable to large datasets or high-dimensional latent spaces?",
+    "Are there any known limitations or assumptions in LOA that might affect its generalizability across different architectures or data types?"
+  ],
+  "Summary": "The paper proposes a novel evaluation framework (IWO) for learned representations based on orthogonality of subspaces encoding data generating factors, without requiring alignment with canonical basis. This addresses a critical limitation in current disentanglement metrics and shows strong correlation with downstream performance. While the method is theoretically sound and empirically compelling, further theoretical justification, computational analysis, and comparative studies are needed to solidify its impact and reproducibility. Overall, this is a high-quality contribution with significant potential for the field.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 101.7,
+    "tokens_prompt": 758,
+    "tokens_generated": 539,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

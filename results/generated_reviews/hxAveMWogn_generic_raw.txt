@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel two-stage framework that leverages object-level motion averaging to mitigate point-level noise in long-term tracking.",
+    "Demonstrates significant performance gains (up to 25% improvement at 1-pixel error threshold) on the TAP-Vid benchmark.",
+    "Shows practical utility in downstream tasks like depth estimation and frame interpolation, highlighting broader applicability.",
+    "Utilizes SAM for point-prompted segmentation, integrating state-of-the-art segmentation with motion estimation in a principled way."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental analysis: e.g., ablation studies, comparison with other segmentation methods, or sensitivity to object mask quality.",
+    "Does not specify how the 'fine-grained feature generation' stage is implemented or what features are preserved — this is critical for reproducibility.",
+    "No discussion of computational cost or scalability, which is important for real-world deployment.",
+    "Abstract does not mention training details, loss functions, or evaluation metrics beyond the 1-pixel threshold — essential for peer review."
+  ],
+  "Questions": [
+    "Can you provide a detailed breakdown of the 'fine-grained feature generation' stage? What features are preserved, and how are they used to refine point motion?",
+    "What is the impact of object mask inaccuracies (e.g., from SAM) on the final tracking performance? Are there ablation studies or sensitivity analyses?",
+    "How do you handle occlusions or sparse point regions? Is there any analysis of failure modes beyond the 1-pixel threshold?",
+    "Are there any comparisons with recent methods that also use object-level motion priors? What is the relative performance gain over those?"
+  ],
+  "Summary": "InstaTAP presents a compelling approach to improve point-level motion estimation by leveraging object-level motion averaging, which reduces noise and improves tracking accuracy. The method shows strong performance gains on TAP-Vid and extends to downstream tasks, making it both technically novel and practically relevant. However, the lack of detailed implementation, ablation studies, and computational analysis limits its immediate impact and reproducibility. With more experimental rigor, this work could be a strong contender for ICLR."
+}

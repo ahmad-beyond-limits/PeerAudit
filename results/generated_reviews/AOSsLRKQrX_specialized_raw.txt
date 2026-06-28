@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes DisFormer, a novel architecture that learns disentangled object representations for visual dynamics prediction, addressing a gap in prior work.",
+    "Introduces a permutation module to align predicted object masks with ground truth, enabling unsupervised training without explicit supervision.",
+    "Demonstrates strong performance in both standard and zero-shot transfer settings, outperforming existing baselines in pixel prediction and dynamics deciphering.",
+    "Provides analysis showing improved disentanglement compared to prior methods, supporting the claim that disentangled representations aid dynamics prediction."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., hyperparameters, training schedules, dataset splits) that would aid reproducibility.",
+    "Abstract mentions 'iterative refinement' but does not describe the algorithmic procedure or convergence criteria, raising concerns about reproducibility and soundness.",
+    "No comparison to recent state-of-the-art methods in the same setting (e.g., recent transformer-based or contrastive learning approaches).",
+    "No discussion of computational cost or scalability, which is important for practical deployment."
+  ],
+  "Questions": [
+    "Could you provide the exact architecture diagram and hyperparameters for the DisFormer model? Specifically, how are the slots refined iteratively, and what is the loss function used for alignment?",
+    "What is the exact dataset and evaluation protocol used? Are there any ablation studies or comparisons to recent SOTA methods?",
+    "How do you ensure that the permutation module generalizes across different object configurations and does not overfit to specific object types?"
+  ],
+  "Summary": "DisFormer presents a compelling approach to disentangle object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method is novel and well-motivated, though implementation details and comparisons to recent SOTA methods are lacking, limiting reproducibility and broader impact. The paper is clear and significant, but requires more technical detail to be fully evaluated for reproducibility and soundness."
+}

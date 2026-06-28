@@ -1,0 +1,28 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 3,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel domain generalization framework (Load-Domain) tailored for real-world fault detection scenarios where fault patterns are rare or unseen.",
+    "Proposes FSN, a feature shift network that leverages physical domain information (load magnitude) to improve generalization beyond training domains.",
+    "Demonstrates competitive performance on CWRU bearing dataset and shows promise on MNIST, suggesting broader applicability."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: model architecture, training procedure, and feature shift mechanism are not described.",
+    "No comparison with state-of-the-art domain generalization methods in the LD setting, limiting benchmarking value.",
+    "MNIST results are superficial; lack of detailed analysis or ablation studies to validate the proposed mechanism.",
+    "No discussion of computational cost, scalability, or limitations of the feature shift approach."
+  ],
+  "Questions": [
+    "What is the specific architecture of FSN? How does the feature shift operation work mathematically?",
+    "How are the 'adjacent source domains' defined? Is this based on load magnitude or other criteria?",
+    "What is the evaluation metric used for comparison? Are there any ablation studies or sensitivity analyses?",
+    "Are there any limitations or assumptions in the load-domain division that might affect generalizability?"
+  ],
+  "Summary": "The paper proposes FSN, a feature shift network for Load-Domain domain generalization, targeting rare fault detection in real-world scenarios. While the concept is novel and grounded in physical domain information (load magnitude), the abstract lacks technical detail and comparative benchmarks. The results on CWRU and MNIST are promising but insufficiently analyzed. With more technical depth and rigorous evaluation, this work could be highly impactful. Recommended for review with revisions."
+}

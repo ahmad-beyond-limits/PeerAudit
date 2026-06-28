@@ -1,0 +1,169 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Controlled Text Generation via Language Model Arithmetic
+Abstract: As Large Language Models (LLMs) are deployed more widely, customization with respect to vocabulary, style, and character becomes more important. In this work, we introduce model arithmetic, a novel inference framework for composing and biasing LLMs without the need for model (re)training or highly specific datasets. In addition, the framework allows for more precise control of generated text than direct prompting and prior controlled text generation (CTG) techniques. Using model arithmetic, we can express prior CTG techniques as simple formulas and naturally extend them to new and more effective formulations. Further, we show that speculative sampling, a technique for efficient LLM sampling, extends to our setting. This enables highly efficient text generation with multiple composed models with only marginal overhead over a single model. Our empirical evaluation demonstrates that model arithmetic allows fine-grained control of generated text while outperforming state-of-the-art on the task of toxicity reduction. We release an open source easy-to-use implementation of our framework at https://github.com/eth-sri/language-model-arithmetic.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel inference framework (model arithmetic) that enables fine-grained control over LLM output without retraining or specialized datasets.",
+    "Demonstrates practical efficiency gains via speculative sampling and marginal overhead for multi-model composition.",
+    "Empirically outperforms state-of-the-art on toxicity reduction, a critical real-world application.",
+    "Open-source implementation available, facilitating community adoption and further research."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth: no equations, architecture diagrams, or experimental setup details.",
+    "No comparison to recent baselines beyond toxicity reduction; broader evaluation is missing.",
+    "Potential for misuse or unintended bias amplification is not addressed, despite the focus on toxicity reduction.",
+    "Lack of discussion on computational cost beyond 'marginal overhead' \u2014 is this true across all models and hardware?"
+  ],
+  "Questions": [
+    "Could you provide a brief technical overview of how model arithmetic operates \u2014 e.g., what are the core mathematical operations used to compose or bias models?",
+    "What are the specific metrics used for toxicity reduction, and how do they compare to existing benchmarks?",
+    "Are there any known limitations or trade-offs in terms of model size, latency, or accuracy when using model arithmetic?"
+  ],
+  "Summary": "The paper presents a compelling and novel approach to controlling LLM output through mathematical composition, offering significant practical advantages over existing methods. While the abstract is clear and the results are promising, the technical depth and experimental rigor are underdeveloped, and ethical implications are not addressed. With more detail and broader evaluation, this work could be highly impactful.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.35,
+    "tokens_prompt": 662,
+    "tokens_generated": 412,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel inference framework (model arithmetic) for fine-grained text control without retraining or specialized datasets.",
+    "Demonstrates superior performance over state-of-the-art on toxicity reduction, a critical real-world application.",
+    "Extends speculative sampling to the framework, enabling efficient multi-model composition with minimal overhead.",
+    "Open-source implementation available, facilitating community adoption and further research."
+  ],
+  "Weaknesses": [
+    "Lacks detailed experimental design and statistical validation in the abstract; full methodology and results are not provided here.",
+    "No discussion of potential biases or side effects of model arithmetic in controlled generation.",
+    "Limited comparison to recent baselines in the abstract; empirical results are not included in this summary."
+  ],
+  "Questions": [
+    "Could you provide details on the experimental setup, including model sizes, evaluation metrics, and statistical significance of results?",
+    "How does model arithmetic compare to recent methods like LoRA, prompt engineering, or other control techniques in terms of computational cost and accuracy?",
+    "Are there any ethical or safety considerations addressed in the full paper? The abstract does not mention them."
+  ],
+  "Summary": "The paper presents a novel inference framework for controlled text generation via language model arithmetic, enabling fine-grained manipulation without retraining. It shows strong performance on toxicity reduction and integrates speculative sampling for efficiency. While the framework is promising and well-documented, the abstract lacks sufficient experimental detail and ethical discussion, and reproducibility is not fully assured without the full paper. Overall, this is a high-impact contribution with strong potential for real-world deployment.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 78.51,
+    "tokens_prompt": 688,
+    "tokens_generated": 406,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces a novel inference framework (model arithmetic) for fine-grained text control without retraining or specialized datasets.",
+    "Demonstrates superior performance over state-of-the-art on toxicity reduction, a critical real-world application.",
+    "Extends speculative sampling to the framework, enabling efficient multi-model composition with minimal overhead.",
+    "Open-source implementation available, facilitating community adoption and further research."
+  ],
+  "Weaknesses": [
+    "Abstract lacks technical depth; details of the arithmetic framework and its mathematical formulation are not elaborated.",
+    "Limited discussion on potential limitations or trade-offs (e.g., computational cost, model size, or accuracy under complex constraints).",
+    "No comparative analysis against other control methods beyond toxicity reduction, which may limit generalizability."
+  ],
+  "Questions": [
+    "Could you clarify how the arithmetic operations are defined and how they map to LLM inference steps?",
+    "What is the computational overhead of applying model arithmetic compared to direct prompting or existing CTG methods?"
+  ],
+  "Summary": "The paper presents a novel inference framework for controlled text generation via language model arithmetic, enabling fine-grained control without retraining. It demonstrates strong performance on toxicity reduction and integrates efficiently with speculative sampling. While the framework is technically promising and open-sourced, the abstract lacks sufficient technical detail and the paper does not fully explore broader applicability or trade-offs. Overall, it is a significant contribution with high potential for impact.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 71.87,
+    "tokens_prompt": 667,
+    "tokens_generated": 374,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

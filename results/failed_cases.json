@@ -1,0 +1,377 @@
+[
+  {
+    "paper_id": "kIZcruKmBg",
+    "title": "Physics-informed neural networks for transformed geometries and manifolds",
+    "abstract": "Physics-informed neural networks (PINNs) effectively embed physical principles into machine learning, but often struggle with complex or alternating geometries.\nWe propose a novel method for integrating geometric transformations within PINNs to robustly accommodate geometric variations. Our method incorporates a diffeomorphism as a mapping of a reference domain and adapts the derivative computation of the physics-informed loss function. This generalizes the applicability of PINNs not only to smoothly deformed domains, but also to lower-dimensional manifolds and allows for direct shape optimization while training the network.\nWe demonstrate the effectivity of our approach on several problems: (i) Eikonal equation on Archimedean spiral, (ii) Poisson problem on surface manifold, (iii) Incompressible Stokes flow in deformed tube, and (iv) Shape optimization with Laplace operator.\nThrough these examples, we demonstrate the enhanced flexibility over traditional PINNs, especially under geometric variations. The proposed framework presents an outlook for training deep neural operators over parametrized geometries, paving the way for advanced modeling with PDEs on complex geometries in science and engineering.",
+    "human_ratings": [
+      1,
+      3,
+      6,
+      3
+    ],
+    "human_mean_rating": 3.25,
+    "llm_meta_rating": 8,
+    "rating_difference": 4.75,
+    "llm_reviews": {
+      "generic": "The paper presents a promising extension of PINNs to handle geometric transformations and manifolds, with strong potential for applications in scientific computing. While the conceptual contribution is novel and well-motivated, the technical details and comparative evaluation are insufficient to fully assess its impact or robustness. With more experimental validation and clearer implementation details, this work could be a strong contender for ICLR.",
+      "specialized": "The paper introduces a promising framework for extending PINNs to handle geometric transformations and manifolds, with demonstrated applicability across multiple physical problems. While the method shows strong potential, the lack of implementation details and comparative analysis limits immediate reproducibility and impact assessment. The work is significant for advancing PDE modeling in complex domains, but requires more technical transparency to be fully evaluated.",
+      "meta": "The paper presents a promising extension of PINNs to handle geometric transformations and manifolds, with strong potential for applications in complex PDE modeling. While the method is conceptually novel and well-motivated, the technical details and comparative analysis are insufficient to fully assess its impact or reproducibility. The work is significant and timely, but requires more rigorous experimental validation and clarity in implementation to be fully evaluated for ICLR acceptance."
+    }
+  },
+  {
+    "paper_id": "p4B7rl1UFA",
+    "title": "AdaLomo: Low-memory Optimization with Adaptive Learning Rate",
+    "abstract": "Large language models have achieved remarkable success, but their extensive parameter size necessitates substantial memory for training, thereby setting a high threshold. While the recently proposed low-memory optimization (LOMO) reduces memory footprint, its optimization technique, akin to stochastic gradient descent, is sensitive to hyper-parameters and exhibits suboptimal convergence, failing to match the performance of the prevailing optimizer for large language models, AdamW. Through empirical analysis of the Adam optimizer, we found that, compared to momentum, the adaptive learning rate is more critical for bridging the gap. Building on this insight, we introduce the low-memory optimization with adaptive learning rate (AdaLomo), which offers an adaptive learning rate for each parameter. To maintain memory efficiency, we employ non-negative matrix factorization for the second-order moment estimation in the optimizer state. Additionally, we suggest the use of a grouped update normalization to stabilize convergence. Our experiments with instruction-tuning and further pre-training demonstrate that AdaLomo achieves results on par with AdamW, while significantly reducing memory requirements, thereby lowering the hardware barrier to training large language models.",
+    "human_ratings": [
+      6,
+      1,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.25,
+    "llm_meta_rating": 8,
+    "rating_difference": 4.75,
+    "llm_reviews": {
+      "generic": "AdaLomo presents a promising approach to reduce memory usage in training large language models while maintaining performance comparable to AdamW. The paper identifies a key insight — adaptive learning rates are more critical than momentum — and builds upon it with novel techniques. However, the technical depth and empirical comparisons are limited, and more detail is needed to assess its practical viability and scalability. Overall, it is a strong contribution with high potential impact, but requires more rigorous evaluation and explanation to meet ICLR standards.",
+      "specialized": "AdaLomo presents a promising approach to reduce memory overhead in large language model training by leveraging adaptive learning rates and non-negative matrix factorization for second-order moment estimation. The method achieves performance comparable to AdamW while significantly lowering memory requirements, making it a valuable contribution to the field. However, the paper lacks sufficient implementation details, statistical rigor, and comparative analysis to fully establish its reproducibility and superiority over existing methods. With more transparency and empirical validation, this work could be a strong contender for ICLR.",
+      "meta": "AdaLomo presents a promising approach to reduce memory overhead in large language model training while maintaining performance comparable to AdamW. The method leverages adaptive learning rates and non-negative matrix factorization for efficient second-order moment estimation. While the core idea is well-motivated and empirically supported, further theoretical grounding, comparative analysis with existing low-memory optimizers, and detailed implementation details are required to strengthen the contribution. The paper is clear and significant, but lacks depth in experimental rigor and computational cost analysis. With these additions, it could be a strong contender for ICLR."
+    }
+  },
+  {
+    "paper_id": "3wL1tj3kqE",
+    "title": "Fair Domain Generalization with Arbitrary Sensitive Attributes",
+    "abstract": "We consider the problem of fairness transfer in domain generalization. Traditional domain generalization methods are designed to generalize a model to unseen domains. Recent work has extended this capability to incorporate fairness as an additional requirement. However, it is only applicable to a single, unchanging sensitive attribute across all domains. As a naive approach to extend it to a multi-attribute context, we can train a model for each subset of the potential set of sensitive attributes. However, this results in $2^n$ models for $n$ attributes. We propose a novel approach that allows any combination of sensitive attributes in the target domain. We learn two representations, a domain invariant representation to generalize the model's performance, and a selective domain invariant representation to transfer the model's fairness to unseen domains. As each domain can have a different set of sensitive attributes, we transfer the fairness by learning a selective domain invariant representation which enforces similar representations among only those domains that have similar sensitive attributes. We demonstrate that our method decreases the current requirement of $2^n$ models to $1$ to accomplish this task. Moreover, our method outperforms the state-of-the-art on unseen target domains across multiple experimental settings.",
+    "human_ratings": [
+      1,
+      6,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.25,
+    "llm_meta_rating": 8,
+    "rating_difference": 4.75,
+    "llm_reviews": {
+      "generic": "The paper presents a novel and promising approach to fairness transfer in domain generalization that addresses the scalability issue of handling arbitrary sensitive attributes. The method reduces the number of models required from 2^n to 1, which is a significant contribution. However, the technical details are insufficient for full evaluation, and the paper lacks discussion on ethics, scalability, or reproducibility. Overall, the work is impactful and well-positioned for ICLR, but requires more detail and rigor to be fully convincing.",
+      "specialized": "The paper presents a novel approach to fair domain generalization with arbitrary sensitive attributes, reducing the $2^n$ model burden to a single model. The method introduces two representations to enable fairness transfer across domains with varying sensitive attributes, and shows strong performance. However, the lack of implementation details and ablation studies limits reproducibility and comparative analysis. The work is significant and well-motivated, but requires more experimental rigor and transparency to be fully convincing for ICLR.",
+      "meta": "The paper presents a novel and impactful approach to fair domain generalization with arbitrary sensitive attributes, overcoming the 2^n model explosion problem and demonstrating strong empirical performance. However, the lack of detailed implementation, theoretical grounding, and comparative analysis limits its reproducibility and broader validation. The work is timely and significant, but requires substantial expansion in technical detail and experimental rigor to meet ICLR standards. The consensus is to accept with strong conditions for revision."
+    }
+  },
+  {
+    "paper_id": "7Rf2j94H1x",
+    "title": "Episode Transformer: Model-based Episodic Reinforcement Learning",
+    "abstract": "Episodic Reinforcement Learning (ERL) with movement primitives (MPs) has recently achieved significant success, especially in sparse and non-Markovian reward scenarios. By reasoning directly at the trajectory level via MPs, ERL results in smoother, energy-efficient policies and improved exploration capabilities for many real-world tasks. However, these black-box optimization approaches have very poor data-efficiency making them impractical for real-world applications. To mitigate this drawback, we propose Episode Transformer, a model-based ERL algorithm. Here, we learn a transformer-based episodic world model. To perform control we train a policy, with trust region constraints, purely in the world model's imagination. We compare our approach to state-of-the-art step-based and episodic RL methods on a variety of challenging robotic tasks under dense, sparse, and non-Markovian reward settings. The results show that the Episode Transformer is able to learn high-quality policies that retain all the benefits of previous deep ERL methods while requiring up to 5x fewer environment samples.",
+    "human_ratings": [
+      3,
+      3,
+      5,
+      3
+    ],
+    "human_mean_rating": 3.5,
+    "llm_meta_rating": 8,
+    "rating_difference": 4.5,
+    "llm_reviews": {
+      "generic": "Episode Transformer presents a compelling approach to model-based episodic RL that significantly improves data efficiency without sacrificing performance. The method leverages trajectory-level reasoning via a transformer world model and trust region policy optimization, showing strong results on challenging robotic tasks. However, the paper lacks sufficient experimental detail and comparative analysis to fully establish its novelty and robustness. With more clarity on implementation and ablation studies, this work could be a strong contender for ICLR.",
+      "specialized": "The paper introduces Episode Transformer, a model-based episodic RL method that achieves significant sample efficiency gains while preserving the advantages of trajectory-level reasoning. The method shows strong empirical performance across challenging robotic tasks. However, the lack of detailed implementation and hyperparameter reporting limits reproducibility and comparative analysis. The work is highly significant for the field, but requires more transparency to be fully evaluated and adopted.",
+      "meta": "The paper introduces Episode Transformer, a model-based episodic RL method that achieves significant sample efficiency gains while preserving the advantages of trajectory-level reasoning. The method shows strong empirical performance across challenging robotic tasks. However, the lack of detailed implementation, hyperparameter reporting, and comparative analysis limits reproducibility and the ability to fully evaluate its novelty and robustness. With additional transparency and experimental detail, this work could be a strong contender for ICLR."
+    }
+  },
+  {
+    "paper_id": "AOSsLRKQrX",
+    "title": "DisFormer: Disentangled Object Representations for Learning Visual Dynamics Via Transformers",
+    "abstract": "We focus on the task of visual dynamics prediction. Recent work has shown that object-centric representations can greatly help improve the accuracy of learning such dynamics in an unsupervised way. Building on top of this work, we ask the question: would it help to learn disentangled object representations, possibly separating the attributes which contribute to the motion dynamics vs which don’t? Though there is some prior work which aims to achieve this, we argue in this paper either it is limiting in their setting, or does not use the learned representation explicitly for predicting visual dynamics, making them sub-optimal. In response, we propose DisFormer, an approach for learning disentangled object representation and use them for predicting visual dynamics. Our architecture extends the notion of slots Locatello et al. (2020) to taking attention over individual objectrepresentations: each slot learns the representation for a block by attending over different parts of an object, and each block is expressed as a linear combination\nover a small set of learned concepts. We perform an iterative refinement over\nthese slots to extract a disentangled representation, which is then fed to a trans-\nformer architecture to predict the next set of latent object representations. Since\nour loss is unsupervised, we need to align the output object masks with those ex-\ntracted from the ground truth image, and we design a novel permutation module\nto achieve this alignment by learning a canonical ordering. We perform a series\nof experiments demonstrating that our learned representations help predict future\ndynamics in the standard setting, where we test on the same environment as train-\ning, and in the setting of transfer, where certain object combinations are never\nseen before. Our method outperforms existing baselines in terms of\npixel prediction and deciphering the dynamics, especially in the zero-shot transfer\nsetting where existing approaches fail miserably. Further analysis reveals that our\nlearned representations indeed help with significantly better disentanglement of\nobjects compared to existing techniques.",
+    "human_ratings": [
+      3,
+      3,
+      5,
+      3
+    ],
+    "human_mean_rating": 3.5,
+    "llm_meta_rating": 8,
+    "rating_difference": 4.5,
+    "llm_reviews": {
+      "generic": "DisFormer presents a compelling approach to learning disentangled object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method is novel, well-motivated, and addresses a clear gap in the literature. However, the technical details are somewhat sparse, and more comparative analysis with recent methods and ablation studies would strengthen the contribution. The paper is well-written and impactful, warranting a strong recommendation for acceptance with minor revisions.",
+      "specialized": "DisFormer presents a compelling approach to disentangle object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method is novel and well-motivated, though implementation details and comparisons to recent SOTA methods are lacking, limiting reproducibility and broader impact. The paper is clear and significant, but requires more technical detail to be fully evaluated for reproducibility and soundness.",
+      "meta": "DisFormer presents a compelling and novel approach to learning disentangled object representations for visual dynamics prediction, with strong empirical results in both standard and zero-shot transfer settings. The method addresses a clear gap in the literature and outperforms existing baselines, particularly in transfer scenarios. However, the paper lacks sufficient technical detail to support reproducibility and broader impact, including missing ablation studies, quantitative disentanglement metrics, and comparisons to recent SOTA methods. The core contribution is significant and well-motivated, but requires substantial revision to meet the conference’s standards for clarity, reproducibility, and technical completeness. A strong recommendation for acceptance with major revisions."
+    }
+  },
+  {
+    "paper_id": "hxAveMWogn",
+    "title": "InstaTAP: Instance Motion Estimation for Tracking Any Point",
+    "abstract": "This paper tackles a challenge in learning the long-term point trajectories in videos, like the Tracking Any Point (TAP) task. Fundamentally, the estimation of point-level motions is hindered by the significant uncertainty inherent in comprehensive comparisons across the entire video frame. While existing models attempt to mitigate this issue by considering a regularized comparison space (e.g., the cost volumes), point-level motion remains highly noisy, often leading to failures on individual points. To tackle the issue, our key idea is to jointly track multiple points within a given semantic object: since points in an object tend to move together on average, individual noise trajectories can be effectively marginalized, subsequently obtaining fine-grained motion information. Specifically, we predict the object mask using point-prompted segmentation provided by Segment Anything Models (SAM) and enhance the performance of existing models through a systematic two-stage procedure: (a) estimating the average motion of points within the object mask (predicted by SAM) as the initial estimate, and (b) refining this estimate to achieve point-level tracking. In stage (b), we actively generate fine-grained features around the initial estimate, preserving high-frequency details for precise tracking. Consequently, our method not only overcomes the failure modes seen in existing state-of-the-art methods but also demonstrates superior precision in tracking results. For example, on the recent TAP-Vid benchmark, our method advances the state-of-the-art performance, achieving up to a 25% improvement in accuracy at the 1-pixel error threshold. Furthermore, we showcase the advantages of our method in two downstream tasks: video depth estimation and video frame interpolation, exploiting the point-wise correspondence in each task.",
+    "human_ratings": [
+      3,
+      5,
+      3
+    ],
+    "human_mean_rating": 3.6666666666666665,
+    "llm_meta_rating": 8,
+    "rating_difference": 4.333333333333334,
+    "llm_reviews": {
+      "generic": "InstaTAP presents a compelling approach to improve point-level motion estimation by leveraging object-level motion averaging, which reduces noise and improves tracking accuracy. The method shows strong performance gains on TAP-Vid and extends to downstream tasks, making it both technically novel and practically relevant. However, the lack of detailed implementation, ablation studies, and computational analysis limits its immediate impact and reproducibility. With more experimental rigor, this work could be a strong contender for ICLR.",
+      "specialized": "InstaTAP presents a compelling approach to improve point-level motion estimation by leveraging object-level motion averaging, achieving significant performance gains on the TAP-Vid benchmark. The method is well-conceived and demonstrates strong potential for downstream applications. However, the lack of detailed implementation and ablation studies limits reproducibility and comparative rigor. With more technical details and validation, this work could be a strong contender for ICLR.",
+      "meta": "InstaTAP presents a technically novel and impactful approach to improving point-level motion estimation by leveraging object-level motion averaging, achieving significant performance gains on the TAP-Vid benchmark and demonstrating utility in downstream tasks. While the core idea is sound and well-motivated, the paper lacks critical experimental rigor, implementation details, and comparative analysis needed for full reproducibility and validation. With targeted additions to clarify methodology, provide ablation studies, and address computational and failure-mode concerns, this work could be a strong contender for ICLR."
+    }
+  },
+  {
+    "paper_id": "rGvDRT4Z60",
+    "title": "FairPATE: Exposing the Pareto Frontier of Fairness, Privacy, Accuracy, and Coverage",
+    "abstract": "Deploying machine learning (ML) models often requires both fairness and privacy guarantees. In this work, we study the challenges of integrating group fairness interventions into the Private Aggregation of Teacher Ensemble (PATE) framework. We show that in the joint fairness-privacy setting, the placement of the fairness intervention before, or after PATE’s noisy aggregation mechanism (which ensures its differential privacy guarantees) leads to excessive fairness violations, or inefficient privacy budgeting, respectively. With this in mind, we present FairPATE which adds a rejection mechanism due to fairness violations. Through careful adjustment of PATE’s privacy accounting, we match the DP-SGD-based state-of-the-art privacy-fairness-accuracy trade-offs (Lowy et al., 2023) in demographic parity, and improve on them for equality of odds with 2% lower disparity at similar accuracy levels and privacy budgets. We also evaluate FairPATE in the setting where exact fairness guarantees need to be enforced by refusing to provide algorithmic decisions at inference-time (for instance, in a human-in-the-loop setting) thus trading off fairness with coverage. Based on our FairPATE, we provide, for the first time, empirical Pareto frontiers for fairness, privacy, accuracy, and coverage on a range of privacy and fairness benchmark datasets.",
+    "human_ratings": [
+      5,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.6666666666666665,
+    "llm_meta_rating": 8,
+    "rating_difference": 4.333333333333334,
+    "llm_reviews": {
+      "generic": "FairPATE presents a significant advancement in the integration of fairness and privacy in PATE-based frameworks, offering empirically validated trade-offs across multiple dimensions. The work is technically sound, well-motivated, and provides novel empirical insights. However, more detail on implementation, scalability, and visualization of the Pareto frontiers is needed to fully support reproducibility and practical deployment. The ethics statement is present and relevant, acknowledging the trade-offs in coverage and fairness enforcement.",
+      "specialized": "FairPATE presents a significant contribution to the field by offering a principled, empirically validated approach to balancing fairness, privacy, accuracy, and coverage. The paper demonstrates strong results and provides novel empirical frontiers, but lacks sufficient implementation transparency and comparative analysis to fully support reproducibility and broader adoption. The ethics statement is present and of high quality, indicating awareness of societal implications. With minor clarifications, this work could be a strong contender for ICLR.",
+      "meta": "FairPATE presents a significant contribution to the field by offering a principled, empirically validated approach to balancing fairness, privacy, accuracy, and coverage. The paper demonstrates strong results and provides novel empirical frontiers, but lacks sufficient implementation transparency and comparative analysis to fully support reproducibility and broader adoption. The ethics statement is present and of high quality, indicating awareness of societal implications. With minor clarifications, this work could be a strong contender for ICLR."
+    }
+  },
+  {
+    "paper_id": "rEQ8OiBxbZ",
+    "title": "3D Molecular Pretraining via Localized Geometric Generation",
+    "abstract": "Self-supervised learning on 3D molecular structures has gained prominence in AI-driven drug discovery due to the high cost of annotating biochemical data. \nHowever, few have studied the selection of proper modeling semantic units within 3D molecular data, which is critical for an expressive pre-trained model as recognized in natural language processing and computer vision.\nIn this study, we introduce \\textbf{L}ocalized G\\textbf{e}ometric \\textbf{G}enerati\\textbf{o}n (LEGO), a novel approach that treats tetrahedrons within 3D molecular structures as fundamental building blocks , leveraging their simplicity in three-dimension and their prevalence in molecular structural patterns such as carbon skeletons and functional groups.\nInspired by masked language/image modeling, LEGO perturbs a portion of tetrahedrons and learns to reconstruct them in pretraining.\nThe reconstruction of the noised local structures can be divided into a two-step process, namely spatial orientation prediction and internal arrangement generation.\nFirst, we predict the global orientation of the noised local structure within the whole molecule, equipping the model with positional information for these foundational components.\nThen, we geometrically reconstruct the internal arrangements of the noised local structures revealing their functional semantics.\nTo address the atom-bond inconsistency problem in previous denoising methods and utilize the prior of chemical bonds, we propose to model the graph as a set of nodes and edges and explicitly generate the edges during pre-training.\nIn this way, LEGO exploits the advantages of encoding structural geometry features as well as leveraging the expressiveness of self-supervised learning.\nExtensive experiments on molecular quantum and biochemical property prediction tasks demonstrate the effectiveness of our approach.",
+    "human_ratings": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.0,
+    "llm_meta_rating": 7,
+    "rating_difference": 4.0,
+    "llm_reviews": {
+      "generic": "The paper presents LEGO, a novel self-supervised pretraining method for 3D molecular structures based on tetrahedron-based geometric generation. It addresses key challenges in molecular representation by explicitly modeling edges and using a two-step reconstruction process. The approach shows promise for improving molecular property prediction, but lacks technical depth, comparative analysis, and scalability discussion. With more detail on implementation and evaluation, it could be a strong contender for ICLR.",
+      "specialized": "LEGO presents a promising approach to 3D molecular pretraining via localized geometric generation, leveraging tetrahedrons as semantic units. While the method shows conceptual novelty and potential for improving molecular representation, the lack of implementation details, dataset specifics, and comparative benchmarks limits its immediate reproducibility and impact assessment. The paper is clear and well-structured but requires more technical depth to meet ICLR standards for reproducibility and scientific rigor.",
+      "meta": "The paper presents LEGO, a promising novel approach to 3D molecular pretraining via localized geometric generation, with strong conceptual novelty and alignment with recent advances in self-supervised learning. However, the lack of technical depth, comparative benchmarks, and reproducibility details significantly limits its immediate scientific impact and evaluation. The method addresses important challenges in molecular representation but requires substantial expansion in implementation, experimental validation, and comparative analysis to meet ICLR standards. With targeted revisions, this work has high potential for acceptance."
+    }
+  },
+  {
+    "paper_id": "SMZnJtkNX5",
+    "title": "Temporal Parallelization for GPU Acceleration of Spiking Neural Networks",
+    "abstract": "Inspired by neurobiological structures, Spiking Neural Networks (SNNs) are heralded as a significant advancement in deep learning, given their potential for superior computational efficiency. However, this potential often remains untapped on contemporary hardware platforms. Specifically, when deployed on standard GPUs, SNNs tend to require extended computation times, placing them at a disadvantage compared to traditional Artificial Neural Networks (ANNs). Such inefficiencies have somehow diminished enthusiasm for SNN research and presented the tangible challenge to achieving scalability. To address such a challenge, this study introduces a temporal parallelization method specifically tailored for accelerating the propagation dynamics of SNNs on GPUs. Furthermore, we furnish two distinct implementations\\footnote{The source code will be made publicly available.} based on the CUDA and JAX frameworks respectively, ensuring adaptability across both single and multi-GPU setups. When benchmarked against several established SNN implementations, the empirical analysis confirmed the efficacy of our proposed method. Notably, with the Leaky Integrate-and-Fire model as a test case, the CUDA-based implementation achieved $5\\times$ to $40\\times$ acceleration on the A100 GPU.",
+    "human_ratings": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.0,
+    "llm_meta_rating": 7,
+    "rating_difference": 4.0,
+    "llm_reviews": {
+      "generic": "The paper presents a promising approach to accelerate Spiking Neural Networks on GPUs via temporal parallelization, with strong empirical results on the A100. While the method shows significant speedup potential, the abstract lacks sufficient technical detail and comparative benchmarks to fully assess its novelty and robustness. The work is timely and impactful for SNN research, but requires more rigorous experimental reporting and methodological clarity for ICLR acceptance.",
+      "specialized": "The paper presents a promising temporal parallelization approach for accelerating SNNs on GPUs, with strong empirical results on the A100. While the method shows significant speedups, the lack of experimental detail, scalability analysis, and comparative benchmarks limits its impact. The public code availability is a positive step for reproducibility. Overall, the work is technically sound and timely, but requires more rigorous experimental reporting to meet ICLR standards.",
+      "meta": "The paper presents a promising temporal parallelization approach for accelerating SNNs on GPUs, with strong empirical results on the A100. While the method shows significant speedups and offers flexible implementations, the abstract lacks sufficient technical detail, comparative benchmarks, and scalability analysis to fully assess its novelty and robustness. The public code availability is a positive step for reproducibility. The work is timely and impactful for SNN research, but requires more rigorous experimental reporting and methodological clarity to meet ICLR standards. A revised submission with detailed methodology, baseline comparisons, and scalability evaluation is strongly encouraged."
+    }
+  },
+  {
+    "paper_id": "1FWDEIGm33",
+    "title": "Large Language Models as superpositions of cultural perspectives",
+    "abstract": "Large language models (LLMs) are sometimes viewed as if they were individuals, with given values, personality, knowledge and abilities. We argue that this ”LLM as an individual” metaphor misrepresents their nature. As opposed to humans, they exhibit highly context-dependent values and personality traits. We propose a new metaphor, ”LLM as a superposition of perspectives” : LLMs simulate a multiplicity of behaviors, e.g. expressing values, which can be triggered by a given context. As a case study, we conduct experiments on how values vary as a function of context using psychology questionnaires. Crucially, we demonstrate that changes in the context that are unrelated to the topic of questionnaires - varying articles, simulated conversations on other topics, and textual formats - all result in significant unwanted, hard-to-predict changes in the expressed values. We refer to this as the unexpected perspective shift effect. We discuss how this questions the interpretations of studies using psychology questionnaires (and more generally benchmarks) to draw general conclusions about LLMs’ values, knowledge and abilities. Indeed, expressing some values on a questionnaire says little about which values a model would express in other contexts. Instead, models should be studied in terms of how the expressed values change over contexts in both expected and unexpected ways. Following this insight, we introduce the concept of perspective controllability - a model’s affordance to adopt various perspectives. We conduct a systematic comparison of the controllability of 16 different models over three questionnaires (PVQ, VSM, IPIP) and different methods for inducing perspectives. We conclude by examining the broader implications of our work and outline a variety of associated scientific questions.",
+    "human_ratings": [
+      5,
+      3,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.5,
+    "llm_meta_rating": 7,
+    "rating_difference": 3.5,
+    "llm_reviews": {
+      "generic": "The paper offers a thoughtful critique of anthropomorphizing LLMs and proposes a new conceptual framework — 'LLM as superposition of perspectives' — supported by empirical evidence of context-dependent value shifts. While the conceptual contribution is valuable and timely, the abstract lacks sufficient methodological detail to assess reproducibility or statistical rigor. The paper’s significance lies in challenging established benchmarks, but its current state does not fully justify a strong recommendation without more experimental transparency and analysis.",
+      "specialized": "The paper presents a compelling conceptual shift in how LLMs should be understood — as superpositions of perspectives rather than individuals — and provides empirical evidence through controlled experiments. While the core insight is valuable and timely, the lack of methodological transparency and reproducibility details limits its immediate impact and broader adoption. The paper is well-structured and clear, but requires more technical detail to be fully evaluated and replicated.",
+      "meta": "The paper offers a timely and conceptually valuable critique of how LLMs are commonly interpreted, proposing a new metaphor and empirical framework for evaluating context-dependent behavior. While the core insight is compelling and relevant to the field, the current abstract lacks sufficient methodological detail to assess reproducibility or statistical rigor. The paper’s significance lies in challenging established benchmarks, but without clearer experimental design, statistical reporting, and comparative analysis, its broader impact remains limited. A revision to include detailed methodology, sample sizes, and statistical analysis would substantially strengthen the submission."
+    }
+  },
+  {
+    "paper_id": "9L9j5bQPIY",
+    "title": "Metanetwork: A novel approach to interpreting ANNs",
+    "abstract": "Recent work on mechanistic interpretability, which attempts to demystify the black box of artificial neural network (ANN) models through analytical approaches, has made it possible to give a qualitative interpretation of how each component of the model works, even without using the dataset the model was trained on. However, it is also desirable from the viewpoint of interpretability to understand the ability of the entire model; and considering the previous studies on task embedding, the ability of the entire model should also be represented by a vector. In this study we propose a novel approach to quantitatively interpreting an unseen ANN's ability based on relationships with other ANNs through obtaining a low-dimensional representation of ANNs by training a \"metanetwork\" that autoencodes ANNs. As a first-ever attempt of such an approach, we train a \"metanetwork\" to autoencode ANNs consisting of one fully-connected layer. We demonstrate the validity of our proposed approach by showing that a simple k-Nearest Neighbor classifier can successfully predict properties of the training datasets of unseen models from their embedded representations.",
+    "human_ratings": [
+      1,
+      3,
+      3,
+      3
+    ],
+    "human_mean_rating": 2.5,
+    "llm_meta_rating": 6,
+    "rating_difference": 3.5,
+    "llm_reviews": {
+      "generic": "The paper introduces a novel metanetwork-based approach to interpret unseen ANNs by embedding them into a low-dimensional space, enabling downstream prediction of model properties. While the approach is conceptually novel and empirically validated on a simple classifier, its theoretical grounding and generalizability remain underdeveloped. The contribution is promising but requires more rigorous comparison and theoretical support to be considered impactful for the interpretability community.",
+      "specialized": "The paper proposes a novel metanetwork approach to interpret unseen ANNs via low-dimensional embeddings, demonstrating initial validity with a k-NN classifier. While conceptually innovative and well-motivated, the lack of implementation details and statistical rigor limits reproducibility and generalizability. The approach holds potential but requires more thorough experimental validation and transparency to be considered impactful at ICLR.",
+      "meta": "The paper introduces a novel metanetwork approach to interpret unseen ANNs via low-dimensional embeddings, demonstrating initial validity with a k-NN classifier. While conceptually innovative and well-motivated, the lack of theoretical grounding, detailed implementation details, statistical validation, and comparative analysis limits its current impact and reproducibility. The approach holds potential for broader interpretability applications but requires more thorough experimental validation and transparency to be considered impactful at ICLR."
+    }
+  },
+  {
+    "paper_id": "fI6TkT050a",
+    "title": "Tracking Cognitive Development of Large Language Models",
+    "abstract": "Large Language Models (LLMs) have recently shown tremendous performance on a large variety of Natural Language Processing tasks, ranging from text comprehension to mathematical problems.  However, the mechanism regarding why and how such performance has been achieved remains unknown, and it is unclear whether LLMs can achieve human-like cognitive abilities or whether these models are still fundamentally limited. To bridge this gap, we introduce Piaget's Theory of Cognitive Development (PTC) as a tool to reveal the development of cognitive abilities of LLMs. We construct a benchmark (CogLM) based on the scenario experiments in PTC to evaluate the cognitive level of LLMs, covering 10 abilities and 1220 questions created by more than 20 human experts. Through extensive experiments across multiple LLMs on CogLM, we find that: (1) Human-like cognitive abilities have emerged in State-of-the-art LLMs (GPT4), comparable to those of 20-year-old humans. (2) The parameter size and optimization objective are two key factors affecting the cognitive abilities of LLMs. (3) The ability of downstream tasks highly depends on the level of cognitive abilities. These findings provide guidance for the future development of advanced abilities of LLMs from the perspective of ability evolution, and shed light on the mystery behind the emergence of advanced abilities of LLMs.",
+    "human_ratings": [
+      3,
+      3,
+      1,
+      3
+    ],
+    "human_mean_rating": 2.5,
+    "llm_meta_rating": 6,
+    "rating_difference": 3.5,
+    "llm_reviews": {
+      "generic": "The paper proposes a novel evaluation framework for LLMs based on Piaget’s cognitive development theory, aiming to quantify cognitive abilities through a custom benchmark. While the work is conceptually innovative and includes a large-scale evaluation, the theoretical grounding and empirical validation are insufficient to support the claimed 'human-like' cognitive parity. The results are intriguing but lack methodological rigor and comparative analysis, limiting their impact and reproducibility. Overall, the paper is promising but requires substantial revision to meet ICLR standards.",
+      "specialized": "The paper proposes a novel framework to evaluate LLMs’ cognitive development using Piaget’s theory, with a custom benchmark (CogLM). While the conceptual contribution is intriguing, the experimental design lacks transparency, statistical rigor, and reproducibility. The claims about human-like cognitive abilities are not sufficiently substantiated, and the methodology for benchmark construction is under-specified. With more detail and validation, this work could be highly impactful, but as is, it falls short of ICLR standards for reproducibility and soundness.",
+      "meta": "The paper proposes a novel benchmark (CogLM) grounded in Piaget’s theory to evaluate cognitive development in LLMs, with promising conceptual contributions and empirical insights. However, the theoretical grounding, empirical validation, and reproducibility are insufficient to support the claims of human-like cognitive parity. The lack of detailed methodology, statistical rigor, comparative analysis, and open-source implementation limits its impact and credibility. With substantial revisions to address these gaps, the work could be highly significant, but as submitted, it falls short of ICLR standards for soundness and reproducibility."
+    }
+  },
+  {
+    "paper_id": "cXs5md5wAq",
+    "title": "Modelling Microbial Communities with Graph Neural Networks",
+    "abstract": "Understanding the interactions and interplay of microorganisms is a great challenge with many applications in medical and environmental settings. In this work, we model bacterial communities directly from their genomes using graph neural networks (GNNs). GNNs leverage the inductive bias induced by the set nature of bacteria, enforcing permutation invariance and granting combinatorial generalization. We propose to learn the dynamics implicitly by directly predicting community relative abundance profiles at steady state, thus escaping the need for growth curves. On two real-world datasets, we show for the first time generalization to unseen bacteria and different community structures. \nTo investigate the prediction results more deeply, we created a simulation for flexible data generation and analyze effects of bacteria interaction strength, community size, and training data amount.",
+    "human_ratings": [
+      3,
+      3,
+      6,
+      6
+    ],
+    "human_mean_rating": 4.5,
+    "llm_meta_rating": 8,
+    "rating_difference": 3.5,
+    "llm_reviews": {
+      "generic": "The paper presents a promising approach to modeling microbial communities using GNNs, with strong theoretical motivation and initial empirical results. The work addresses a significant gap in microbial modeling by avoiding growth curve dependencies and enabling generalization. However, the abstract lacks critical technical and experimental details necessary for reproducibility and comparison. The simulation component is a valuable addition, but the paper should clarify its scope and limitations. Overall, the contribution is significant and timely, warranting a strong recommendation with requests for clarification and expansion in the full paper.",
+      "specialized": "The paper presents a promising approach to modeling microbial communities using GNNs, with strong potential for medical and environmental applications. The work demonstrates generalization and includes a simulation for controlled analysis, but lacks sufficient implementation details and reproducibility resources. With more transparency, this could be a high-impact contribution.",
+      "meta": "The paper presents a promising and timely contribution to microbial community modeling using GNNs, with strong theoretical motivation and initial empirical results. The work addresses a significant gap by avoiding growth curve dependencies and demonstrating generalization to unseen bacteria and community structures. However, the abstract lacks critical technical and experimental details necessary for reproducibility, comparison, and rigorous validation. The simulation component is valuable but underdeveloped. The paper should provide detailed implementation, baseline comparisons, statistical validation, and public resources to meet ICLR standards. With these additions, the contribution could be highly impactful."
+    }
+  },
+  {
+    "paper_id": "iS7c9lkXuF",
+    "title": "Object-Centric Noise Filtering in Neural Radiance Fields via Influence Functions and Segmentation",
+    "abstract": "Neural Radiance Fields (NeRF) is a method for 3D scene modeling that employs fully-connected networks to learn 3D geometric information and synthesizes high-quality novel views. However, NeRF exhibits vulnerability when confronted with distractors in the training images, such as the presence of moving objects like pedestrians or different weather conditions within specific views. Given the difficulty of data curation in NeRF compared to other domains, training a robust model that maintains 3D consistency is an important and timely challenge. Previous approaches have attempted to differentiate distractors by using loss values, but there is a fundamental limitation that hard-to-learn pixels like high-frequency details also show high loss values. In this paper, we propose a noise pruning framework via influence functions to effectively filter out noisy pixels, ultimately enhancing the robustness of NeRF. Furthermore, we improve the precision of detection by incorporating segmentation techniques to refine pixel-level predictions. Our method demonstrates superior performance on benchmark datasets, including synthetic and natural scenes, showcasing its effectiveness across various environments and proficiency in dataset pruning.",
+    "human_ratings": [
+      3,
+      3,
+      5
+    ],
+    "human_mean_rating": 3.6666666666666665,
+    "llm_meta_rating": 7,
+    "rating_difference": 3.3333333333333335,
+    "llm_reviews": {
+      "generic": "The paper presents a promising approach to enhance NeRF robustness by filtering noisy pixels using influence functions and segmentation. The method addresses a key practical challenge in NeRF training and shows strong potential on benchmark datasets. However, the lack of detailed implementation, comparative analysis, and scalability information limits its immediate impact and reproducibility. With more experimental rigor and clarity on integration, this work could be a strong contender for ICLR.",
+      "specialized": "The paper introduces a noise filtering framework for NeRF using influence functions and segmentation to improve robustness against distractors. It addresses a key limitation of current NeRF methods and shows promising results across datasets. However, the lack of detailed implementation and comparative analysis limits reproducibility and impact assessment. With more transparency and evaluation, this work could be a strong contender for ICLR.",
+      "meta": "The paper presents a promising approach to enhance NeRF robustness by filtering noisy pixels using influence functions and segmentation, addressing a key practical challenge in NeRF training. While the method is conceptually sound and shows potential across datasets, the lack of detailed implementation, comparative analysis, and scalability information significantly limits its reproducibility and immediate impact. With additional experimental rigor and clarity on integration, this work could be a strong contender for ICLR. The consensus leans toward acceptance with significant revisions to meet reproducibility and evaluation standards."
+    }
+  },
+  {
+    "paper_id": "ISq7Hnln0t",
+    "title": "Segment Anything Meets Universal Adversarial Perturbation",
+    "abstract": "As Segment Anything Model (SAM) becomes a popular foundation model in computer vision, its adversarial robustness has become a concern that cannot be ignored. In this work, we investigate whether it is possible to attack SAM with image-agnostic Universal Adversarial Perturbation (UAP). In other words, we seek a single perturbation that can fool the SAM to predict invalid masks for most images. We conduct a preliminary investigation and find that universal adversarial attack on SAM is a non-trivial task under the traditional supervised paradigm by focusing on destroying the features in the images. Considering its image-agnostic property, the UAP itself is expected to have independent features. Motivated by this rationale, we propose a novel self-supervised contrastive learning (CL) framework for crafting a UAP. Specifically, we treat the UAP as an anchor image with independent features, with random images and UAP augmented with random images set to negative and positive samples. Extensive experiments verify the effectiveness of our method. Another merit of our proposed method is that the infoNCE attack loss calculated on the embedded feature space attack requires no access to the SAM mask decoder, which makes our universal attack method prompt-agnostic and thus further enhances its flexibility.",
+    "human_ratings": [
+      1,
+      5,
+      3
+    ],
+    "human_mean_rating": 3.0,
+    "llm_meta_rating": 6,
+    "rating_difference": 3.0,
+    "llm_reviews": {
+      "generic": "The paper introduces a novel self-supervised contrastive learning approach to generate universal adversarial perturbations for the Segment Anything Model (SAM), aiming to evaluate its adversarial robustness. While the method is conceptually novel and demonstrates potential effectiveness, the abstract lacks sufficient experimental detail and comparative analysis. The work is timely and addresses a relevant concern in foundation model security, but requires more rigorous evaluation and clarity on implementation to be considered for ICLR.",
+      "specialized": "The paper introduces a self-supervised contrastive learning approach to generate universal adversarial perturbations for SAM, leveraging anchor-image features to avoid dependency on mask decoders. While the method is conceptually novel and prompt-agnostic, the lack of detailed implementation, evaluation metrics, and comparative analysis limits its reproducibility and impact. The work is promising but requires more rigorous experimental reporting to be considered for ICLR.",
+      "meta": "The paper introduces a novel self-supervised contrastive learning approach to generate universal adversarial perturbations for SAM, leveraging anchor-image features to avoid dependency on mask decoders. While the method is conceptually novel and prompt-agnostic, the lack of detailed implementation, evaluation metrics, and comparative analysis limits its reproducibility and impact. The work is timely and addresses a relevant concern in foundation model security, but requires more rigorous experimental reporting to be considered for ICLR. The consensus is that the core idea is promising but insufficiently validated to meet ICLR’s standards for experimental depth and reproducibility."
+    }
+  },
+  {
+    "paper_id": "iQHL76NqJT",
+    "title": "Node-CwR: Node Classification with Reject Option",
+    "abstract": "Graph attention networks (GAT) have been state-of-the-art GNN architecture used as the backbone for various graph learning problems. One of the key tasks in graph learning is node classification. While several works cover multiple aspects of node classification, there has yet to be an attempt to understand the behaviour of GAT models for node classification with a reject option. This paper proposes a new approach called Node-CwR, which models node classification with a reject option using GAT. We offer both cost-based and coverage-based models to include the reject option in the node classification task. Cost-based models find the optimal classifier for a given cost of rejection value. Such models are trained by minimizing the rejection and misclassification rates on unrejected samples. Coverage-based methods take coverage as input and find the optimal model for a given coverage rate. We empirically evaluate our approaches on three benchmark datasets and show their effectiveness in learning efficient reject option models for node classification tasks. We observe that, in general, cost-based methods outperform coverage-based models for reject option. Additionally, our results include robust learning of node classifiers using label smoothing in the presence of label noise. We observe that label smoothing works well to handle label noise in cost-based models, while it works adversely in coverage-based models.",
+    "human_ratings": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.0,
+    "llm_meta_rating": 6,
+    "rating_difference": 3.0,
+    "llm_reviews": {
+      "generic": "The paper presents a novel approach for node classification with a reject option using GAT, offering both cost-based and coverage-based models. The work is timely and addresses a gap in the literature, with clear empirical results showing the superiority of cost-based models. However, the experimental design and theoretical grounding are somewhat underdeveloped, and the paper lacks comparative analysis with state-of-the-art methods. With minor improvements in experimental rigor and discussion, this work could be a strong contender for ICLR.",
+      "specialized": "The paper presents a novel approach for node classification with a reject option using GAT, offering both cost-based and coverage-based models. The work is conceptually sound and empirically supported, though lacks sufficient experimental transparency and implementation details to ensure reproducibility. The contribution is notable for its focus on reject option learning, but the lack of comparative benchmarks and detailed methodology limits its broader impact. Overall, the paper is acceptable for ICLR with significant improvements in reproducibility and comparative analysis.",
+      "meta": "The paper presents a timely and conceptually novel approach to node classification with a reject option using GAT, with clear empirical results showing the superiority of cost-based models. However, the experimental design is underdeveloped, lacking detailed methodology, comparative benchmarks, and implementation transparency. The paper’s contribution is technically sound but limited by insufficient reproducibility and comparative analysis. With targeted improvements in experimental rigor and comparative evaluation, the work could be strengthened for broader impact and acceptance at ICLR."
+    }
+  },
+  {
+    "paper_id": "10eQ4Cfh8p",
+    "title": "SIMULTANEOUS GENERATION AND IMPROVEMENT: A UNIFIED RL PARADIGM FOR FJSP OPTIMIZATION",
+    "abstract": "We present an end-to-end reinforcement learning framework designed to address the Flexible Job Shop Problem (FJSP). Our approach consists of two primary components: a generative model that produces problem solutions stepwise, and a secondary model that continually refines these (partial) solutions. Importantly, we train both models concurrently, enabling each to be cognizant of the other's policy and make informed decisions. Extensive experimentation demonstrates that our model delivers better performance in shorter time on several public datasets comparing to baseline algorithms. Furthermore, we highlight the superior generalizability of our approach, as it maintains strong performance on large-scale instances even when trained on small-scale instances. It is worth noting that this training paradigm can be readily adapted to other combinatorial optimization problems, such as the traveling salesman problemand beyond.",
+    "human_ratings": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.0,
+    "llm_meta_rating": 6,
+    "rating_difference": 3.0,
+    "llm_reviews": {
+      "generic": "The paper presents a promising unified RL approach for FJSP optimization, combining generation and refinement in a single training loop. While the abstract highlights performance gains and generalizability, the lack of technical detail and comparative benchmarks limits its immediate impact and reproducibility. With more concrete methodology and evaluation, this work could be a strong contender for ICLR.",
+      "specialized": "The paper presents a novel reinforcement learning framework for FJSP optimization that jointly generates and refines solutions. While the abstract highlights performance gains and generalizability, the lack of technical details, statistical validation, and reproducibility information limits its impact and credibility. The approach is conceptually innovative but requires substantial elaboration to be evaluated rigorously or replicated.",
+      "meta": "The paper presents a promising unified RL approach for FJSP optimization, combining generation and refinement in a single training loop. While the abstract highlights performance gains and generalizability, the lack of technical detail, comparative benchmarks, and statistical validation limits its immediate impact and reproducibility. The approach is conceptually innovative but requires substantial elaboration to be evaluated rigorously or replicated. With more concrete methodology and evaluation, this work could be a strong contender for ICLR."
+    }
+  },
+  {
+    "paper_id": "hLT9cW4Afz",
+    "title": "Causal Impact Index: A Causal Formulation of Citations",
+    "abstract": "Evaluating the significance of a paper is pivotal yet challenging for the scientific community. While the citation count is the most commonly used proxy for this purpose, they are widely criticized for failing to accurately reflect a paper’s true impact. In this work, we propose a causal inference method, SYNMATCH, which adapts the traditional matching framework to high-dimensional text embeddings. Specifically, we encode each paper using the text embeddings by large language models, extract similar samples by cosine similarity, and synthesize a counterfactual sample by the weighted average of similar papers according to their similarity values. We apply the resulting metric, called CAUSALCITE, as a causal formulation of paper citations. We show its effectiveness on various criteria, such as high correlation with paper impact as reported by scientific experts on a previous dataset of 1K papers, and test-of-time awards for past papers, and sub-field stable behavior. We also provide a set of findings that can serve as suggested ways for future researchers to use our metric for a better understanding of a paper’s quality.",
+    "human_ratings": [
+      3,
+      3,
+      3
+    ],
+    "human_mean_rating": 3.0,
+    "llm_meta_rating": 6,
+    "rating_difference": 3.0,
+    "llm_reviews": {
+      "generic": "The paper introduces CAUSALCITE, a causal-based metric for evaluating paper impact using text embeddings and similarity matching. While the method shows promise in aligning with expert judgment and historical awards, its theoretical grounding and empirical robustness are underdeveloped. The contribution is novel and potentially impactful, but requires more rigorous causal validation and comparative analysis to be considered for ICLR.",
+      "specialized": "The paper introduces CAUSALCITE, a causal metric for evaluating scientific impact based on text embeddings and matching, showing promise in alignment with expert judgment and historical awards. However, the lack of detailed implementation and statistical rigor limits reproducibility and generalizability. The method is conceptually novel but requires more transparency and validation to be widely adopted.",
+      "meta": "The paper introduces CAUSALCITE, a causal formulation of citations using a matching-based method (SYNMATCH) on text embeddings, showing promise in aligning with expert judgment and historical awards. However, the lack of detailed theoretical grounding, comparative analysis, and reproducibility details limits its current readiness for ICLR. The method is conceptually novel and potentially impactful, but requires substantial expansion in technical rigor, empirical validation, and transparency to meet conference standards. The consensus is to accept with significant revisions."
+    }
+  },
+  {
+    "paper_id": "7QlKLvfVge",
+    "title": "Directional Rank Reduction for Backdoor Defense",
+    "abstract": "Recent studies have indicated the effectiveness of neuron pruning for backdoor defense. In this work, we explore the limitations of pruning-based defense through theoretical and empirical investigations. We argue that pruning-based defense necessitates the removal of neurons that affect normal performance when the effect of backdoor is entangled across normal neurons. To address this challenge, we propose an extended neuron pruning framework, named \\emph{Directional Rank Reduction (\\method)}. \\method consists of three procedures: orthogonal transformation, pruning, and inverse transformation. Through the transformation of the feature space prior to pruning, \\method is able to focus the trigger effects on a limited number of neurons for more efficient pruning with less damage, outperforming existing pruning-based defense strategies. We implement \\method using Sarle's Bimodality Coefficient (SBC) which is optimized as the criterion for the transformation matrix based on the separability assumption of benign and poisoned features. Extensive experimental results demonstrate the superiority of our method. On average, our approach substantially reduces the ASR by 4.5x and increases the ACC by 1.45\\% compared with the recently strong baselines.",
+    "human_ratings": [
+      5,
+      5,
+      6,
+      5
+    ],
+    "human_mean_rating": 5.25,
+    "llm_meta_rating": 8,
+    "rating_difference": 2.75,
+    "llm_reviews": {
+      "generic": "The paper introduces Directional Rank Reduction as a novel pruning-based backdoor defense method that leverages feature space transformation to isolate trigger effects, achieving substantial ASR reduction and ACC improvement. The method is theoretically motivated and empirically validated, but lacks detailed experimental setup and theoretical grounding for its superiority over existing methods. The paper is well-structured and clear, but requires more detail on datasets, models, and comparative baselines to strengthen its impact and reproducibility.",
+      "specialized": "The paper introduces Directional Rank Reduction as a novel backdoor defense framework that leverages feature space transformation before pruning to isolate trigger effects. It shows strong empirical results, but lacks sufficient experimental detail and theoretical grounding to fully support its claims. The method is conceptually novel and potentially impactful, but reproducibility and soundness are constrained by incomplete reporting. Overall, it is a promising contribution that warrants further clarification and validation.",
+      "meta": "The paper presents a novel pruning-based backdoor defense framework, Directional Rank Reduction, that improves efficiency and performance by transforming feature space before pruning. The method shows strong empirical results and is theoretically motivated, but lacks sufficient experimental detail, theoretical grounding, and comparative analysis to fully support its claims. The consensus is that the work is promising and impactful, but requires significant clarification and validation to meet ICLR standards for reproducibility and soundness. Acceptance is conditional on addressing these key gaps."
+    }
+  },
+  {
+    "paper_id": "23OEmHVkpq",
+    "title": "Disentanglement Learning via Topology",
+    "abstract": "We propose TopDis (Topological Disentanglement), a method for learning disentangled representations via adding a multi-scale topological loss term. Disentanglement is a crucial property of data representations substantial for the explainability and robustness of deep learning models and a step towards high-level cognition. The state-of-the-art methods are based on VAE and encourage the joint distribution of latent variables to be factorized. We take a different perspective on disentanglement by analyzing topological properties of data manifolds. In particular, we optimize the topological similarity for data manifolds traversals. To the best of our knowledge, our paper is the first one to propose a differentiable topological loss for disentanglement learning. Our experiments have shown that the proposed TopDis loss improves disentanglement scores such as MIG, FactorVAE score, SAP score and DCI disentanglement score with respect to state-of-the-art results while preserving the reconstruction quality. Our method works in an unsupervised manner, permitting to apply it for problems without labeled factors of variation. The TopDis loss works even when factors of variation are correlated. Additionally, we show how  to use the proposed topological loss to find disentangled directions in a trained GAN.",
+    "human_ratings": [
+      6,
+      5,
+      5,
+      5
+    ],
+    "human_mean_rating": 5.25,
+    "llm_meta_rating": 8,
+    "rating_difference": 2.75,
+    "llm_reviews": {
+      "generic": "TopDis introduces a novel topological loss for disentanglement learning, offering a fresh perspective by optimizing manifold traversal similarity. The method shows strong empirical results across multiple disentanglement metrics and is applicable in unsupervised settings. However, the technical depth of the topological loss and comparative analysis with recent methods are lacking, and reproducibility is not fully addressed. Overall, this is a promising contribution with high potential for impact, but requires more detail and validation to solidify its position in the field.",
+      "specialized": "The paper introduces TopDis, a novel topological loss for disentanglement learning, which is the first of its kind. It improves disentanglement scores while preserving reconstruction quality and works unsupervisedly, even with correlated factors. However, the lack of implementation details, statistical validation, and comparative analysis with recent methods limits reproducibility and impact. The method is significant and well-conceived, but requires more transparency and rigor to be fully evaluated at ICLR.",
+      "meta": "TopDis introduces a novel topological loss for disentanglement learning, offering a fresh perspective by optimizing manifold traversal similarity. The method shows strong empirical results across multiple disentanglement metrics and is applicable in unsupervised settings, even with correlated factors. However, the technical depth of the topological loss, comparative analysis with recent methods, and reproducibility details are lacking. The paper is significant and well-conceived, but requires more transparency, theoretical grounding, and validation to solidify its position in the field. Strong recommendation for ICLR with requested clarifications."
+    }
+  }
+]

@@ -1,0 +1,172 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Causal Impact Index: A Causal Formulation of Citations
+Abstract: Evaluating the significance of a paper is pivotal yet challenging for the scientific community. While the citation count is the most commonly used proxy for this purpose, they are widely criticized for failing to accurately reflect a paper’s true impact. In this work, we propose a causal inference method, SYNMATCH, which adapts the traditional matching framework to high-dimensional text embeddings. Specifically, we encode each paper using the text embeddings by large language models, extract similar samples by cosine similarity, and synthesize a counterfactual sample by the weighted average of similar papers according to their similarity values. We apply the resulting metric, called CAUSALCITE, as a causal formulation of paper citations. We show its effectiveness on various criteria, such as high correlation with paper impact as reported by scientific experts on a previous dataset of 1K papers, and test-of-time awards for past papers, and sub-field stable behavior. We also provide a set of findings that can serve as suggested ways for future researchers to use our metric for a better understanding of a paper’s quality.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel causal inference framework (SYNMATCH) for citation impact evaluation using text embeddings and similarity matching.",
+    "Introduces CAUSALCITE as a causal formulation of citations, addressing the limitations of citation counts.",
+    "Demonstrates empirical validity on multiple criteria including expert judgment, test-of-time awards, and sub-field stability.",
+    "Provides actionable insights for future researchers on interpreting paper quality through the proposed metric."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the causal inference framework and its theoretical grounding.",
+    "Does not specify how the causal assumptions are validated or whether counterfactuals are properly identified.",
+    "Limited discussion on potential biases in text embeddings or similarity matching that may affect causal validity.",
+    "No comparative analysis against other citation-based or alternative impact metrics (e.g., h-index, altmetrics)."
+  ],
+  "Questions": [
+    "What are the specific causal assumptions underlying SYNMATCH? How are they justified or tested?",
+    "How does CAUSALCITE handle citation dynamics over time? Is it designed for static or evolving citation networks?",
+    "What is the sample size and composition of the 1K-paper dataset used for evaluation? Are there any known biases or limitations?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the robustness of the method to different embedding models or similarity thresholds?"
+  ],
+  "Summary": "The paper introduces CAUSALCITE, a causal-based metric for evaluating paper impact using text embeddings and similarity matching. While the method shows promise in aligning with expert judgment and historical awards, its theoretical grounding and empirical robustness are underdeveloped. The contribution is novel and potentially impactful, but requires more rigorous causal validation and comparative analysis to be considered for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 83.77,
+    "tokens_prompt": 670,
+    "tokens_generated": 446,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel causal metric (CAUSALCITE) based on causal inference and text embeddings, addressing a key problem in scientific impact evaluation.",
+    "Uses a well-motivated method (SYNMATCH) that leverages large language models and cosine similarity for counterfactual synthesis, which is novel in this context.",
+    "Demonstrates empirical validity on multiple criteria including expert judgment, test-of-time awards, and sub-field stability.",
+    "Provides actionable insights for future researchers on how to interpret and use the metric."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., model architecture, hyperparameters, training setup) that would be necessary for reproducibility.",
+    "Does not report statistical significance or confidence intervals for comparisons with citation counts or other metrics.",
+    "Limited discussion of potential biases in text embeddings or similarity measures, which may affect causal validity.",
+    "No evaluation on fairness, demographic bias, or representativeness of the 1K-paper dataset."
+  ],
+  "Questions": [
+    "Could you provide the exact model architecture and hyperparameters used for the text embeddings and matching?"
+  ],
+  "Summary": "The paper introduces CAUSALCITE, a causal metric for evaluating scientific impact based on text embeddings and matching, showing promise in alignment with expert judgment and historical awards. However, the lack of detailed implementation and statistical rigor limits reproducibility and generalizability. The method is conceptually novel but requires more transparency and validation to be widely adopted.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 75.12,
+    "tokens_prompt": 696,
+    "tokens_generated": 389,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel causal inference framework (SYNMATCH) to reframe citation metrics as causal estimands, addressing a long-standing problem in scientific impact evaluation.",
+    "Leverages modern text embeddings and cosine similarity for high-dimensional data, making the method scalable and applicable to large-scale academic corpora.",
+    "Demonstrates empirical validity through multiple benchmarks including expert judgment, test-of-time awards, and sub-field stability, suggesting robustness.",
+    "Provides actionable insights for future researchers on how to interpret and apply the metric effectively."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the causal model or the underlying assumptions, making it difficult to assess theoretical soundness.",
+    "Limited discussion of potential biases introduced by text embeddings or similarity matching, especially in cases of semantic drift or domain shifts.",
+    "Evaluation is limited to a single dataset (1K papers), which may not generalize to broader or more diverse scientific domains.",
+    "No comparison with existing citation-based or alternative impact metrics (e.g., Altmetric, H-index, or field-normalized metrics) to contextualize novelty."
+  ],
+  "Questions": [
+    "Could you clarify the causal assumptions underlying SYNMATCH? What is the counterfactual paper in this context, and how is it defined?",
+    "What is the sample size and composition of the 1K paper dataset? Are there any known biases or selection effects?",
+    "How does CAUSALCITE handle citation networks with non-linear or multi-layered dependencies? Is it designed for citation graphs or just citation counts?",
+    "Are there any ablation studies or sensitivity analyses to evaluate the robustness of the method to different similarity thresholds or embedding models?"
+  ],
+  "Summary": "The paper introduces CAUSALCITE, a causal formulation of citations using a matching-based method (SYNMATCH) on text embeddings. It shows promise in aligning with expert judgment and historical awards, but lacks depth in theoretical grounding, comparative analysis, and reproducibility details. The work is timely and potentially impactful, but requires more rigorous evaluation and clarification to meet ICLR standards.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 94.32,
+    "tokens_prompt": 675,
+    "tokens_generated": 511,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}

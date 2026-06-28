@@ -1,0 +1,29 @@
+{
+  "Overall Recommendation": 6,
+  "Confidence": 4,
+  "Soundness": 3,
+  "Clarity": 4,
+  "Significance": 3,
+  "Reproducibility": 2,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Introduces LEGO, a novel self-supervised pretraining method for 3D molecular structures using tetrahedrons as semantic units, addressing a gap in the field.",
+    "Proposes a two-step reconstruction process (spatial orientation + internal arrangement) that aligns with masked modeling paradigms and leverages geometric and graph-based priors.",
+    "Addresses atom-bond inconsistency by explicitly generating edges during pretraining, improving structural fidelity.",
+    "Demonstrates effectiveness on molecular property prediction tasks, suggesting practical utility in drug discovery."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., model architecture, loss functions, data preprocessing) necessary for reproducibility.",
+    "No comparison with state-of-the-art methods in the abstract or introduction, making impact hard to assess without full experiments.",
+    "No discussion of computational cost, scalability, or training stability, which are critical for practical deployment.",
+    "Abstract does not specify dataset size, split, or evaluation metrics, limiting reproducibility and benchmarking."
+  ],
+  "Questions": [
+    "Could you provide details on the model architecture, loss function, and training protocol used in LEGO?",
+    "What datasets were used for pretraining and downstream tasks? What are the evaluation metrics and baselines?",
+    "How do you handle the computational complexity of 3D geometric reconstruction? Are there optimizations or approximations?",
+    "Are there any ablation studies or sensitivity analyses to validate the contribution of each component (e.g., orientation prediction vs. internal arrangement)?"
+  ],
+  "Summary": "LEGO presents a promising approach to 3D molecular pretraining via localized geometric generation, leveraging tetrahedrons as semantic units. While the method shows conceptual novelty and potential for improving molecular representation, the lack of implementation details, dataset specifics, and comparative benchmarks limits its immediate reproducibility and impact assessment. The paper is clear and well-structured but requires more technical depth to meet ICLR standards for reproducibility and scientific rigor."
+}

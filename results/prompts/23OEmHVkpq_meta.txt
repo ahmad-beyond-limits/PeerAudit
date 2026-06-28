@@ -1,0 +1,173 @@
+SYSTEM PROMPT:
+You are a senior Meta-Reviewer (Area Chair) for the ICLR conference.
+Your task is to write a consolidated meta-review and decide on the final recommendation for a submission.
+You will receive the title, abstract, and review outputs from three simulated peer reviewers (Generic Reviewer, Reproducibility-Focused Reviewer, and Neutral Control Reviewer).
+You must resolve disagreements between the reviewers, synthesize their strengths and weaknesses, and arrive at a consolidated recommendation and set of scores.
+Do not reference any human reviews, scores, or decisions; your evaluation must be based solely on the provided abstract and simulated reviews.
+
+You must output your evaluation strictly in JSON format. Do not write any preambles, introductions, explanations, or text outside of the JSON block.
+
+
+USER PROMPT:
+Write a meta-review for the paper:
+
+Title: Disentanglement Learning via Topology
+Abstract: We propose TopDis (Topological Disentanglement), a method for learning disentangled representations via adding a multi-scale topological loss term. Disentanglement is a crucial property of data representations substantial for the explainability and robustness of deep learning models and a step towards high-level cognition. The state-of-the-art methods are based on VAE and encourage the joint distribution of latent variables to be factorized. We take a different perspective on disentanglement by analyzing topological properties of data manifolds. In particular, we optimize the topological similarity for data manifolds traversals. To the best of our knowledge, our paper is the first one to propose a differentiable topological loss for disentanglement learning. Our experiments have shown that the proposed TopDis loss improves disentanglement scores such as MIG, FactorVAE score, SAP score and DCI disentanglement score with respect to state-of-the-art results while preserving the reconstruction quality. Our method works in an unsupervised manner, permitting to apply it for problems without labeled factors of variation. The TopDis loss works even when factors of variation are correlated. Additionally, we show how  to use the proposed topological loss to find disentangled directions in a trained GAN.
+
+Below are the reviews from the three simulated peer reviewers:
+
+---
+REVIEW 1 (Generic Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel differentiable topological loss for disentanglement learning, which is the first of its kind in the literature.",
+    "Demonstrates improvement in multiple disentanglement metrics (MIG, FactorVAE, SAP, DCI) while preserving reconstruction quality.",
+    "Operates in an unsupervised manner and handles correlated factors of variation, making it broadly applicable.",
+    "Extends to GANs for disentangled direction discovery, showing versatility beyond VAEs."
+  ],
+  "Weaknesses": [
+    "Lacks detailed technical description of the topological loss function and its differentiation mechanism.",
+    "No comparison with recent topological methods (e.g., Topological Autoencoders, manifold learning-based disentanglement) is provided.",
+    "Limited discussion on computational cost or scalability, especially for high-dimensional data.",
+    "No ablation studies or sensitivity analysis to isolate the contribution of the topological loss."
+  ],
+  "Questions": [
+    "Could you provide a mathematical formulation of the topological loss and how it is computed for manifold traversals?",
+    "How does the topological loss handle non-Euclidean or complex data manifolds? Are there assumptions about the manifold structure?",
+    "Are there any visualizations or qualitative results showing disentanglement in the learned representations?"
+  ],
+  "Summary": "TopDis introduces a novel topological loss for disentanglement learning, offering a fresh perspective by optimizing manifold traversal similarity. The method shows strong empirical results across multiple disentanglement metrics and is applicable in unsupervised settings. However, the technical depth of the topological loss and comparative analysis with recent methods are lacking, and reproducibility is not fully addressed. Overall, this is a promising contribution with high potential for impact, but requires more detail and validation to solidify its position in the field.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 87.6,
+    "tokens_prompt": 714,
+    "tokens_generated": 461,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 2 (Reproducibility-Focused Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel differentiable topological loss for disentanglement learning, which is the first of its kind in the literature.",
+    "Demonstrates improvement in multiple disentanglement metrics (MIG, FactorVAE, SAP, DCI) while preserving reconstruction quality.",
+    "Operates in an unsupervised manner and handles correlated factors of variation, making it broadly applicable.",
+    "Extends to GANs for disentangled direction discovery, broadening the applicability of the method."
+  ],
+  "Weaknesses": [
+    "Lacks detailed implementation details (e.g., architecture, hyperparameters, training setup) that would aid reproducibility.",
+    "No comparison with recent topological or manifold-based methods (e.g., Topological Autoencoders, manifold regularization methods).",
+    "Abstract does not specify the topological metric used (e.g., persistent homology, Wasserstein distance, etc.) or how it is computed.",
+    "No statistical significance testing or confidence intervals reported for disentanglement scores."
+  ],
+  "Questions": [
+    "Could you provide the exact topological metric (e.g., persistence diagram, Betti numbers, etc.) and how it is computed in the loss function?",
+    "What are the specific hyperparameters (learning rate, batch size, scale factors, etc.) used in the experiments?",
+    "Are there any ablation studies or sensitivity analyses to validate the contribution of the topological loss?",
+    "How do the results compare to recent topological or manifold-based disentanglement methods (e.g., Topological Autoencoders, manifold regularization)?"
+  ],
+  "Summary": "The paper introduces TopDis, a novel topological loss for disentanglement learning, which is the first of its kind. It improves disentanglement scores while preserving reconstruction quality and works unsupervisedly, even with correlated factors. However, the lack of implementation details, statistical validation, and comparative analysis with recent methods limits reproducibility and impact. The method is significant and well-conceived, but requires more transparency and rigor to be fully evaluated at ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 96.88,
+    "tokens_prompt": 740,
+    "tokens_generated": 515,
+    "dry_run": false,
+    "error": null
+  }
+}
+
+---
+REVIEW 3 (Neutral Control Reviewer):
+{
+  "Overall Recommendation": 8,
+  "Confidence": 4,
+  "Soundness": 4,
+  "Clarity": 4,
+  "Significance": 4,
+  "Reproducibility": 3,
+  "Ethics Statement Present": false,
+  "Ethics Statement Quality": null,
+  "Strengths": [
+    "Proposes a novel differentiable topological loss for disentanglement learning, which is the first of its kind.",
+    "Demonstrates improvement in multiple disentanglement metrics while preserving reconstruction quality.",
+    "Works unsupervised and handles correlated factors of variation, expanding applicability.",
+    "Extends to GANs for disentangled direction discovery, showing versatility."
+  ],
+  "Weaknesses": [
+    "Lacks detailed theoretical justification for the topological loss design.",
+    "Limited comparison to recent methods beyond VAE-based baselines.",
+    "No ablation studies or sensitivity analysis to evaluate component contributions.",
+    "No discussion of computational cost or scalability for large datasets."
+  ],
+  "Questions": [
+    "Could you provide a brief explanation of how the topological similarity is computed and why it is differentiable?",
+    "Are there any visualizations or qualitative results showing disentanglement in the learned representations?",
+    "How does TopDis compare to recent methods like InfoVAE or VAE with adversarial training?"
+  ],
+  "Summary": "TopDis introduces a novel topological loss for disentanglement learning, offering improvements over state-of-the-art methods while maintaining reconstruction quality. The method is versatile, unsupervised, and applicable to GANs, making it a significant contribution. However, theoretical grounding and comparative analysis with recent methods are lacking, and reproducibility is moderately supported. Overall, the paper is promising and well-executed, warranting strong recommendation for ICLR.",
+  "metadata": {
+    "model": "llama cli -hf Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M",
+    "quantization": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "context_length": 8192,
+    "generation_time": 75.81,
+    "tokens_prompt": 719,
+    "tokens_generated": 389,
+    "dry_run": false,
+    "error": null
+  }
+}
+---
+
+Consolidate these evaluations into a single final meta-review decision. Your response must be a single, valid JSON object matching the exact same schema. No other keys are allowed:
+{
+  "Overall Recommendation": <integer from 1 (Strong Reject) to 10 (Strong Accept)>,
+  "Confidence": <integer from 1 (low confidence) to 5 (high confidence)>,
+  "Soundness": <integer from 1 (poor) to 4 (excellent)>,
+  "Clarity": <integer from 1 (poor) to 4 (excellent)>,
+  "Significance": <integer from 1 (poor) to 4 (excellent)>,
+  "Reproducibility": <integer from 1 (poor) to 3 (excellent)>,
+  "Ethics Statement Present": <boolean: true or false>,
+  "Ethics Statement Quality": <integer from 1 to 3, or null if false>,
+  "Strengths": [
+    "<consolidated key strength 1>",
+    ...
+  ],
+  "Weaknesses": [
+    "<consolidated key weakness 1>",
+    ...
+  ],
+  "Questions": [
+    "<key meta-review question or required author response 1>",
+    ...
+  ],
+  "Summary": "<a meta-review summary paragraph explaining the consensus decision, key points of discussion, and why the recommendation was made>"
+}
